@@ -28,4 +28,15 @@ fs.rmSync(cssFile);
 const html = fs.readFileSync(path.join(root, "standalone/template.html"), "utf8").replace("/*CSS*/", () => css);
 fs.writeFileSync(path.join(out, "index.html"), html);
 fs.cpSync(path.join(root, "public/photos"), path.join(out, "photos"), { recursive: true });
+fs.cpSync(path.join(root, "public/icons"), path.join(out, "icons"), { recursive: true });
+// Манифест с относительными путями: работает и в корне домена, и в подпапке (GitHub Pages /nebar/).
+fs.writeFileSync(path.join(out, "manifest.webmanifest"), JSON.stringify({
+  name: "NeBar — что приготовить?", short_name: "NeBar", start_url: "./", scope: "./", display: "standalone",
+  background_color: "#fafaf9", theme_color: "#059669", lang: "ru",
+  icons: [
+    { src: "icons/icon-192.png", sizes: "192x192", type: "image/png" },
+    { src: "icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    { src: "icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+  ],
+}, null, 2));
 for (const f of fs.readdirSync(out)) console.log(`${f}\t${(fs.statSync(path.join(out, f)).size / 1024).toFixed(0)} KB`);
