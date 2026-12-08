@@ -57,14 +57,15 @@ describe("меню на неделю", () => {
 });
 
 import textsKk from "@/data/i18n/recipe-texts.kk.json";
-describe("казахские тексты рецептов", () => {
+import textsEn from "@/data/i18n/recipe-texts.en.json";
+describe.each([["kk", textsKk], ["en", textsEn]])("тексты рецептов: %s", (_l, texts) => {
   it("есть для всех рецептов, шагов столько же, числа сохранены", () => {
-    const kk = textsKk as Record<string, { description: string; steps: string[] }>;
+    const kk = texts as Record<string, { description: string; steps: string[] }>;
     for (const r of rs) {
       expect(kk[r.id]?.description, r.id).toBeTruthy();
       expect(kk[r.id].steps.length, r.id).toBe(r.steps.length);
       r.steps.forEach((s, i) => {
-        const nums = (x: string) => (x.match(/\d+(?:[.,]\d+)?/g) ?? []).sort().join(",");
+        const nums = (x: string) => (x.match(/\d+(?:[.,]\d+)?/g) ?? []).map((n) => n.replace(",", ".")).sort().join(",");
         expect(nums(kk[r.id].steps[i]), `${r.id}#${i}`).toBe(nums(s));
       });
     }

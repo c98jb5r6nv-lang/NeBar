@@ -90,7 +90,7 @@ export default function ShareButton({ recipe, byId, className = "", compact = fa
             ✈️ Telegram
           </a>
           <button type="button" onClick={copy} className="flex w-full items-center gap-2 border-t border-stone-100 px-4 py-3 text-left font-medium hover:bg-stone-50">
-            {copied ? t("shareCopied") : "🔗 " + (i18n.lang === "en" ? "Copy link" : i18n.lang === "kk" ? "Сілтемені көшіру" : "Скопировать ссылку")}
+            {copied ? t("shareCopied") : `🔗 ${t("copyLink")}`}
           </button>
         </div>
       )}

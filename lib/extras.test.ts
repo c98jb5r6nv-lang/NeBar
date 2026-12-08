@@ -89,7 +89,8 @@ describe("переводы", () => {
     expect(localizeAmount("2 ст. л.", "en")).toBe("2 tbsp");
     expect(localizeAmount("400 г", "en")).toBe("400 g");
     expect(localizeAmount("по вкусу", "kk")).toBe("дәміне қарай");
-    expect(localizeAmount("несколько листьев", "en")).toBe("несколько листьев");
+    expect(localizeAmount("несколько листьев", "en")).toBe("a few leaves");
+    expect(localizeAmount("500 г (казы)", "en")).toBe("500 g (kazy)");
     expect(localizeAmount("1 л", "en")).toBe("1 l");
   });
 });

@@ -23,7 +23,7 @@ interface Props {
 }
 
 export default function FridgeApp({ ingredients, recipes }: Props) {
-  const [lang, setLang] = usePersistent<Lang>("nebar:lang", "ru", isLang);
+  const [lang, setLang] = usePersistent<Lang>("nebar:lang", "kk", isLang);
   const [selected, setSelected] = usePersistent<string[]>("fridge:selected:v1", [], isStringArray);
   const [favorites, setFavorites] = usePersistent<string[]>("nebar:favorites:v1", [], isStringArray);
   const [recent, setRecent] = usePersistent<string[]>("nebar:recent:v1", [], isStringArray);
@@ -36,6 +36,10 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
   const [budget, setBudget] = usePersistent<number>("nebar:budget:v1", 2000, (v): v is number => typeof v === "number" && v > 0);
 
   const i18n = useMemo(() => makeI18n(lang), [lang]);
+  // Язык страницы для экранных дикторов и переносов слов.
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
   const byId = useMemo(() => new Map(ingredients.map((i) => [i.id, i])), [ingredients]);
   const recipeById = useMemo(() => new Map(recipes.map((r) => [r.id, r])), [recipes]);
   const basicIds = useMemo(() => new Set(ingredients.filter((i) => i.is_basic).map((i) => i.id)), [ingredients]);

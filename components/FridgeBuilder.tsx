@@ -86,7 +86,7 @@ export default function FridgeBuilder({ ingredients, selected, onToggle, onSet }
         ))}
       </div>
 
-      <div className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1" role="tablist" aria-label="Категории">
+      <div className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1" role="tablist" aria-label={t("categories")}>
         {(["all", ...CATEGORIES] as const).map((c) => {
           const active = category === c && !q;
           const count = c === "all" ? selected.length : selectedIn(c);

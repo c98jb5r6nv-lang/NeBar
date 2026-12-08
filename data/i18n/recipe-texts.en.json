@@ -1,0 +1,1486 @@
+{
+ "cheese-omelette": {
+  "description": "A classic 10-minute breakfast: a soft omelette with stretchy cheese.",
+  "steps": [
+   "Whisk the eggs with the milk and a pinch of salt with a fork until smooth.",
+   "Grate the cheese finely.",
+   "Melt the butter in a pan over medium heat and pour in the egg mixture.",
+   "Cover and cook on low heat for 4 minutes until the top sets.",
+   "Sprinkle with cheese, cover and leave for 1 more minute. Serve with herbs."
+  ]
+ },
+ "eggs-bacon-tomato": {
+  "description": "A hearty English-style breakfast in one pan.",
+  "steps": [
+   "Slice the tomato into 1 cm rounds.",
+   "Fry the bacon in a dry pan for 3 minutes until crisp, then move it to a plate.",
+   "Fry the tomatoes in the rendered fat for 1 minute on each side.",
+   "Crack in the eggs, salt them and fry for 3 minutes until the whites set.",
+   "Return the bacon, add pepper and sprinkle with herbs."
+  ]
+ },
+ "syrniki": {
+  "description": "Golden cottage cheese pancakes with a tender middle — the best homemade breakfast.",
+  "steps": [
+   "Mash the cottage cheese with a fork, add the egg, sugar and salt and mix.",
+   "Add the flour and knead a soft, slightly sticky dough.",
+   "With wet hands shape 1.5 cm thick patties and roll them in flour.",
+   "Fry in vegetable oil over medium heat for 3 minutes on one side.",
+   "Turn over, cover and fry for 4 more minutes on low heat.",
+   "Serve warm with sour cream."
+  ]
+ },
+ "oatmeal": {
+  "description": "Creamy 10-minute oatmeal that goes with anything.",
+  "steps": [
+   "Bring the milk and water to a boil in a small pot.",
+   "Add the oats, sugar and salt and stir.",
+   "Cook on low heat for 5 minutes, stirring now and then.",
+   "Take off the heat, add butter and let it rest covered for 2 minutes."
+  ]
+ },
+ "pasta-sausages-cheese": {
+  "description": "A student classic: quick, filling and very homely.",
+  "steps": [
+   "Boil water, salt it and add the pasta.",
+   "Cook the pasta for 9 minutes (or as the packet says) and drain.",
+   "While the pasta cooks, slice the sausages into rounds and fry for 3 minutes.",
+   "Mix the pasta with the sausages and butter; add tomato paste if you like.",
+   "Sprinkle with grated cheese and stir so it melts."
+  ]
+ },
+ "carbonara": {
+  "description": "An Italian classic with bacon and a silky egg-and-cheese sauce.",
+  "steps": [
+   "Put water on for the pasta and salt it once it boils.",
+   "Whisk the yolks and egg with the grated cheese and plenty of pepper.",
+   "Cut the bacon into strips and fry with a crushed garlic clove for 5 minutes, then remove the garlic.",
+   "Cook the pasta for 8 minutes until al dente; save half a glass of the water.",
+   "Take the pan off the heat, add the pasta to the bacon, pour in the egg mixture and a little pasta water.",
+   "Stir quickly for 1 minute until the sauce turns creamy. Serve at once."
+  ]
+ },
+ "creamy-chicken-mushrooms": {
+  "description": "Tender chicken in a creamy mushroom sauce — great with rice, buckwheat or pasta.",
+  "steps": [
+   "Cube the fillet, slice the mushrooms and finely chop the onion.",
+   "Fry the chicken in oil over high heat for 5 minutes until golden, then set aside.",
+   "In the same pan fry the onion and mushrooms for 7 minutes, adding the garlic at the end.",
+   "Return the chicken, pour in the cream, season with salt and pepper.",
+   "Simmer on low heat for 8 minutes until the sauce thickens.",
+   "Sprinkle with herbs and serve."
+  ]
+ },
+ "fried-potatoes-mushrooms": {
+  "description": "Fried potatoes with a crispy crust, just like grandma's.",
+  "steps": [
+   "Cut the potatoes into sticks, rinse and pat dry with a towel.",
+   "Heat the oil and lay the potatoes in a single layer. Fry for 10 minutes without stirring.",
+   "Separately fry the mushrooms with the onion for 7 minutes until golden.",
+   "Turn the potatoes and fry for 8 more minutes until done.",
+   "Combine with the mushrooms, salt only at the very end and sprinkle with herbs."
+  ]
+ },
+ "buckwheat-merchant": {
+  "description": "Buckwheat with mince and vegetables in tomato sauce — dinner in one pan.",
+  "steps": [
+   "Rinse the buckwheat. Dice the onion and grate the carrot.",
+   "Fry the onion and carrot in oil for 5 minutes.",
+   "Add the mince and fry for 7 minutes, breaking up the lumps.",
+   "Stir in the tomato paste, salt and pepper and fry for 1 minute.",
+   "Add the buckwheat, pour in hot water and level it out.",
+   "Cover and simmer on low heat for 20 minutes until the water is absorbed."
+  ]
+ },
+ "egg-fried-rice": {
+  "description": "An Asian recipe that rescues yesterday's rice.",
+  "steps": [
+   "If the rice is raw, boil it in salted water for 15 minutes and let it cool.",
+   "Finely dice the carrot, onion and pepper.",
+   "Stir-fry the vegetables over high heat for 4 minutes.",
+   "Push the vegetables to the side, crack in the eggs and scramble quickly.",
+   "Add the rice and soy sauce and stir-fry for 3 minutes."
+  ]
+ },
+ "cucumber-tomato-salad": {
+  "description": "A 5-minute summer salad — with potatoes, meat or just bread.",
+  "steps": [
+   "Cut the cucumbers into half-moons and the tomatoes into wedges.",
+   "Thinly slice the onion and herbs.",
+   "Salt, dress with sour cream and mix right before serving."
+  ]
+ },
+ "hot-sandwiches": {
+  "description": "Crispy sandwiches from the pan or oven — the perfect snack.",
+  "steps": [
+   "Spread the bread with butter or mayonnaise.",
+   "Top with ham, tomato slices and grated cheese.",
+   "Cook in a covered pan on low heat for 5 minutes until the cheese melts (or 7 minutes in the oven at 200 °C)."
+  ]
+ },
+ "chicken-shawarma": {
+  "description": "Juicy shawarma with crunchy vegetables and garlic sauce — better than the kiosk.",
+  "steps": [
+   "Cut the fillet into thin strips, add salt and pepper.",
+   "Fry the chicken in oil over high heat for 7 minutes.",
+   "Mix the sour cream, mayonnaise and pressed garlic — that's the sauce.",
+   "Thinly shred the cabbage and slice the cucumber and tomato.",
+   "Spread sauce on the lavash, add the chicken and vegetables and roll it up tightly.",
+   "Toast the shawarma in a dry pan for 2 minutes on each side."
+  ]
+ },
+ "avocado-toast-egg": {
+  "description": "A trendy, healthy breakfast with a runny-yolk egg.",
+  "steps": [
+   "Toast the bread in a toaster or a dry pan.",
+   "Mash the avocado flesh with a fork with salt and pepper.",
+   "Bring water to a gentle simmer, make a whirlpool and carefully slip in an egg.",
+   "Poach the egg for 3 minutes and lift it out with a slotted spoon. Repeat with the second.",
+   "Spread the avocado on the toast, top with the eggs and sprinkle with herbs."
+  ]
+ },
+ "zucchini-fritters": {
+  "description": "Light vegetable fritters — a great dinner or snack with sour cream.",
+  "steps": [
+   "Coarsely grate the zucchini, salt it and leave for 5 minutes.",
+   "Squeeze out the juice well with your hands.",
+   "Add the egg, flour, garlic and herbs and mix.",
+   "Spoon onto hot oil and fry for 3 minutes on each side.",
+   "Serve with sour cream."
+  ]
+ },
+ "scrambled-eggs": {
+  "description": "Soft French-style scrambled eggs cooked on low heat.",
+  "steps": [
+   "Whisk the eggs with the cream and salt.",
+   "Melt the butter on low heat and pour in the eggs.",
+   "Stir slowly with a spatula for 3 minutes and take off the heat while the eggs are still moist.",
+   "Sprinkle with green onion."
+  ]
+ },
+ "spinach-feta-omelette": {
+  "description": "A Mediterranean omelette: spinach, salty feta and a little milk.",
+  "steps": [
+   "Fry the spinach in butter for 1 minute.",
+   "Whisk the eggs with milk and salt and pour over the spinach.",
+   "Crumble the feta on top.",
+   "Cook covered on low heat for 4 minutes."
+  ]
+ },
+ "shakshuka": {
+  "description": "Eggs baked in a spiced tomato and pepper sauce — a Middle Eastern breakfast.",
+  "steps": [
+   "Chop the onion, pepper and garlic and fry in oil for 5 minutes.",
+   "Add the chopped tomatoes and spices and simmer for 10 minutes into a thick sauce.",
+   "Make 4 hollows with a spoon and crack an egg into each.",
+   "Cover and cook for 6 minutes until the whites set.",
+   "Sprinkle with herbs and serve straight from the pan."
+  ]
+ },
+ "french-toast": {
+  "description": "Bread soaked in egg and milk, crisp outside and soft inside.",
+  "steps": [
+   "Whisk the eggs with the milk, sugar and cinnamon.",
+   "Dip the bread into the mixture on both sides.",
+   "Fry in butter for 2 minutes on each side until golden.",
+   "Serve with berries or honey."
+  ]
+ },
+ "thin-pancakes": {
+  "description": "Lacy crepes for sweet or savory fillings.",
+  "steps": [
+   "Whisk the eggs with sugar and salt and pour in half the milk.",
+   "Add the flour and stir until smooth, then pour in the rest of the milk and the oil.",
+   "Let the batter rest for 15 minutes.",
+   "Cook the crepes in a hot pan for 1 minute on each side.",
+   "Brush the stack with butter and serve with condensed milk."
+  ]
+ },
+ "kefir-fritters": {
+  "description": "Tall, fluffy fritters just like grandma's.",
+  "steps": [
+   "Warm the kefir slightly and stir in the egg, sugar, salt and baking soda.",
+   "Add the flour and mix a batter as thick as sour cream.",
+   "Leave the batter for 5 minutes.",
+   "Fry the fritters over medium heat for 2 minutes on each side."
+  ]
+ },
+ "american-pancakes": {
+  "description": "A fluffy stack of pancakes — with honey, berries or maple syrup.",
+  "steps": [
+   "Mix the flour, baking powder, sugar and salt.",
+   "Separately whisk the eggs with the milk and melted butter.",
+   "Combine, stir until smooth and let rest for 5 minutes.",
+   "Cook in a dry pan for 2 minutes on each side, until bubbles appear on top."
+  ]
+ },
+ "banana-oat-pancakes": {
+  "description": "Healthy pancakes with no flour or sugar — just three ingredients.",
+  "steps": [
+   "Mash the bananas with a fork into a purée.",
+   "Mix with the eggs and oats and let rest for 5 minutes.",
+   "Cook small pancakes on low heat for 2 minutes on each side.",
+   "Serve with honey."
+  ]
+ },
+ "semolina-porridge": {
+  "description": "Smooth semolina porridge like in childhood, without a single lump.",
+  "steps": [
+   "Bring the milk with sugar and salt to a boil.",
+   "Pour in the semolina in a thin stream, whisking constantly.",
+   "Cook on low heat for 3 minutes, stirring.",
+   "Add butter and let it stand covered for 2 minutes."
+  ]
+ },
+ "millet-pumpkin-porridge": {
+  "description": "A sunny autumn porridge with pumpkin and milk.",
+  "steps": [
+   "Rinse the millet several times with hot water.",
+   "Dice the pumpkin small and boil it in water for 10 minutes.",
+   "Add the millet, milk, sugar and salt.",
+   "Cook on low heat for 20 minutes, stirring.",
+   "Add butter and let it rest for 5 minutes."
+  ]
+ },
+ "cottage-casserole": {
+  "description": "A soft cottage cheese bake with semolina and raisins — breakfast for several days.",
+  "steps": [
+   "Mix the cottage cheese, eggs, sugar, sour cream and semolina.",
+   "Add the raisins and leave for 10 minutes so the semolina swells.",
+   "Spread in a buttered dish.",
+   "Bake at 180 °C for 35 minutes until golden.",
+   "Let cool for 10 minutes before slicing."
+  ]
+ },
+ "lazy-khachapuri": {
+  "description": "A cheesy kefir flatbread with no dough fuss.",
+  "steps": [
+   "Grate the cheese and mix with the kefir, egg, flour and chopped herbs.",
+   "Melt butter in a pan and spread the mixture in an even layer.",
+   "Fry covered on low heat for 7 minutes.",
+   "Flip it using a plate and fry for 5 more minutes."
+  ]
+ },
+ "breakfast-burrito": {
+  "description": "A hearty breakfast that's easy to take with you.",
+  "steps": [
+   "Whisk the eggs with salt and scramble them in butter for 3 minutes.",
+   "Lay the eggs, ham, tomato and grated cheese on the lavash.",
+   "Fold into a tight parcel.",
+   "Toast in a dry pan for 2 minutes on each side."
+  ]
+ },
+ "yogurt-bowl": {
+  "description": "A 5-minute breakfast with no stove.",
+  "steps": [
+   "Spoon the yogurt into a bowl.",
+   "Slice the banana into rounds.",
+   "Top with the banana, berries, nuts and oats and drizzle with honey."
+  ]
+ },
+ "green-beans-eggs": {
+  "description": "A light warm breakfast or side in 15 minutes.",
+  "steps": [
+   "Boil the beans in salted water for 5 minutes and drain.",
+   "Fry the beans with garlic in oil for 3 minutes.",
+   "Pour in the beaten eggs and stir for 2 minutes until set."
+  ]
+ },
+ "borscht": {
+  "description": "Rich borscht with beef, beetroot and cabbage.",
+  "steps": [
+   "Cover the beef with water, bring to a boil, skim and simmer for 60 minutes.",
+   "Cut the beetroot into strips and stew with the vinegar and tomato paste for 15 minutes.",
+   "Fry the onion and carrot in oil for 5 minutes.",
+   "Take out the meat, add the potatoes and cabbage to the broth and cook for 10 minutes.",
+   "Return the chopped meat, add the beetroot, the fried vegetables, bay leaf and garlic and cook for 10 minutes.",
+   "Let the borscht rest covered for 15 minutes and serve with sour cream."
+  ]
+ },
+ "chicken-noodle-soup": {
+  "description": "A light homemade soup that cures everything.",
+  "steps": [
+   "Cover the chicken with cold water, bring to a boil, skim and simmer for 25 minutes.",
+   "Add cubed potatoes, a whole onion and grated carrot and cook for 10 minutes.",
+   "Remove the onion, add the noodles and cook for 5 minutes.",
+   "Season with salt and add the bay leaf and herbs."
+  ]
+ },
+ "mushroom-cream-soup": {
+  "description": "A velvety mushroom soup with cream.",
+  "steps": [
+   "Fry the onion in butter for 3 minutes, add the mushrooms and fry for 10 minutes.",
+   "Add water and the chopped potatoes and cook for 15 minutes.",
+   "Blend the soup until smooth.",
+   "Pour in the cream, season and heat for 2 minutes without boiling."
+  ]
+ },
+ "pumpkin-cream-soup": {
+  "description": "A bright autumn soup with ginger and cream.",
+  "steps": [
+   "Fry the onion and carrot in oil for 5 minutes.",
+   "Add cubed pumpkin and ginger and cover with water.",
+   "Cook for 20 minutes until the pumpkin is soft.",
+   "Blend, pour in the cream and heat for 2 minutes.",
+   "Serve with sesame seeds."
+  ]
+ },
+ "lentil-soup": {
+  "description": "A thick, warming purée soup with cumin and lemon.",
+  "steps": [
+   "Fry the onion and carrot in butter for 5 minutes.",
+   "Add the tomato paste and cumin and heat for 1 minute.",
+   "Add the rinsed lentils and cover with water.",
+   "Cook for 20 minutes until the lentils fall apart.",
+   "Blend and salt. Serve with lemon and chili flakes."
+  ]
+ },
+ "solyanka": {
+  "description": "A sour, salty and smoky soup for true fans.",
+  "steps": [
+   "Cut all the meats into strips.",
+   "Fry the onion in oil for 3 minutes, add the meats and fry for 5 minutes.",
+   "Add the tomato paste and sliced pickles and stew for 5 minutes.",
+   "Transfer to boiling water, add the bay leaf and cook for 15 minutes.",
+   "Add the olives, turn off the heat and let rest for 10 minutes. Serve with lemon and sour cream."
+  ]
+ },
+ "shchi": {
+  "description": "A simple, light Russian cabbage soup.",
+  "steps": [
+   "Bring water or ready meat stock to a boil.",
+   "Add the potatoes and shredded cabbage and cook for 15 minutes.",
+   "Fry the onion, carrot and tomatoes in oil for 7 minutes.",
+   "Add the fried vegetables to the soup with the bay leaf and cook for 10 minutes.",
+   "Serve with sour cream and herbs."
+  ]
+ },
+ "okroshka": {
+  "description": "A cold summer soup — a lifesaver in the heat.",
+  "steps": [
+   "Boil the potatoes in their skins for 20 minutes and the eggs for 10 minutes, then cool.",
+   "Finely dice the potatoes, eggs, cucumbers, radishes and sausage.",
+   "Finely chop the herbs and green onion.",
+   "Mix everything, pour over kefir with cold water, salt and add mustard."
+  ]
+ },
+ "ukha": {
+  "description": "A clear fish soup with potatoes and herbs.",
+  "steps": [
+   "Put a whole onion, carrot rounds and cubed potatoes into boiling water and cook for 10 minutes.",
+   "Add the fish pieces and the bay leaf.",
+   "Simmer on low heat for 10 minutes without a rolling boil.",
+   "Salt, add the herbs and let rest for 10 minutes."
+  ]
+ },
+ "gazpacho": {
+  "description": "A cold Spanish tomato soup with no cooking.",
+  "steps": [
+   "Pour boiling water over the tomatoes and peel them.",
+   "Roughly chop all the vegetables and add the bread and garlic.",
+   "Blend with the oil and vinegar until smooth and salt.",
+   "Chill in the fridge for 30 minutes and serve cold."
+  ]
+ },
+ "meatball-soup": {
+  "description": "A kids' favorite soup with tiny meatballs.",
+  "steps": [
+   "Season the mince with salt and pepper and with wet hands shape walnut-sized meatballs.",
+   "Add the potatoes to boiling water and cook for 10 minutes.",
+   "Drop in the meatballs and cook for 10 minutes, skimming off the foam.",
+   "Add the fried onion and carrot and the bay leaf and cook for 5 minutes. Sprinkle with herbs."
+  ]
+ },
+ "cheese-chicken-soup": {
+  "description": "A creamy soup with processed cheese — ready in half an hour.",
+  "steps": [
+   "Cube the fillet and cook it in water for 10 minutes.",
+   "Add the potatoes and cook for 10 minutes.",
+   "Fry the onion and carrot for 5 minutes and add them to the soup.",
+   "Add the processed cheese and stir for 3 minutes until it dissolves.",
+   "Salt and sprinkle with herbs."
+  ]
+ },
+ "quick-ramen": {
+  "description": "Homemade ramen with a fragrant broth and a soft-boiled egg.",
+  "steps": [
+   "Boil the eggs for 7 minutes, cool in cold water and peel.",
+   "Bring water to a boil with soy sauce, garlic and ginger and cook for 5 minutes.",
+   "Add the mushrooms, chicken strips and noodles and cook for 4 minutes.",
+   "Ladle into bowls and top with egg halves, green onion and sesame."
+  ]
+ },
+ "shurpa": {
+  "description": "A thick Eastern soup with big pieces of meat and vegetables.",
+  "steps": [
+   "Cover the lamb with cold water, bring to a boil, skim and simmer for 60 minutes.",
+   "Add roughly chopped carrot, onion and pepper and cook for 15 minutes.",
+   "Add the potatoes in large chunks and cook for 15 minutes.",
+   "Add the tomatoes, spices and salt and cook for 10 minutes. Serve with herbs."
+  ]
+ },
+ "olivier": {
+  "description": "The top holiday salad you'll want on weekdays too.",
+  "steps": [
+   "Boil the potatoes and carrots in their skins for 25 minutes and the eggs for 10 minutes, then cool.",
+   "Dice everything into the same small cubes.",
+   "Add the drained peas.",
+   "Dress with mayonnaise, salt and mix. Chill before serving."
+  ]
+ },
+ "vinaigrette": {
+  "description": "A bright meat-free salad of boiled vegetables.",
+  "steps": [
+   "Boil the beetroot for 40 minutes and the potatoes and carrots for 25 minutes, then cool.",
+   "Finely dice the vegetables and pickles.",
+   "First mix the beetroot with the oil so it doesn't stain everything else.",
+   "Add the remaining vegetables and peas, salt and mix."
+  ]
+ },
+ "caesar": {
+  "description": "A crunchy salad with chicken, croutons and parmesan.",
+  "steps": [
+   "Salt the fillet and fry in oil for 6 minutes on each side, then slice.",
+   "Cube the bread and toast it in a pan with garlic for 5 minutes.",
+   "Mix the mayonnaise, mustard, lemon juice and grated garlic — that's the dressing.",
+   "Tear the lettuce by hand, add the chicken, croutons and dressing and sprinkle with parmesan."
+  ]
+ },
+ "greek-salad": {
+  "description": "Juicy vegetables, feta and olives with olive oil.",
+  "steps": [
+   "Roughly chop the tomatoes, cucumber and pepper and slice the onion into half-rings.",
+   "Add the olives and salt.",
+   "Top with feta cubes, drizzle with oil and sprinkle with herbs."
+  ]
+ },
+ "crab-salad": {
+  "description": "A party classic with corn and rice.",
+  "steps": [
+   "Boil the rice for 15 minutes and the eggs for 10 minutes, then cool.",
+   "Dice the crab sticks, eggs and cucumber.",
+   "Add the drained corn and the rice.",
+   "Dress with mayonnaise and salt."
+  ]
+ },
+ "herring-under-fur": {
+  "description": "A layered holiday salad with herring and beetroot.",
+  "steps": [
+   "Boil the beetroot for 40 minutes, the potatoes and carrots for 25 minutes and the eggs for 10 minutes, then cool and peel.",
+   "Dice the herring and lay it as the first layer, topped with finely chopped onion.",
+   "Then grate the potatoes, carrots, eggs and beetroot in layers, spreading each layer with mayonnaise.",
+   "Let the salad soak in the fridge for at least 1 hour."
+  ]
+ },
+ "caprese": {
+  "description": "An Italian starter of tomatoes, mozzarella and basil.",
+  "steps": [
+   "Slice the tomatoes and mozzarella into 1 cm rounds.",
+   "Arrange them overlapping, alternating with basil leaves.",
+   "Season with salt and pepper and drizzle with olive oil."
+  ]
+ },
+ "coleslaw": {
+  "description": "American cabbage salad with a creamy dressing.",
+  "steps": [
+   "Thinly shred the cabbage, salt it and squeeze lightly by hand.",
+   "Grate the carrot.",
+   "Mix the mayonnaise, sour cream, vinegar and sugar.",
+   "Dress the vegetables and let stand for 10 minutes."
+  ]
+ },
+ "beet-garlic-salad": {
+  "description": "A simple, very tasty salad of boiled beetroot.",
+  "steps": [
+   "Boil the beetroot for 40 minutes and cool.",
+   "Coarsely grate the beetroot and add pressed garlic.",
+   "Add chopped nuts and raisins, dress with mayonnaise and salt."
+  ]
+ },
+ "tuna-salad": {
+  "description": "A filling protein salad in 15 minutes.",
+  "steps": [
+   "Boil the eggs for 10 minutes, cool and cut into quarters.",
+   "Tear the lettuce and slice the cucumber and tomato.",
+   "Add the tuna, corn and eggs.",
+   "Drizzle with oil and lemon juice and salt."
+  ]
+ },
+ "korean-carrot": {
+  "description": "Spicy marinated carrots — better than store-bought.",
+  "steps": [
+   "Grate the carrots into long strips, salt, add sugar and vinegar and squeeze by hand.",
+   "Add pressed garlic, paprika and chili flakes.",
+   "Heat the oil until it just smokes and pour it over the carrots.",
+   "Mix and let marinate for 10 minutes (overnight is even better)."
+  ]
+ },
+ "bean-salad": {
+  "description": "A filling salad from what's in the cupboard.",
+  "steps": [
+   "Toast bread cubes in a dry pan for 5 minutes.",
+   "Drain the beans and corn.",
+   "Cut the sausage into strips.",
+   "Mix everything with mayonnaise and garlic; add the croutons just before serving."
+  ]
+ },
+ "vitamin-salad": {
+  "description": "A crunchy salad of cabbage, carrot and apple.",
+  "steps": [
+   "Thinly shred the cabbage, salt it and squeeze by hand.",
+   "Grate the carrot and apple.",
+   "Dress with oil, sugar and vinegar and mix."
+  ]
+ },
+ "chickpea-salad": {
+  "description": "A filling Mediterranean salad with no meat.",
+  "steps": [
+   "Rinse and dry the chickpeas.",
+   "Dice the cucumber and tomato.",
+   "Mix with the chickpeas and crumbled feta.",
+   "Dress with oil and lemon juice."
+  ]
+ },
+ "fruit-salad": {
+  "description": "A light dessert from the fruit you have at home.",
+  "steps": [
+   "Cut the fruit into cubes.",
+   "Mix and dress with yogurt and honey."
+  ]
+ },
+ "chicken-teriyaki": {
+  "description": "Juicy chicken in a glossy sweet-and-salty sauce.",
+  "steps": [
+   "Cut the boneless thighs into pieces.",
+   "Mix the soy sauce, honey, grated garlic and ginger and the starch.",
+   "Fry the chicken in oil for 8 minutes until browned.",
+   "Pour in the sauce and reduce for 4 minutes until glossy.",
+   "Sprinkle with sesame and serve with rice."
+  ]
+ },
+ "chicken-curry": {
+  "description": "A mild Indian curry that even kids will like.",
+  "steps": [
+   "Fry the onion in oil for 5 minutes, add the garlic, ginger and curry powder and heat for 1 minute.",
+   "Add the cubed chicken and fry for 7 minutes.",
+   "Pour in the cream and tomatoes and salt.",
+   "Simmer on low heat for 12 minutes. Serve with rice."
+  ]
+ },
+ "chicken-potatoes-oven": {
+  "description": "A dinner that cooks itself: everything in one dish.",
+  "steps": [
+   "Cut the potatoes into wedges and the onion into rings.",
+   "Mix the oil, paprika, herbs, garlic, salt and pepper.",
+   "Coat the chicken and potatoes with the marinade and place in a baking dish.",
+   "Bake at 200 °C for 50 minutes until golden."
+  ]
+ },
+ "honey-soy-wings": {
+  "description": "Sticky, sweet and crispy — perfect for a party.",
+  "steps": [
+   "Mix the soy sauce, honey, garlic and paprika.",
+   "Marinate the wings for 15 minutes.",
+   "Spread on a baking tray and bake at 200 °C for 35 minutes, turning once.",
+   "Sprinkle with sesame."
+  ]
+ },
+ "cheese-chicken-chops": {
+  "description": "Tender chicken in a crispy egg-and-cheese batter.",
+  "steps": [
+   "Slice the fillet lengthwise into thin steaks and pound them through cling film.",
+   "Whisk the eggs with grated cheese and salt.",
+   "Dredge the fillet in flour, then dip it in the egg and cheese mixture.",
+   "Fry in oil over medium heat for 4 minutes on each side."
+  ]
+ },
+ "liver-sour-cream": {
+  "description": "Tender liver that melts in your mouth.",
+  "steps": [
+   "Trim the liver of membranes and pat dry.",
+   "Fry the onion in oil for 5 minutes until soft.",
+   "Add the liver and fry over high heat for 4 minutes.",
+   "Add the sour cream mixed with flour, salt and simmer covered for 5 minutes."
+  ]
+ },
+ "chicken-cutlets": {
+  "description": "Juicy chicken patties for the whole family.",
+  "steps": [
+   "Soak the bread in milk.",
+   "Finely chop or mince the fillet with the onion; add the bread, egg, salt and pepper.",
+   "Shape patties with wet hands.",
+   "Fry in oil for 4 minutes on each side.",
+   "Add a little water and simmer covered for 8 minutes."
+  ]
+ },
+ "turkey-stir-fry": {
+  "description": "A quick high-heat dish, Asian style.",
+  "steps": [
+   "Cut the turkey and vegetables into thin strips.",
+   "Stir-fry the turkey over high heat for 6 minutes and set aside.",
+   "Stir-fry the carrot, pepper and zucchini for 4 minutes.",
+   "Return the turkey, add the garlic and soy sauce and fry for 2 more minutes."
+  ]
+ },
+ "chicken-broccoli-bake": {
+  "description": "A healthy bake in a creamy sauce.",
+  "steps": [
+   "Break the broccoli into florets and blanch in boiling water for 3 minutes.",
+   "Cube the chicken and season with salt and pepper.",
+   "Put the chicken and broccoli in a dish and pour over the cream with garlic.",
+   "Sprinkle with cheese and bake at 190 °C for 25 minutes."
+  ]
+ },
+ "chicken-quesadilla": {
+  "description": "A Mexican flatbread with stretchy cheese.",
+  "steps": [
+   "Fry the chicken strips for 7 minutes and salt.",
+   "On half the lavash lay the cheese, chicken, pepper and corn and fold over the other half.",
+   "Toast in a dry pan for 3 minutes on each side.",
+   "Cut into triangles."
+  ]
+ },
+ "plov": {
+  "description": "Fluffy Uzbek plov cooked in a kazan.",
+  "steps": [
+   "Cut the meat into large pieces, the onion into half-rings and the carrot into thick sticks.",
+   "Fry the meat in hot oil in the kazan for 10 minutes, add the onion and fry for 5 minutes.",
+   "Add the carrot and cumin, pour in hot water, salt and simmer for 30 minutes.",
+   "Spread the rinsed rice in an even layer, add water to 1.5 cm above the rice and push in a whole garlic head.",
+   "Cook until the water is absorbed, then cover and steam on the lowest heat for 25 minutes.",
+   "Stir and let rest for 10 minutes."
+  ]
+ },
+ "navy-pasta": {
+  "description": "A quick, filling dinner of pasta and mince.",
+  "steps": [
+   "Boil the pasta in salted water for 9 minutes.",
+   "Fry the onion in oil for 3 minutes, add the mince and fry for 10 minutes, breaking up the lumps.",
+   "Season with salt and pepper and add tomato paste if you like.",
+   "Mix the mince with the pasta and heat for 2 minutes."
+  ]
+ },
+ "homemade-cutlets": {
+  "description": "Fluffy, juicy patties from mixed mince.",
+  "steps": [
+   "Soak the bread in milk for 5 minutes.",
+   "Mix the mince with grated onion, garlic, the bread, egg, salt and pepper and knead well.",
+   "Shape patties and roll them in breadcrumbs.",
+   "Fry in oil for 4 minutes on each side.",
+   "Add a little water and simmer covered for 10 minutes."
+  ]
+ },
+ "beef-stroganoff": {
+  "description": "Beef in a tender sour cream sauce — a Russian classic.",
+  "steps": [
+   "Cut the beef into thin strips across the grain.",
+   "Sear the meat in small batches over high heat for 2 minutes each and set aside.",
+   "Fry the onion in oil for 5 minutes and sprinkle with flour.",
+   "Return the meat, add the sour cream and tomato paste and simmer on low heat for 15 minutes."
+  ]
+ },
+ "goulash": {
+  "description": "A thick, spiced paprika goulash — with mash or buckwheat.",
+  "steps": [
+   "Cube the beef and brown it in batches for 5 minutes.",
+   "Add the onion and carrot and fry for 5 minutes.",
+   "Add the flour and paprika, then the tomato paste, and stir.",
+   "Pour in hot water, add the bay leaf and simmer covered for 80 minutes until tender."
+  ]
+ },
+ "pork-chops": {
+  "description": "Juicy chops with a golden crust.",
+  "steps": [
+   "Slice the pork 1.5 cm thick and pound it.",
+   "Season with salt and pepper on both sides.",
+   "Dredge in flour, then dip in beaten eggs.",
+   "Fry in oil for 4 minutes on each side."
+  ]
+ },
+ "meatballs-tomato": {
+  "description": "Soft rice meatballs in a tomato and sour cream gravy.",
+  "steps": [
+   "Boil the rice for 10 minutes until half-cooked.",
+   "Mix the mince with the rice, half the onion, the egg, salt and pepper and shape meatballs.",
+   "Fry the meatballs in oil for 2 minutes on each side.",
+   "Fry the remaining onion and carrot, add the tomato paste, sour cream and water.",
+   "Pour the sauce over the meatballs and simmer covered for 25 minutes."
+  ]
+ },
+ "stuffed-peppers": {
+  "description": "Peppers with meat and rice, stewed in tomato sauce.",
+  "steps": [
+   "Boil the rice for 10 minutes and mix with the mince, salt and pepper.",
+   "Cut off the tops of the peppers, remove the seeds and stuff tightly.",
+   "Fry the onion and carrot for 5 minutes and add the tomato paste and water.",
+   "Stand the peppers in a pot, pour over the sauce and simmer covered for 45 minutes."
+  ]
+ },
+ "lazy-cabbage-rolls": {
+  "description": "The taste of cabbage rolls without fussing with the leaves.",
+  "steps": [
+   "Finely shred the cabbage, cover with boiling water for 5 minutes and squeeze out.",
+   "Boil the rice for 10 minutes.",
+   "Mix the mince, cabbage, rice, egg, salt and pepper and shape patties.",
+   "Fry for 2 minutes on each side and place in a pot.",
+   "Pour over a sauce of fried vegetables, tomato paste, sour cream and water and simmer for 30 minutes."
+  ]
+ },
+ "pork-potato-stew": {
+  "description": "Pork and potatoes stewed until tender.",
+  "steps": [
+   "Cube the pork and brown it for 10 minutes.",
+   "Add the onion and carrot and fry for 5 minutes.",
+   "Add the potatoes in large cubes, water, bay leaf and salt.",
+   "Simmer covered on low heat for 40 minutes, adding garlic and herbs at the end."
+  ]
+ },
+ "chili-con-carne": {
+  "description": "A spicy Mexican stew of mince and beans.",
+  "steps": [
+   "Fry the onion, pepper and garlic for 5 minutes.",
+   "Add the mince and fry for 8 minutes, breaking up the lumps.",
+   "Add the spices, tomatoes, beans and corn.",
+   "Simmer on low heat for 30 minutes and salt."
+  ]
+ },
+ "bolognese": {
+  "description": "An Italian meat sauce slowly simmered with tomatoes.",
+  "steps": [
+   "Finely chop the onion, carrot, celery and garlic and fry in oil for 7 minutes.",
+   "Add the mince and fry for 8 minutes.",
+   "Add the tomatoes, tomato paste and herbs and simmer on low heat for 25 minutes.",
+   "Boil the spaghetti for 9 minutes, toss with the sauce and sprinkle with parmesan."
+  ]
+ },
+ "beef-steak": {
+  "description": "A restaurant steak at home in 15 minutes.",
+  "steps": [
+   "Pat the steaks dry and salt them generously.",
+   "Heat a pan with oil until it smokes and fry the steaks for 3 minutes on each side.",
+   "Add butter and garlic and baste the meat for 1 minute.",
+   "Rest the steaks for 5 minutes, then slice and pepper."
+  ]
+ },
+ "baked-salmon": {
+  "description": "A healthy dinner in 25 minutes with almost no effort.",
+  "steps": [
+   "Place the steaks on a tray, season with salt and pepper and drizzle with oil.",
+   "Top with lemon slices and herbs.",
+   "Bake at 200 °C for 15 minutes.",
+   "Let stand for 2 minutes and serve."
+  ]
+ },
+ "fish-batter": {
+  "description": "White fish in a fluffy batter, crispy outside.",
+  "steps": [
+   "Cut the fish into portions and salt.",
+   "Whisk the eggs with the milk, flour and a pinch of salt until as thick as sour cream.",
+   "Dip the fish in the batter and fry in hot oil for 4 minutes on each side.",
+   "Serve with lemon."
+  ]
+ },
+ "fish-carrot-onion": {
+  "description": "Fish under a vegetable marinade — tasty hot or cold.",
+  "steps": [
+   "Dredge the fish pieces in flour and fry for 3 minutes on each side.",
+   "Fry the onion and grated carrot for 7 minutes.",
+   "Add the tomato paste, water, sugar and bay leaf.",
+   "Put the fish into the sauce and simmer covered for 15 minutes."
+  ]
+ },
+ "garlic-shrimp": {
+  "description": "A 10-minute Spanish tapa.",
+  "steps": [
+   "Thaw and peel the shrimp and pat dry.",
+   "Melt the butter and warm the crushed garlic and chili flakes in it for 1 minute.",
+   "Add the shrimp and fry for 2 minutes on each side until pink.",
+   "Squeeze over lemon and sprinkle with herbs."
+  ]
+ },
+ "shrimp-cream-pasta": {
+  "description": "Restaurant-style pasta in 25 minutes.",
+  "steps": [
+   "Boil the spaghetti in salted water for 9 minutes.",
+   "Fry the garlic in butter for 1 minute, add the shrimp and fry for 3 minutes.",
+   "Pour in the cream and reduce for 4 minutes.",
+   "Add the spaghetti and parmesan and toss."
+  ]
+ },
+ "salmon-poke": {
+  "description": "A Hawaiian bowl with rice, fish and avocado.",
+  "steps": [
+   "Boil the rice for 15 minutes, season with vinegar and a pinch of sugar and cool.",
+   "Dice the salmon, avocado and cucumber.",
+   "Mix the salmon with soy sauce.",
+   "Put the rice in bowls, top with the fish and vegetables and sprinkle with sesame and onion."
+  ]
+ },
+ "tuna-tomato-pasta": {
+  "description": "A Mediterranean pasta from tins and tomatoes.",
+  "steps": [
+   "Boil the pasta for 9 minutes.",
+   "Fry the garlic in oil for 1 minute, add the chopped tomatoes and simmer for 7 minutes.",
+   "Add the tuna and olives and heat for 2 minutes.",
+   "Toss with the pasta and sprinkle with basil."
+  ]
+ },
+ "squid-onion": {
+  "description": "Tender squid that cooks in just 3 minutes.",
+  "steps": [
+   "Clean the squid, scald and cut into rings.",
+   "Fry the onion for 5 minutes until golden.",
+   "Add the squid and fry for no more than 3 minutes, or it turns rubbery.",
+   "Add sour cream if you like and heat for 1 minute."
+  ]
+ },
+ "herring-potatoes": {
+  "description": "A simple, much-loved dinner.",
+  "steps": [
+   "Boil the potatoes in salted water for 20 minutes.",
+   "Cut the herring into pieces and the onion into thin rings.",
+   "Drizzle the onion and herring with oil.",
+   "Serve with hot potatoes, butter and herbs."
+  ]
+ },
+ "chicken-alfredo": {
+  "description": "Creamy pasta with parmesan and chicken.",
+  "steps": [
+   "Boil the pasta in salted water for 9 minutes.",
+   "Fry the chicken pieces in butter for 7 minutes.",
+   "Add the garlic and cream and reduce for 3 minutes.",
+   "Stir in the parmesan, add the pasta, pepper and toss."
+  ]
+ },
+ "mac-and-cheese": {
+  "description": "American macaroni in a thick cheese sauce.",
+  "steps": [
+   "Boil the macaroni for 8 minutes.",
+   "Melt the butter, add the flour and cook for 1 minute.",
+   "Pour in the milk, whisking, and cook for 3 minutes until thick.",
+   "Stir in the grated cheese and mustard, add the macaroni and mix."
+  ]
+ },
+ "buckwheat-mushrooms": {
+  "description": "Fragrant buckwheat with fried mushrooms.",
+  "steps": [
+   "Rinse the buckwheat, cover with water, salt and cook covered for 15 minutes.",
+   "Fry the onion and mushrooms in oil for 10 minutes.",
+   "Mix with the buckwheat and add butter."
+  ]
+ },
+ "mushroom-risotto": {
+  "description": "A creamy Italian risotto with parmesan.",
+  "steps": [
+   "Fry the onion in olive oil for 3 minutes, add the mushrooms and fry for 7 minutes.",
+   "Add the rice and toast for 2 minutes, stirring.",
+   "Add hot water a ladle at a time, stirring and waiting for it to be absorbed — about 20 minutes.",
+   "Take off the heat, stir in the butter and parmesan and cover for 2 minutes."
+  ]
+ },
+ "bulgur-vegetables": {
+  "description": "Fluffy bulgur — a quick alternative to rice.",
+  "steps": [
+   "Fry the onion, carrot and pepper for 5 minutes.",
+   "Add the bulgur and tomato paste and heat for 2 minutes.",
+   "Pour in hot water, salt and cook covered for 15 minutes."
+  ]
+ },
+ "mashed-potatoes": {
+  "description": "Fluffy mash with milk and butter.",
+  "steps": [
+   "Peel and halve the potatoes and boil in salted water for 20 minutes.",
+   "Drain the water.",
+   "Add hot milk and butter and mash until fluffy."
+  ]
+ },
+ "potato-wedges": {
+  "description": "Crispy spiced wedges from the oven.",
+  "steps": [
+   "Cut the unpeeled potatoes into wedges.",
+   "Toss with the oil, paprika, herbs and salt.",
+   "Spread on a tray in one layer and bake at 200 °C for 35 minutes, turning once."
+  ]
+ },
+ "draniki": {
+  "description": "Crispy potato pancakes with sour cream.",
+  "steps": [
+   "Finely grate the potatoes and onion and squeeze out the juice.",
+   "Add the egg, flour and salt.",
+   "Spoon into hot oil and fry for 3 minutes on each side.",
+   "Serve with sour cream."
+  ]
+ },
+ "vegetable-stew": {
+  "description": "A summer stew of whatever vegetables you have.",
+  "steps": [
+   "Dice all the vegetables.",
+   "Fry the onion and carrot for 5 minutes.",
+   "Add the eggplant, pepper and potatoes and fry for 5 minutes.",
+   "Add the zucchini, tomatoes and garlic and simmer covered for 20 minutes. Salt and sprinkle with herbs."
+  ]
+ },
+ "eggplant-garlic": {
+  "description": "A favorite summer starter, “mother-in-law's tongue”.",
+  "steps": [
+   "Slice the eggplants into rounds, salt, leave for 10 minutes and blot dry.",
+   "Fry in oil for 3 minutes on each side.",
+   "Spread the rounds with garlic mayonnaise and top each with a tomato slice.",
+   "Sprinkle with herbs."
+  ]
+ },
+ "cauliflower-batter": {
+  "description": "Crispy florets — a side or a snack.",
+  "steps": [
+   "Break the cauliflower into florets and boil in salted water for 5 minutes.",
+   "Whisk the eggs with flour and salt.",
+   "Dip the florets in the batter and fry in oil for 5 minutes until golden."
+  ]
+ },
+ "garlic-broccoli": {
+  "description": "A bright, healthy side in 10 minutes.",
+  "steps": [
+   "Blanch the broccoli in boiling water for 3 minutes.",
+   "Warm the garlic in oil for 1 minute.",
+   "Add the broccoli and fry for 2 minutes, salt and squeeze over lemon."
+  ]
+ },
+ "lentil-dal": {
+  "description": "An Indian spiced lentil stew.",
+  "steps": [
+   "Fry the onion, garlic and ginger for 4 minutes.",
+   "Add the curry powder and heat for 1 minute.",
+   "Add the lentils, tomatoes and water.",
+   "Cook for 20 minutes, stirring. Serve with rice or flatbread."
+  ]
+ },
+ "hummus": {
+  "description": "A smooth chickpea dip — for flatbread and vegetables.",
+  "steps": [
+   "Drain the chickpeas, saving 3 tbsp of the liquid.",
+   "Blend the chickpeas with garlic, lemon juice, sesame and oil.",
+   "Add the liquid until the hummus is creamy.",
+   "Salt and drizzle with oil."
+  ]
+ },
+ "wok-noodles": {
+  "description": "Like takeaway, only tastier and cheaper.",
+  "steps": [
+   "Boil the noodles for 4 minutes and rinse with cold water.",
+   "Stir-fry the chicken strips over high heat for 5 minutes.",
+   "Add the vegetables and garlic and fry for 3 minutes.",
+   "Add the noodles and soy sauce, fry for 2 minutes and sprinkle with sesame."
+  ]
+ },
+ "pan-pizza": {
+  "description": "Lazy pizza on a yeast-free batter.",
+  "steps": [
+   "Mix the eggs, sour cream, mayonnaise and flour until as thick as sour cream.",
+   "Pour the batter into an oiled pan.",
+   "Spread with ketchup and top with sausage, tomatoes and grated cheese.",
+   "Cook covered on low heat for 10 minutes."
+  ]
+ },
+ "margherita": {
+  "description": "Homemade pizza on a thin yeast dough.",
+  "steps": [
+   "Dissolve the yeast and sugar in warm water, add the flour, salt and oil and knead a dough.",
+   "Leave the dough somewhere warm for 40 minutes.",
+   "Roll out thinly and spread with puréed tomatoes and salt.",
+   "Top with mozzarella and bake at 230 °C for 12 minutes. Sprinkle with basil."
+  ]
+ },
+ "bruschetta": {
+  "description": "An Italian starter on toasted bread.",
+  "steps": [
+   "Toast the bread in a dry pan for 2 minutes on each side.",
+   "Rub the warm bread with garlic.",
+   "Dice the tomatoes, salt and mix with oil and basil.",
+   "Spoon onto the bread."
+  ]
+ },
+ "guacamole": {
+  "description": "A Mexican avocado dip with lime.",
+  "steps": [
+   "Mash the avocado with a fork.",
+   "Add the lime juice and finely chopped tomato, onion and chili.",
+   "Salt and mix. Serve with flatbread or chips."
+  ]
+ },
+ "cheese-garlic-spread": {
+  "description": "A spicy cheese and egg spread — for bread and tartlets.",
+  "steps": [
+   "Boil the eggs for 10 minutes and cool.",
+   "Finely grate the cheese and eggs.",
+   "Add pressed garlic and mayonnaise and mix."
+  ]
+ },
+ "deviled-eggs": {
+  "description": "A simple starter that always fits.",
+  "steps": [
+   "Hard-boil the eggs for 10 minutes and cool.",
+   "Halve them and take out the yolks.",
+   "Mash the yolks with mayonnaise and mustard and salt.",
+   "Fill the whites and sprinkle with paprika."
+  ]
+ },
+ "stuffed-mushrooms": {
+  "description": "A hot starter from the oven.",
+  "steps": [
+   "Remove the stems, chop finely and fry with the onion for 5 minutes.",
+   "Mix with the sour cream and half the cheese.",
+   "Fill the caps and sprinkle with the rest of the cheese.",
+   "Bake at 200 °C for 15 minutes."
+  ]
+ },
+ "grilled-cheese": {
+  "description": "A golden, crispy sandwich with stretchy cheese.",
+  "steps": [
+   "Butter the outer sides of the bread.",
+   "Put the cheese between the slices.",
+   "Fry over medium heat for 3 minutes on each side, pressing with a spatula."
+  ]
+ },
+ "sausage-rolls": {
+  "description": "A favorite snack for kids and adults.",
+  "steps": [
+   "Roll out the pastry and cut into strips.",
+   "Wrap each sausage in a spiral.",
+   "Brush with beaten egg and sprinkle with sesame.",
+   "Bake at 200 °C for 20 minutes."
+  ]
+ },
+ "ham-cheese-puffs": {
+  "description": "Hot puff pastries for breakfast or the road.",
+  "steps": [
+   "Roll out the pastry and cut into squares.",
+   "Add ham and cheese and pinch into parcels.",
+   "Brush with egg and bake at 200 °C for 20 minutes."
+  ]
+ },
+ "lavash-crab-roll": {
+  "description": "A party starter with no cooking.",
+  "steps": [
+   "Boil the eggs for 10 minutes and grate.",
+   "Spread the lavash with processed cheese mixed with mayonnaise.",
+   "Sprinkle with the eggs, grated crab sticks and herbs.",
+   "Roll up tightly and chill for 30 minutes, then slice."
+  ]
+ },
+ "salmon-rolls": {
+  "description": "A smart starter with cream cheese and cucumber.",
+  "steps": [
+   "Spread the lavash with cream cheese.",
+   "Lay thin slices of salmon, cucumber strips and herbs on top.",
+   "Roll up tightly and chill for 15 minutes.",
+   "Slice diagonally into rounds."
+  ]
+ },
+ "charlotte": {
+  "description": "The simplest apple cake from 4 ingredients.",
+  "steps": [
+   "Beat the eggs with the sugar for 7 minutes until pale and fluffy.",
+   "Gently fold in the sifted flour with a spatula.",
+   "Slice the apples and place in a greased tin.",
+   "Pour over the batter and bake at 180 °C for 40 minutes."
+  ]
+ },
+ "banana-bread": {
+  "description": "A moist loaf that rescues overripe bananas.",
+  "steps": [
+   "Mash the bananas and mix with the melted butter, eggs and sugar.",
+   "Add the flour with baking powder and cinnamon and mix.",
+   "Add the nuts and pour into a loaf tin.",
+   "Bake at 175 °C for 55 minutes."
+  ]
+ },
+ "brownie": {
+  "description": "A dense, moist chocolate cake.",
+  "steps": [
+   "Melt the chocolate with the butter over a water bath.",
+   "Beat the eggs with the sugar for 3 minutes and combine with the chocolate.",
+   "Fold in the flour and cocoa and add the nuts.",
+   "Bake at 180 °C for 25 minutes — the middle should stay moist."
+  ]
+ },
+ "mug-cake": {
+  "description": "A 5-minute microwave dessert.",
+  "steps": [
+   "In a large mug mix the flour, cocoa, sugar and baking powder.",
+   "Add the egg, milk and oil and stir thoroughly with a fork.",
+   "Microwave on full power for 90 seconds."
+  ]
+ },
+ "baked-apples": {
+  "description": "A warm autumn dessert.",
+  "steps": [
+   "Core the apples without cutting through the bottom.",
+   "Fill with honey, nuts and raisins and sprinkle with cinnamon.",
+   "Bake at 180 °C for 25 minutes."
+  ]
+ },
+ "berry-smoothie": {
+  "description": "A vitamin snack in a glass.",
+  "steps": [
+   "Put the banana, berries, milk, yogurt and honey in a blender.",
+   "Blend for 1 minute until smooth.",
+   "Pour into glasses."
+  ]
+ },
+ "lazy-vareniki": {
+  "description": "Cottage cheese dumplings in 25 minutes.",
+  "steps": [
+   "Mix the cottage cheese, egg, sugar and salt, add the flour and knead a soft dough.",
+   "Roll into a log and cut into pieces.",
+   "Drop into boiling salted water and cook for 3 minutes after they float.",
+   "Serve with sour cream or butter."
+  ]
+ },
+ "cabbage-pie": {
+  "description": "A simple kefir pie with no rolling out.",
+  "steps": [
+   "Fry the shredded cabbage in oil for 10 minutes until soft and salt.",
+   "Mix the kefir, eggs, baking soda and salt and add the flour — the batter should be like thick sour cream.",
+   "Pour half the batter into a greased tin, add the cabbage and pour over the rest.",
+   "Bake at 180 °C for 40 minutes."
+  ]
+ },
+ "hot-cocoa": {
+  "description": "A warming drink like in childhood.",
+  "steps": [
+   "Mix the cocoa with the sugar and 2 tbsp of milk into a paste.",
+   "Pour in the rest of the milk and heat, stirring, for 3 minutes without boiling."
+  ]
+ },
+ "oat-cookies": {
+  "description": "Crispy at the edges and soft inside.",
+  "steps": [
+   "Melt the butter and mix with the sugar and egg.",
+   "Add the oats, flour, cinnamon and raisins.",
+   "Spoon onto a lined tray and flatten.",
+   "Bake at 180 °C for 15 minutes."
+  ]
+ },
+ "condensed-milk-cake": {
+  "description": "A moist five-ingredient sponge with no mixer.",
+  "steps": [
+   "Whisk the condensed milk with the eggs.",
+   "Add the flour with baking powder and cocoa and mix.",
+   "Pour into a greased tin and sprinkle with nuts.",
+   "Bake at 180 °C for 35 minutes."
+  ]
+ },
+ "orange-pancakes": {
+  "description": "Cottage cheese pancakes with orange zest — a bright twist on the classic.",
+  "steps": [
+   "Zest the orange and mix the zest with the cottage cheese, egg, flour and salt.",
+   "Shape the pancakes and fry for 3 minutes on each side.",
+   "Mix the orange juice with honey and heat for 2 minutes into a syrup.",
+   "Pour the syrup over the pancakes."
+  ]
+ },
+ "beshbarmak": {
+  "description": "The centerpiece of the Kazakh and Kyrgyz table: boiled meat on thin sheets of homemade dough with onion in broth.",
+  "steps": [
+   "Cover the meat with cold water, bring to a boil, skim and simmer on low heat for 150 minutes; salt half an hour before it's done.",
+   "Knead a stiff dough from the flour, egg, 150 ml water and a pinch of salt and let it rest for 30 minutes.",
+   "Roll the dough out very thin and cut into 6–7 cm diamonds or squares.",
+   "Slice the onion into rings, pour over a ladle of hot broth with pepper and leave to steep.",
+   "Cook the dough sheets in the boiling broth for 4 minutes.",
+   "Lay the dough on a large platter, top with the sliced meat and the onion in broth. Serve the broth (sorpa) separately in bowls."
+  ]
+ },
+ "kuyrdak": {
+  "description": "A Kazakh fry-up of lamb and liver with onion and potatoes in a kazan.",
+  "steps": [
+   "Cut the lamb, liver and tail fat into small pieces.",
+   "Render the tail fat in the kazan for 5 minutes or heat oil, and fry the lamb for 10 minutes.",
+   "Add the liver and fry for 7 more minutes.",
+   "Add the onion half-rings and cubed potatoes, salt and pepper.",
+   "Cook covered on low heat for 25 minutes, stirring. Serve with herbs."
+  ]
+ },
+ "baursak": {
+  "description": "Puffy fried yeast doughnuts — no dastarkhan is complete without them.",
+  "steps": [
+   "Dissolve the yeast and sugar in warm milk and leave for 10 minutes.",
+   "Add the egg, melted butter, salt and flour and knead a soft dough.",
+   "Cover and leave somewhere warm for 60 minutes until doubled.",
+   "Roll out 1 cm thick and cut into diamonds or squares.",
+   "Fry in hot oil for 1 minute on each side until golden."
+  ]
+ },
+ "shelpek": {
+  "description": "Thin fried flatbreads made on Fridays and holidays.",
+  "steps": [
+   "Mix warm milk with the sugar, salt and baking soda.",
+   "Add the flour and knead a soft dough; let it rest for 15 minutes.",
+   "Divide into balls and roll out thin flatbreads.",
+   "Fry in oil over medium heat for 1 minute on each side."
+  ]
+ },
+ "sorpa": {
+  "description": "A rich meat broth with onion and black pepper — served with beshbarmak and drunk from a bowl.",
+  "steps": [
+   "Cover the meat with cold water, bring to a boil and skim carefully.",
+   "Add a whole onion and simmer on the lowest heat for 120 minutes without a rolling boil.",
+   "Salt, add the bay leaf and cook for 15 more minutes.",
+   "Strain and serve hot in bowls with pepper and herbs."
+  ]
+ },
+ "syrne": {
+  "description": "Lamb braised in large pieces with onion in its own juices in a kazan.",
+  "steps": [
+   "Cut the lamb into large pieces, salt and pepper.",
+   "Brown the meat in a hot kazan with tail fat for 15 minutes.",
+   "Top with onion rings and garlic, cover tightly and braise without water for 70 minutes.",
+   "Add whole or halved potatoes, salt and braise for 30 more minutes."
+  ]
+ },
+ "kespe": {
+  "description": "Homemade noodles in meat broth with vegetables.",
+  "steps": [
+   "Make a beef broth, skimming it, for 40 minutes.",
+   "Knead a stiff dough from the flour, egg, a pinch of salt and 3 tbsp water, roll out thin and cut into noodles.",
+   "Add the potatoes, carrot and onion to the broth and cook for 10 minutes.",
+   "Add the noodles and cook for 5 minutes. Serve with sliced meat and herbs."
+  ]
+ },
+ "lagman": {
+  "description": "Pulled noodles with a thick lamb and vegetable sauce.",
+  "steps": [
+   "Cut the lamb and all the vegetables into small cubes.",
+   "Fry the meat in a kazan over high heat for 10 minutes.",
+   "Add the onion and carrot, then the pepper, tomatoes, garlic and tomato paste and fry for 7 minutes.",
+   "Add the potatoes, cover with water, salt and simmer for 30 minutes (this is the vaja sauce).",
+   "Boil the noodles for 5 minutes and rinse. Put into deep bowls, pour over the sauce and sprinkle with cilantro."
+  ]
+ },
+ "manty": {
+  "description": "Big, juicy steamed dumplings with chopped lamb and onion.",
+  "steps": [
+   "Knead a dough from flour, water and salt and leave it under film for 30 minutes.",
+   "Finely chop the lamb, tail fat and onion with a knife and add salt, pepper and cumin.",
+   "Roll the dough thin and cut into 10×10 cm squares.",
+   "Add a spoon of filling and a small piece of butter to each and pinch the corners into a parcel.",
+   "Grease the steamer tiers and steam for 45 minutes. Serve with sour cream."
+  ]
+ },
+ "samsa": {
+  "description": "Crispy flaky triangles with juicy lamb and onion.",
+  "steps": [
+   "Finely chop the lamb, tail fat and onion and add salt, pepper and cumin.",
+   "Roll out the pastry and cut into 12×12 cm squares.",
+   "Put the filling in the center and fold into a triangle, pinching the edges tightly.",
+   "Brush with yolk and sprinkle with sesame.",
+   "Bake at 200 °C for 35 minutes until golden."
+  ]
+ },
+ "achichuk": {
+  "description": "A fresh tomato and onion salad served with plov.",
+  "steps": [
+   "Slice the onion into very thin half-rings, salt and squeeze by hand for 1 minute, then rinse with cold water.",
+   "Slice the tomatoes into thin half-rings.",
+   "Mix with the onion, season with salt and pepper and sprinkle with cilantro."
+  ]
+ },
+ "tashkent-salad": {
+  "description": "Crunchy green radish, boiled beef and fried onion.",
+  "steps": [
+   "Boil the beef in salted water for 60 minutes and cool.",
+   "Boil the eggs for 10 minutes.",
+   "Grate the radish into strips, salt and squeeze out.",
+   "Fry the onion half-rings in oil for 7 minutes until golden.",
+   "Mix the radish, beef strips, eggs and onion and dress with mayonnaise."
+  ]
+ },
+ "dimlama": {
+  "description": "Meat and vegetables slow-cooked in layers in their own juices, with not a drop of water.",
+  "steps": [
+   "Brown the lamb pieces in a kazan with tail fat for 10 minutes.",
+   "Layer the onion, carrot, potatoes, pepper, eggplant and tomatoes, salting each layer and sprinkling with cumin.",
+   "Put the garlic on top and cover with whole cabbage leaves.",
+   "Close the lid tightly and cook on the lowest heat for 90 minutes."
+  ]
+ },
+ "mastava": {
+  "description": "A thick Uzbek soup with rice, meat and vegetables.",
+  "steps": [
+   "Brown the cubed lamb in a pot for 10 minutes.",
+   "Add the onion, carrot, pepper and tomatoes and fry for 5 minutes.",
+   "Add water, salt and cook for 20 minutes.",
+   "Add the rinsed rice and potatoes and cook for 15 minutes. Serve with katyk or sour cream and cilantro."
+  ]
+ },
+ "ashlyamfu": {
+  "description": "A cold spicy soup with starch noodles, omelette and a vinegar dressing — the signature dish of Karakol.",
+  "steps": [
+   "Make the starch jelly: dissolve the starch in 200 ml water, heat while stirring for 3 minutes, pour into a dish and cool.",
+   "Beat the eggs, cook a thin omelette and cut into strips.",
+   "Fry the pepper, tomatoes and garlic with chili flakes in oil for 5 minutes, then add a liter of water with vinegar, salt and soy sauce and cool.",
+   "Boil the noodles for 3 minutes and rinse with cold water.",
+   "Put the noodles, jelly cubes and omelette in a bowl, pour over the cold broth and sprinkle with cilantro."
+  ]
+ },
+ "oromo": {
+  "description": "A steamed roll of thin dough with meat, onion and pumpkin.",
+  "steps": [
+   "Knead a dough from flour, water and salt and let it rest for 20 minutes.",
+   "Finely chop the meat, tail fat and onion, grate the pumpkin, salt and pepper.",
+   "Roll the dough into a large thin sheet and spread the filling over it.",
+   "Roll it up and coil it like a snail on a greased steamer tier.",
+   "Steam for 50 minutes, cut into pieces and serve with sour cream."
+  ]
+ },
+ "goshnan": {
+  "description": "A crispy meat-filled flatbread fried in a pan.",
+  "steps": [
+   "Knead a soft dough from flour, water and salt and let it rest for 15 minutes.",
+   "Mix the mince with finely chopped onion, salt, pepper and cumin.",
+   "Divide the dough in 2, roll out two flatbreads, spread the mince on one, cover with the other and pinch the edges.",
+   "Fry in oil, covered, over medium heat for 8 minutes on each side."
+  ]
+ },
+ "ganfan": {
+  "description": "Fluffy rice with stewed beef and vegetables, Dungan style.",
+  "steps": [
+   "Boil the rice in salted water for 15 minutes.",
+   "Cut the beef into thin strips and fry over high heat for 7 minutes.",
+   "Add the onion, pepper, cabbage, tomatoes and garlic and fry for 5 minutes.",
+   "Pour in the soy sauce and a little water with starch and simmer for 5 minutes into a thick gravy.",
+   "Put the rice on plates and spoon over the meat and vegetables."
+  ]
+ },
+ "boso-lagman": {
+  "description": "Fried lagman: noodles stir-fried over high heat with meat and vegetables.",
+  "steps": [
+   "Boil the noodles for 4 minutes, rinse and drizzle with oil.",
+   "Fry the beef strips over high heat for 7 minutes.",
+   "Add the onion, pepper, cabbage, beans and garlic and fry for 4 minutes, then the tomatoes for 2 minutes.",
+   "Add the noodles and soy sauce and fry, stirring constantly, for 5 minutes."
+  ]
+ },
+ "tortilla-espanola": {
+  "description": "A thick potato omelette — the star of every Spanish bar.",
+  "steps": [
+   "Slice the potatoes thinly and the onion into half-rings.",
+   "Cook the potatoes and onion gently in olive oil over medium heat for 20 minutes until soft, and salt.",
+   "Drain the excess oil and mix the potatoes with beaten eggs.",
+   "Pour into the pan and cook on low heat for 6 minutes.",
+   "Flip using a plate and cook for 4 more minutes."
+  ]
+ },
+ "paella": {
+  "description": "Spanish rice with saffron, chicken and seafood in a big pan.",
+  "steps": [
+   "Fry the chicken pieces in olive oil for 8 minutes.",
+   "Add the onion, pepper, garlic and grated tomatoes and fry for 5 minutes.",
+   "Add the rice, turmeric and paprika, pour in hot water, salt and do not stir.",
+   "Cook over medium heat for 15 minutes.",
+   "Top with the shrimp and peas, cook for 5 more minutes and let rest under a towel for 5 minutes."
+  ]
+ },
+ "french-onion-soup": {
+  "description": "Sweet caramelized onion in broth under a cap of cheesy toast.",
+  "steps": [
+   "Slice the onion into thin half-rings and cook gently in butter on low heat for 40 minutes until caramel-colored.",
+   "Add the flour and cook for 1 minute.",
+   "Pour in hot water or stock, salt and simmer for 15 minutes.",
+   "Ladle into ovenproof bowls, add the bread, sprinkle with cheese and bake at 220 °C for 7 minutes."
+  ]
+ },
+ "quiche-lorraine": {
+  "description": "An open French tart with bacon and a creamy egg filling.",
+  "steps": [
+   "Rub the cold butter into the flour and salt until crumbly, add ice water, bring into a dough and chill for 30 minutes.",
+   "Roll out the dough, line a tin with sides and bake at 200 °C for 10 minutes.",
+   "Fry the bacon with the onion for 5 minutes.",
+   "Whisk the eggs with the cream and grated cheese, add the bacon and pour into the case.",
+   "Bake at 180 °C for 30 minutes until the filling sets."
+  ]
+ },
+ "croque-monsieur": {
+  "description": "A French hot sandwich with ham, cheese and béchamel sauce.",
+  "steps": [
+   "Melt half the butter, add the flour and cook for 1 minute, pour in the milk and cook the sauce for 3 minutes until thick.",
+   "Spread the bread with mustard, add the ham and half the cheese and cover with a second slice.",
+   "Spread the sauce on top and sprinkle with the rest of the cheese.",
+   "Bake at 220 °C for 8 minutes until golden."
+  ]
+ },
+ "moussaka": {
+  "description": "A Greek bake of eggplant, meat sauce and béchamel.",
+  "steps": [
+   "Slice the eggplants into rounds, salt, blot after 15 minutes and fry in oil.",
+   "Fry the onion and garlic, add the mince and fry for 8 minutes, then the tomatoes and cinnamon, and simmer for 15 minutes.",
+   "For the béchamel heat the butter with flour, pour in the milk and cook for 5 minutes; take off the heat and stir in the egg.",
+   "Layer the eggplant and meat, pour over the béchamel and sprinkle with cheese.",
+   "Bake at 180 °C for 40 minutes and let rest for 15 minutes."
+  ]
+ },
+ "tzatziki": {
+  "description": "A refreshing Greek yogurt, cucumber and garlic sauce.",
+  "steps": [
+   "Coarsely grate the cucumber, salt and squeeze out.",
+   "Mix the yogurt with the cucumber and grated garlic.",
+   "Add the oil, lemon juice and chopped dill.",
+   "Chill for 15 minutes before serving."
+  ]
+ },
+ "schnitzel": {
+  "description": "A thin cutlet in crispy breading, fried in plenty of oil.",
+  "steps": [
+   "Slice the meat thinly and pound to 4 mm thick.",
+   "Salt and coat in flour, beaten eggs and breadcrumbs in turn.",
+   "Fry in plenty of oil with a knob of butter for 3 minutes on each side, swirling the pan.",
+   "Drain on a paper towel and serve with a lemon wedge."
+  ]
+ },
+ "swedish-meatballs": {
+  "description": "Tender meatballs in a creamy sauce, like at the famous furniture store.",
+  "steps": [
+   "Mix the mince with finely grated onion, egg, breadcrumbs, salt and pepper and roll small balls.",
+   "Fry the meatballs in oil for 8 minutes until browned and set aside.",
+   "In the same pan cook the flour for 1 minute, pour in the water and cream and cook for 3 minutes.",
+   "Return the meatballs to the sauce and simmer for 5 minutes."
+  ]
+ },
+ "lasagna": {
+  "description": "An Italian classic: layers of pasta, meat ragù, béchamel and cheese.",
+  "steps": [
+   "Fry the onion, carrot and garlic for 5 minutes, add the mince and fry for 8 minutes, then the tomatoes and herbs, and simmer for 20 minutes.",
+   "For the béchamel cook the butter with flour for 1 minute, pour in the milk, cook for 5 minutes and salt.",
+   "Layer sauce, sheets, ragù, béchamel and cheese in a dish and repeat 3–4 times.",
+   "Bake at 180 °C for 40 minutes and let rest for 10 minutes."
+  ]
+ },
+ "tiramisu": {
+  "description": "The famous Italian dessert with coffee and mascarpone cream.",
+  "steps": [
+   "Beat the yolks with the sugar until pale and stir in the mascarpone.",
+   "Whisk the whites to stiff peaks and gently fold them into the cream.",
+   "Quickly dip the biscuits in the cooled coffee and lay them in a dish.",
+   "Alternate layers of biscuits and cream, finishing with cream.",
+   "Chill for at least 6 hours and dust with cocoa before serving."
+  ]
+ },
+ "german-potato-salad": {
+  "description": "A warm salad with bacon, onion and a mustard-vinegar dressing.",
+  "steps": [
+   "Boil the potatoes in their skins for 20 minutes, peel and slice into rounds.",
+   "Fry the bacon with the onion for 5 minutes.",
+   "Mix the vinegar, mustard, oil, salt and pepper.",
+   "Pour the dressing over the warm potatoes and add the bacon and green onion."
+  ]
+ },
+ "ratatouille": {
+  "description": "Provençal vegetables baked in thin slices in tomato sauce.",
+  "steps": [
+   "Fry the onion, pepper and garlic for 5 minutes, add the tomatoes and simmer for 10 minutes, then pour the sauce into a dish.",
+   "Slice the zucchini, eggplant and tomatoes into thin rounds.",
+   "Arrange the rounds in a spiral over the sauce, alternating the vegetables.",
+   "Drizzle with oil, sprinkle with herbs and salt and cover with foil.",
+   "Bake at 180 °C for 45 minutes."
+  ]
+ }
+}

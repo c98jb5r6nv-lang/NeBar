@@ -10,6 +10,7 @@ import ingEn from "@/data/i18n/ingredients.en.json";
 import recKk from "@/data/i18n/recipes.kk.json";
 import recEn from "@/data/i18n/recipes.en.json";
 import textsKk from "@/data/i18n/recipe-texts.kk.json";
+import textsEn from "@/data/i18n/recipe-texts.en.json";
 import type { Category, CuisineId, Difficulty, Ingredient, Recipe } from "./types";
 
 export const LANGS = [
@@ -104,6 +105,8 @@ const ru = {
   timerDone: "Готово! 🔔",
   timerReset: "Сбросить таймер",
   language: "Язык",
+  copyLink: "Скопировать ссылку",
+  categories: "Категории",
   dietHalal: "☪️ Халал",
   dietVeg: "🥦 Без мяса",
   dietKids: "🧒 Для детей",
@@ -233,6 +236,8 @@ const kk: Dict = {
   timerDone: "Дайын! 🔔",
   timerReset: "Таймерді қайтару",
   language: "Тіл",
+  copyLink: "Сілтемені көшіру",
+  categories: "Санаттар",
   dietHalal: "☪️ Халал",
   dietVeg: "🥦 Етсіз",
   dietKids: "🧒 Балаларға",
@@ -344,7 +349,7 @@ const en: Dict = {
   addMissing: "🛒 Add missing items to shopping list",
   addedMissing: "✓ Missing items are on your list",
   steps: "Method",
-  stepsRuNote: "Steps are in Russian for now.",
+  stepsRuNote: "",
   enjoy: "Enjoy your meal!",
   shopping: "Shopping list",
   shoppingOpen: "Open shopping list",
@@ -361,6 +366,8 @@ const en: Dict = {
   timerDone: "Done! 🔔",
   timerReset: "Reset timer",
   language: "Language",
+  copyLink: "Copy link",
+  categories: "Categories",
   dietHalal: "☪️ Halal",
   dietVeg: "🥦 Meat-free",
   dietKids: "🧒 For kids",
@@ -441,6 +448,49 @@ const PRESET_NAMES: Record<Exclude<Lang, "ru">, Record<string, string>> = {
   en: { student: "Student set", breakfast: "Breakfast", dacha: "Country house", baking: "For baking", soup: "Soup set", sport: "Healthy / Sport" },
 };
 
+// Редкие пометки в количествах: [рус, каз, англ]. Применяются до единиц измерения.
+const PHRASES: [string, string, string][] = [
+  ["(или 500 г варёного)", "(немесе 500 г пісірілген)", "(or 500 g cooked)"],
+  ["(или щепотка шафрана)", "(немесе бір шымшым шафран)", "(or a pinch of saffron)"],
+  ["(или говяжий бульон)", "(немесе сиыр сорпасы)", "(or beef stock)"],
+  ["(или баранина)", "(немесе қой еті)", "(or lamb)"],
+  ["(или телятина)", "(немесе бұзау еті)", "(or veal)"],
+  ["(лучше твёрдый)", "(қатты түрі жақсы)", "(hard is best)"],
+  ["(для бульона)", "(сорпаға)", "(for the stock)"],
+  ["(слабосолёный)", "(аз тұздалған)", "(lightly salted)"],
+  ["(2 стейка)", "(2 стейк)", "(2 steaks)"],
+  ["(круглый)", "(дөңгелек)", "(round-grain)"],
+  ["(горячей)", "(ыстық)", "(hot)"],
+  ["(холодной)", "(суық)", "(cold)"],
+  ["(переспелых)", "(әбден піскен)", "(overripe)"],
+  ["(на кости)", "(сүйегімен)", "(on the bone)"],
+  ["(крепкого)", "(қою)", "(strong)"],
+  ["(ледяной)", "(мұздай)", "(ice-cold)"],
+  ["(казы)", "(қазы)", "(kazy)"],
+  ["2 желтка + 1 яйцо", "2 сарыуыз + 1 жұмыртқа", "2 yolks + 1 egg"],
+  ["для обвалки", "аунатуға", "for coating"],
+  ["для смазывания", "жағуға", "for brushing"],
+  ["для панировки", "панировкаға", "for breading"],
+  ["для посыпки", "себуге", "for sprinkling"],
+  ["для фритюра", "фритюрге", "for deep-frying"],
+  ["для теста", "қамырға", "for the dough"],
+  ["в воду", "суға", "into the water"],
+  ["пара веточек", "бірнеше бұтақ", "a couple of sprigs"],
+  ["пара перьев", "бірнеше сабақ", "a couple of stalks"],
+  ["пара долек", "бірнеше тісше", "a couple of cloves"],
+  ["несколько листьев", "бірнеше жапырақ", "a few leaves"],
+  ["щедро", "мол етіп", "generously"],
+  ["горошком", "бұршақ түрінде", "whole peppercorns"],
+  ["укроп", "аскөк", "dill"],
+  ["крупных шт.", "ірі дана", "large pcs"],
+  ["пакетик", "пакет", "sachet"],
+  ["пера", "сабақ", "stalks"],
+  ["кочана", "бас", "head"],
+  ["кочан", "бас", "head"],
+  ["головка", "бас", "head"],
+  ["стебель", "сабақ", "stalk"],
+];
+
 // Единицы измерения: [регулярка по-русски, каз, англ]. Порядок важен: длинные раньше коротких.
 const UNITS: [RegExp, string, string][] = [
   [/ст\.\s*л\./g, "ас қ.", "tbsp"],
@@ -460,11 +510,13 @@ const UNITS: [RegExp, string, string][] = [
   [/(\d)\s*мл\b/g, "$1 мл", "$1 ml"],
   [/(\d)\s*г\b/g, "$1 г", "$1 g"],
   [/(\d)\s*л\b/g, "$1 л", "$1 l"],
+  [/(\d)\s*см\b/g, "$1 см", "$1 cm"],
 ];
 
 export function localizeAmount(amount: string, lang: Lang): string {
   if (lang === "ru") return amount;
   let s = amount;
+  for (const [ru, kk, en] of PHRASES) s = s.split(ru).join(lang === "kk" ? kk : en);
   // \b не работает с кириллицей в JS, поэтому для г/мл/кг/л проверяем конец слова вручную.
   for (const [re, k, e] of UNITS) {
     let src = re.source.replace(/\\b/g, "(?![\\p{L}])");
@@ -481,18 +533,18 @@ export function makeI18n(lang: Lang) {
   const d = DICTS[lang];
   const ingMap: Record<string, string> | null = lang === "kk" ? ingKk : lang === "en" ? ingEn : null;
   const recMap: Record<string, string> | null = lang === "kk" ? recKk : lang === "en" ? recEn : null;
+  const texts = (lang === "kk" ? textsKk : lang === "en" ? textsEn : null) as Record<string, { description: string; steps: string[] }> | null;
   return {
     lang,
     t: (key: TKey, vars?: Record<string, string | number>) => fill(d[key], vars),
     ing: (i: Pick<Ingredient, "id" | "name"> | undefined, fallbackId = "") =>
       (i && ingMap?.[i.id]) || i?.name || fallbackId,
     title: (r: Pick<Recipe, "id" | "title">) => recMap?.[r.id] ?? r.title,
-    /** Описание и шаги: на казахском есть полный перевод, на английском пока русский текст. */
-    desc: (r: Pick<Recipe, "id" | "description">) =>
-      (lang === "kk" && (textsKk as Record<string, { description: string }>)[r.id]?.description) || r.description,
+    /** Описание и шаги рецепта на выбранном языке (если перевода нет — русский текст). */
+    desc: (r: Pick<Recipe, "id" | "description">) => texts?.[r.id]?.description || r.description,
     steps: (r: Pick<Recipe, "id" | "steps">) => {
-      const kk = lang === "kk" ? (textsKk as Record<string, { steps: string[] }>)[r.id]?.steps : undefined;
-      return kk && kk.length === r.steps.length ? kk : r.steps;
+      const tr = texts?.[r.id]?.steps;
+      return tr && tr.length === r.steps.length ? tr : r.steps;
     },
     cat: (c: Category) => (lang === "ru" ? c : CATEGORY_NAMES[lang][c]),
     cuisine: (c: CuisineId) => CUISINE_NAMES[lang][c],
