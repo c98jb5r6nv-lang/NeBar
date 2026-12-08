@@ -4,6 +4,7 @@ import { CUISINES, type Ingredient } from "@/lib/types";
 import type { RecipeMatch } from "@/lib/matcher";
 import { useI18n } from "@/lib/i18n";
 import DishCover from "./DishCover";
+import ShareButton from "./ShareButton";
 import { basicsOf, costLabel, estimateCost } from "@/lib/prices";
 
 /** Действия с карточкой, общие для всей выдачи. */
@@ -64,6 +65,9 @@ export default function RecipeCard({
         >
           {fav ? "♥" : "♡"}
         </button>
+        <div className="absolute right-15 top-3">
+          <ShareButton recipe={recipe} byId={byId} compact />
+        </div>
       </div>
       <div className="flex flex-1 flex-col p-4">
         <div className="flex flex-wrap items-center gap-1.5">

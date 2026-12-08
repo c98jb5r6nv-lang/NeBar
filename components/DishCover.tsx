@@ -21,7 +21,7 @@ const BG: Record<Category, string> = {
 
 export default function DishCover({
   recipe, byId, size = "card",
-}: { recipe: Recipe; byId: Map<string, Ingredient>; size?: "card" | "hero" }) {
+}: { recipe: Recipe; byId: Map<string, Ingredient>; size?: "card" | "hero" | "thumb" }) {
   const main = recipe.ingredients_list
     .filter((ri) => !ri.is_optional)
     .map((ri) => byId.get(ri.ingredient_id))
@@ -29,6 +29,14 @@ export default function DishCover({
   const icons = Array.from(new Set(main.map((i) => i.icon))).slice(0, 3);
   const bg = BG[main[0]?.category ?? "Базовые/Специи"];
   const hero = size === "hero";
+  if (size === "thumb") {
+    return PHOTOS.has(recipe.id) ? (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={`photos/${recipe.id}.webp`} alt="" loading="lazy" className="h-14 w-16 rounded-xl object-cover" />
+    ) : (
+      <div className={`grid h-14 w-16 place-items-center rounded-xl bg-gradient-to-br text-2xl ${bg}`}>{icons[0]}</div>
+    );
+  }
 
   if (PHOTOS.has(recipe.id)) {
     return (

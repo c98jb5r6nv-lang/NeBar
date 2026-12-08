@@ -5,7 +5,14 @@ import { CUISINES, type CuisineId, type Ingredient } from "@/lib/types";
 import type { MatchResult, RecipeMatch } from "@/lib/matcher";
 import { useI18n } from "@/lib/i18n";
 import RecipeCard, { type CardActions } from "./RecipeCard";
-import { formatPriceDate, formatTenge, PRICES, type BudgetPick } from "@/lib/prices";
+import { basicsOf, costLabel, estimateCost, formatPriceDate, formatTenge, PRICES, type BudgetPick } from "@/lib/prices";
+import { DIETS, type Diet } from "@/lib/diets";
+import { dishOfDay } from "@/lib/week";
+import type { Recipe } from "@/lib/types";
+import { scoreRecipe } from "@/lib/matcher";
+import photoIds from "@/data/photos.json";
+import DishCover from "./DishCover";
+import ShareButton from "./ShareButton";
 
 export interface Filters {
   maxTime: 15 | 30 | null;
@@ -13,7 +20,9 @@ export interface Filters {
 }
 
 /** Что показываем вместо обычной выдачи: кухню, избранное или историю. */
-export type View = CuisineId | "fav" | "recent" | "budget" | null;
+export type View = CuisineId | "fav" | "recent" | "budget" | "week" | null;
+
+const DIET_KEYS = { halal: "dietHalal", veg: "dietVeg", kids: "dietKids", pp: "dietPp", fast: "dietFast" } as const;
 
 const BUDGETS = [1000, 2000, 3000, 5000, 10000];
 
@@ -31,6 +40,10 @@ interface Props extends CardActions {
   budget: number;
   onBudgetChange: (n: number) => void;
   budgetResult: { fits: BudgetPick<RecipeMatch>[]; maybe: BudgetPick<RecipeMatch>[] } | null;
+  diets: Diet[];
+  onDietsChange: (d: Diet[]) => void;
+  allRecipes: Recipe[];
+  weekMenu: React.ReactNode;
 }
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
@@ -114,10 +127,11 @@ function Group({ title, tone, note, showMatch = true, items, byId, resetKey, act
 export default function RecipeFeed({
   result, byId, filters, onFiltersChange, hasSelection, view, onViewChange, collection,
   recentCount, onClearRecent, onCook, favorites, onToggleFavorite, shoppingIds, onAddMissing,
-  budget, onBudgetChange, budgetResult,
+  budget, onBudgetChange, budgetResult, diets, onDietsChange, allRecipes, weekMenu,
 }: Props) {
+  const [dietInfo, setDietInfo] = useState(false);
   const [customBudget, setCustomBudget] = useState("");
-  const { t, cuisine: cuisineName, locale } = useI18n();
+  const { t, cuisine: cuisineName, locale, title } = useI18n();
   const actions: CardActions = { onCook, favorites, onToggleFavorite, shoppingIds, onAddMissing };
   const setTime = (x: 15 | 30) => onFiltersChange({ ...filters, maxTime: filters.maxTime === x ? null : x });
   const empty = result.ready.length === 0 && result.almost.length === 0;
@@ -141,8 +155,9 @@ export default function RecipeFeed({
           <ViewButton on={view === "recent"} onClick={() => pick("recent")} icon="🕘" label={t("recent")} count={recentCount} activeCls="border-violet-600 bg-violet-600" />
         </div>
 
-        <div className="mt-2">
+        <div className="mt-2 grid grid-cols-2 gap-2">
           <ViewButton on={view === "budget"} onClick={() => pick("budget")} icon="💰" label={t("budget")} activeCls="border-amber-500 bg-amber-500" />
+          <ViewButton on={view === "week"} onClick={() => pick("week")} icon="📅" label={t("week")} activeCls="border-teal-600 bg-teal-600" />
         </div>
 
         <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-stone-500">{t("topByCuisine")}</p>
@@ -158,7 +173,45 @@ export default function RecipeFeed({
             {t("only100")}
           </Chip>
         </div>
+        <div className="no-scrollbar -mx-4 mt-2 flex items-center gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label={t("dietsLabel")}>
+          {DIETS.map((d) => (
+            <Chip key={d} active={diets.includes(d)} onClick={() => onDietsChange(diets.includes(d) ? diets.filter((x) => x !== d) : [...diets, d])}>
+              {t(DIET_KEYS[d])}
+            </Chip>
+          ))}
+          <button type="button" onClick={() => setDietInfo((v) => !v)} aria-expanded={dietInfo} aria-label="?" className="grid size-9 shrink-0 place-items-center rounded-full border border-stone-300 bg-white text-sm font-bold text-stone-500">
+            ?
+          </button>
+        </div>
+        {dietInfo && <p className="mt-1 rounded-2xl bg-stone-100 px-3 py-2 text-xs leading-relaxed text-stone-600">{t("dietsNote")}</p>}
       </div>
+
+      {view === "week" && weekMenu}
+
+      {!view && (() => {
+        const withPhoto = allRecipes.filter((r) => (photoIds as string[]).includes(r.id));
+        if (!withPhoto.length) return null;
+        const r = dishOfDay(withPhoto);
+        const cost = costLabel(estimateCost(r, basicsOf(byId)), t);
+        const open = () => {
+          const m = scoreRecipe(r, new Set(), basicsOf(byId));
+          const fromFeed = [...result.ready, ...result.almost].find((x) => x.recipe.id === r.id);
+          onCook(fromFeed ?? { ...m, group: m.missing.length === 0 ? "ready" : "almost" });
+        };
+        return (
+          <div className="overflow-hidden rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white shadow-sm">
+            <div className="flex items-center gap-3 p-3">
+              <button type="button" onClick={open} className="shrink-0"><DishCover recipe={r} byId={byId} size="thumb" /></button>
+              <button type="button" onClick={open} className="min-w-0 flex-1 text-left">
+                <span className="block text-xs font-bold uppercase tracking-wide text-amber-700">{t("dishOfDay")}</span>
+                <span className="block truncate text-base font-bold">{title(r)}</span>
+                <span className="block text-xs text-stone-500">⏱ {r.prep_time_minutes} {t("min")}{cost ? ` · 💰 ${cost}` : ""}</span>
+              </button>
+              <ShareButton recipe={r} byId={byId} compact className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-lg shadow-sm ring-1 ring-stone-200" />
+            </div>
+          </div>
+        );
+      })()}
 
       {view === "budget" && budgetResult && (() => {
         const costMap = new Map([...budgetResult.fits, ...budgetResult.maybe].map((p) => [p.item.recipe.id, p.cost]));

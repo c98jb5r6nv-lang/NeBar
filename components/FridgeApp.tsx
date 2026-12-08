@@ -1,12 +1,14 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Ingredient, Recipe } from "@/lib/types";
 import { matchRecipes, rankCuisine, scoreRecipe, type RecipeMatch } from "@/lib/matcher";
 import { I18nProvider, LANGS, isLang, makeI18n, type Lang } from "@/lib/i18n";
 import { isStringArray, usePersistent } from "@/lib/usePersistent";
 import { addToShopping, isShopList, type ShopItem } from "@/lib/shopping";
 import { pickByBudget } from "@/lib/prices";
+import { isDiet, recipeDiets, type Diet } from "@/lib/diets";
+import WeekMenu from "./WeekMenu";
 import FridgeBuilder from "./FridgeBuilder";
 import RecipeFeed, { type Filters, type View } from "./RecipeFeed";
 import CookingMode from "./CookingMode";
@@ -27,6 +29,7 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
   const [recent, setRecent] = usePersistent<string[]>("nebar:recent:v1", [], isStringArray);
   const [shopping, setShopping] = usePersistent<ShopItem[]>("nebar:shopping:v1", [], isShopList);
   const [filters, setFilters] = useState<Filters>({ maxTime: null, onlyFull: false });
+  const [diets, setDiets] = usePersistent<Diet[]>("nebar:diets:v1", [], (v): v is Diet[] => Array.isArray(v) && v.every(isDiet));
   const [cooking, setCooking] = useState<RecipeMatch | null>(null);
   const [view, setView] = useState<View>(null);
   const [shopOpen, setShopOpen] = useState(false);
@@ -37,40 +40,64 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
   const recipeById = useMemo(() => new Map(recipes.map((r) => [r.id, r])), [recipes]);
   const basicIds = useMemo(() => new Set(ingredients.filter((i) => i.is_basic).map((i) => i.id)), [ingredients]);
 
+  // Фильтр по диетам применяем ко всей базе сразу: он действует на все разделы.
+  const shown = useMemo(() => {
+    if (diets.length === 0) return recipes;
+    return recipes.filter((r) => {
+      const d = recipeDiets(r, byId);
+      return diets.every((x) => d.has(x));
+    });
+  }, [recipes, diets, byId]);
+
   const opts = { maxTimeMinutes: filters.maxTime, onlyFullMatch: filters.onlyFull };
 
   const result = useMemo(
-    () => matchRecipes(recipes, ingredients, selected, opts),
-    [recipes, ingredients, selected, filters], // eslint-disable-line react-hooks/exhaustive-deps
+    () => matchRecipes(shown, ingredients, selected, opts),
+    [shown, ingredients, selected, filters], // eslint-disable-line react-hooks/exhaustive-deps
   );
 
   // Подборка: кухня, избранное или история.
   const collection = useMemo((): RecipeMatch[] | null => {
-    if (!view || view === "budget") return null;
-    if (view !== "fav" && view !== "recent") return rankCuisine(recipes, ingredients, selected, view, opts);
+    if (!view || view === "budget" || view === "week") return null;
+    if (view !== "fav" && view !== "recent") return rankCuisine(shown, ingredients, selected, view, opts);
     const set = new Set(selected);
     const ids = view === "fav" ? favorites : recent;
     return ids
       .map((id) => recipeById.get(id))
-      .filter((r): r is Recipe => !!r)
+      .filter((r): r is Recipe => !!r && shown.includes(r))
       .map((r) => {
         const s = scoreRecipe(r, set, basicIds);
         return { ...s, group: s.missing.length === 0 ? "ready" : "almost" } as RecipeMatch;
       });
-  }, [view, recipes, ingredients, selected, filters, favorites, recent, recipeById, basicIds]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [view, shown, ingredients, selected, filters, favorites, recent, recipeById, basicIds]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // «Что поесть за N ₸»: продукты из холодильника бесплатны, считаем только покупки.
   const budgetResult = useMemo(() => {
     if (view !== "budget") return null;
     const set = new Set(selected);
-    const all = recipes
+    const all = shown
       .filter((r) => !filters.maxTime || r.prep_time_minutes <= filters.maxTime)
       .map((r) => {
         const s = scoreRecipe(r, set, basicIds);
         return { ...s, group: s.missing.length === 0 ? "ready" : "almost" } as RecipeMatch;
       });
     return pickByBudget(all, budget, basicIds, set);
-  }, [view, recipes, selected, basicIds, budget, filters.maxTime]);
+  }, [view, shown, selected, basicIds, budget, filters.maxTime]);
+
+  // Ссылка вида …#r=plov сразу открывает рецепт (так работают «Поделиться»).
+  useEffect(() => {
+    const open = () => {
+      const m = window.location.hash.match(/^#r=(.+)$/);
+      const r = m && recipeById.get(decodeURIComponent(m[1]));
+      if (!r) return;
+      const s = scoreRecipe(r, new Set(selected), basicIds);
+      setCooking({ ...s, group: s.missing.length === 0 ? "ready" : "almost" });
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, [recipeById]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const toggle = (id: string) =>
     setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -95,7 +122,7 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
   const shoppingIds = useMemo(() => new Set(shopping.filter((i) => !i.done).map((i) => i.id)), [shopping]);
   const toBuy = shoppingIds.size;
 
-  const total = budgetResult
+  const total = view === "week" ? 7 : budgetResult
     ? budgetResult.fits.length + budgetResult.maybe.length
     : collection ? collection.length : result.ready.length + result.almost.length;
 
@@ -171,6 +198,21 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
               budget={budget}
               onBudgetChange={setBudget}
               budgetResult={budgetResult}
+              diets={diets}
+              onDietsChange={setDiets}
+              allRecipes={recipes}
+              weekMenu={
+                view === "week" ? (
+                  <WeekMenu
+                    recipes={shown}
+                    byId={byId}
+                    selected={selected}
+                    basicIds={basicIds}
+                    onCook={startCooking}
+                    onAddToShopping={(list) => setShopping((prev) => list.reduce((acc, x) => addToShopping(acc, x.ids, x.recipeId), prev))}
+                  />
+                ) : null
+              }
             />
           </section>
         </main>

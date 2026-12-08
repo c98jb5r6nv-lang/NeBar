@@ -8,6 +8,7 @@ import { useI18n } from "@/lib/i18n";
 import { basicsOf, costLabel, estimateCost, formatPriceDate, PRICES } from "@/lib/prices";
 import StepTimer from "./StepTimer";
 import DishCover from "./DishCover";
+import ShareButton from "./ShareButton";
 
 interface Props {
   match: RecipeMatch;
@@ -63,7 +64,7 @@ export default function CookingMode({ match, byId, onClose, favorite, onToggleFa
   return (
     <div role="dialog" aria-modal="true" aria-labelledby="cook-title" className="fixed inset-0 z-50 flex justify-center bg-black/50 sm:p-6">
       <div className="flex h-full w-full max-w-2xl flex-col overflow-hidden bg-white sm:rounded-3xl">
-        <div className="flex items-start gap-3 border-b border-stone-200 px-5 py-4">
+        <div className="flex items-start gap-2 border-b border-stone-200 px-5 py-4">
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">{t("cookingNow")}</p>
             <h2 id="cook-title" className="text-2xl font-bold leading-tight">{title(recipe)}</h2>
@@ -71,12 +72,13 @@ export default function CookingMode({ match, byId, onClose, favorite, onToggleFa
               ⏱ {recipe.prep_time_minutes} {t("min")} · 🔥 {recipe.calories} {t("kcal")}
             </p>
           </div>
+          <ShareButton recipe={recipe} byId={byId} compact className="grid size-11 shrink-0 place-items-center rounded-full bg-stone-100 text-xl hover:bg-stone-200" />
           <button
             type="button"
             onClick={onToggleFavorite}
             aria-pressed={favorite}
             aria-label={favorite ? t("favRemove") : t("favAdd")}
-            className={`grid size-12 shrink-0 place-items-center rounded-full text-2xl ${favorite ? "bg-rose-500 text-white" : "bg-stone-100 hover:bg-stone-200"}`}
+            className={`grid size-11 shrink-0 place-items-center rounded-full text-xl ${favorite ? "bg-rose-500 text-white" : "bg-stone-100 hover:bg-stone-200"}`}
           >
             {favorite ? "♥" : "♡"}
           </button>
@@ -84,7 +86,7 @@ export default function CookingMode({ match, byId, onClose, favorite, onToggleFa
             type="button"
             onClick={onClose}
             aria-label={t("close")}
-            className="grid size-12 shrink-0 place-items-center rounded-full bg-stone-100 text-2xl hover:bg-stone-200"
+            className="grid size-11 shrink-0 place-items-center rounded-full bg-stone-100 text-xl hover:bg-stone-200"
           >
             ✕
           </button>
