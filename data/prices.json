@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-02",
+  "source": "Бюро национальной статистики РК: средние розничные цены по Казахстану (20 городов)",
+  "url": "https://qazatlas.kz/ru/prices",
+  "items": {
+    "potato": { "price": 213, "per": "kg", "label": "Картофель" },
+    "onion": { "price": 139, "per": "kg", "label": "Лук" },
+    "carrot": { "price": 205, "per": "kg", "label": "Морковь" },
+    "cabbage": { "price": 172, "per": "kg", "label": "Капуста" },
+    "tomato": { "price": 793, "per": "kg", "label": "Помидоры" },
+    "cucumber": { "price": 817, "per": "kg", "label": "Огурцы" },
+    "apple": { "price": 651, "per": "kg", "label": "Яблоки" },
+    "rice": { "price": 544, "per": "kg", "label": "Рис" },
+    "buckwheat": { "price": 479, "per": "kg", "label": "Гречка" },
+    "flour": { "price": 252, "per": "kg", "label": "Мука" },
+    "bread": { "price": 232, "per": "kg", "label": "Хлеб" },
+    "pasta": { "price": 521, "per": "kg", "label": "Рожки" },
+    "beef": { "price": 5026, "per": "kg", "label": "Говядина без костей" },
+    "horse-meat": { "price": 4326, "per": "kg", "label": "Конина" },
+    "lamb": { "price": 4444, "per": "kg", "label": "Баранина" },
+    "chicken-thighs": { "price": 1774, "per": "kg", "label": "Окорочка" },
+    "minced-meat": { "price": 4311, "per": "kg", "label": "Фарш" },
+    "white-fish": { "price": 1703, "per": "kg", "label": "Рыба" },
+    "milk": { "price": 671, "per": "l", "label": "Молоко" },
+    "kefir": { "price": 614, "per": "l", "label": "Кефир" },
+    "cheese": { "price": 6146, "per": "kg", "label": "Сыр" },
+    "cottage-cheese": { "price": 2538, "per": "kg", "label": "Творог" },
+    "sour-cream": { "price": 2371, "per": "kg", "label": "Сметана" },
+    "butter": { "price": 5676, "per": "kg", "label": "Масло сливочное" },
+    "eggs": { "price": 61.4, "per": "pcs", "label": "Яйца (614 ₸ за десяток)" },
+    "vegetable-oil": { "price": 890, "per": "l", "label": "Масло подсолнечное" },
+    "sugar": { "price": 381, "per": "kg", "label": "Сахар" },
+    "salt": { "price": 103, "per": "kg", "label": "Соль" }
+  },
+  "pieceGrams": {
+    "potato": 150, "onion": 100, "carrot": 100, "tomato": 120, "cucumber": 120, "apple": 180,
+    "cabbage": 1500, "bread": 30, "cheese": 20, "chicken-thighs": 250, "white-fish": 300
+  }
+}

@@ -5,6 +5,7 @@ import type { Ingredient } from "@/lib/types";
 import { parseStepTimer, type RecipeMatch } from "@/lib/matcher";
 import { scaleAmount } from "@/lib/amount";
 import { useI18n } from "@/lib/i18n";
+import { basicsOf, costLabel, estimateCost, formatPriceDate, PRICES } from "@/lib/prices";
 import StepTimer from "./StepTimer";
 import DishCover from "./DishCover";
 
@@ -21,10 +22,11 @@ interface Props {
 
 export default function CookingMode({ match, byId, onClose, favorite, onToggleFavorite, inShopping, onAddMissing }: Props) {
   const { recipe } = match;
-  const { t, ing, title, amount: localAmount } = useI18n();
+  const { t, ing, title, amount: localAmount, locale } = useI18n();
   const [servings, setServings] = useState(recipe.servings);
   const factor = servings / recipe.servings;
   const missingRequired = match.missing.length;
+  const cost = costLabel(estimateCost(recipe, basicsOf(byId), { factor }), t);
   // Изначально отмечено то, что уже есть в холодильнике.
   const [checked, setChecked] = useState<Set<string>>(
     () => new Set(match.ingredients.filter((i) => i.have).map((i) => i.ingredient_id)),
@@ -98,6 +100,12 @@ export default function CookingMode({ match, byId, onClose, favorite, onToggleFa
               <button type="button" onClick={() => setServings((s) => Math.min(8, s + 1))} disabled={servings >= 8} aria-label={t("more")} className="grid size-10 place-items-center rounded-xl bg-white text-xl font-bold shadow-sm disabled:opacity-40">+</button>
             </div>
           </div>
+          {cost && (
+            <p className="mt-2 text-base text-stone-600">
+              💰 {t("costFor", { cost, n: servings })}
+              <span className="block text-xs text-stone-400">{t("priceNote", { date: formatPriceDate(PRICES.date, locale) })}</span>
+            </p>
+          )}
           <ul className="mt-3 divide-y divide-stone-100">
             {match.ingredients.map((i) => {
               const ingr = byId.get(i.ingredient_id);

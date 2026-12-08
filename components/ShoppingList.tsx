@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { Ingredient, Recipe } from "@/lib/types";
 import { useI18n } from "@/lib/i18n";
 import { shoppingText, whatsappUrl, type ShopItem } from "@/lib/shopping";
+import { formatPriceDate, PRICES, unitPrice } from "@/lib/prices";
 
 interface Props {
   items: ShopItem[];
@@ -14,7 +15,8 @@ interface Props {
 }
 
 export default function ShoppingList({ items, onChange, byId, recipeById, onClose }: Props) {
-  const { t, ing, title } = useI18n();
+  const { t, ing, title, locale } = useI18n();
+  const units = { kg: t("unitKg"), l: t("unitL"), pcs: t("unitPcs") };
   const [copied, setCopied] = useState(false);
   const name = (id: string) => ing(byId.get(id), id);
   const text = shoppingText(items, t("shoppingTitle"), name);
@@ -79,6 +81,9 @@ export default function ShoppingList({ items, onChange, byId, recipeById, onClos
                         )}
                       </span>
                     </label>
+                    {unitPrice(it.id, units) && (
+                      <span className="shrink-0 text-sm text-stone-500">≈ {unitPrice(it.id, units)}</span>
+                    )}
                     <button
                       type="button"
                       onClick={() => onChange(items.filter((x) => x.id !== it.id))}
@@ -91,6 +96,9 @@ export default function ShoppingList({ items, onChange, byId, recipeById, onClos
                 );
               })}
             </ul>
+          )}
+          {items.some((i) => PRICES.items[i.id]) && (
+            <p className="pb-2 text-xs text-stone-400">{t("priceNote", { date: formatPriceDate(PRICES.date, locale) })}</p>
           )}
         </div>
 

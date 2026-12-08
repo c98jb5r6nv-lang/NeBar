@@ -4,6 +4,7 @@ import { CUISINES, type Ingredient } from "@/lib/types";
 import type { RecipeMatch } from "@/lib/matcher";
 import { useI18n } from "@/lib/i18n";
 import DishCover from "./DishCover";
+import { basicsOf, costLabel, estimateCost } from "@/lib/prices";
 
 /** Действия с карточкой, общие для всей выдачи. */
 export interface CardActions {
@@ -39,6 +40,10 @@ export default function RecipeCard({
     ? `🇪🇺 ${country(recipe.origin)}`
     : flags.map((f) => f!.flag).join(" ") + (flags.length === 1 ? ` ${cuisine(flags[0]!.id)}` : "");
 
+  const basics = basicsOf(byId);
+  const dishCost = costLabel(estimateCost(recipe, basics), t);
+  const missingCost = full ? null : costLabel(estimateCost(recipe, basics, { only: new Set(missing) }), t);
+
   const required = visible.filter((i) => !i.is_optional);
   const optional = visible.filter((i) => i.is_optional);
 
@@ -68,6 +73,11 @@ export default function RecipeCard({
               <span className="rounded-full bg-red-100 px-2.5 py-1 text-xs font-semibold text-red-700 ring-1 ring-red-200">
                 {t("missing", { list: missingText })}
               </span>
+              {missingCost && (
+                <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800 ring-1 ring-amber-200">
+                  🛒 {t("toBuyCost", { cost: missingCost })}
+                </span>
+              )}
             </>
           )}
           {originLabel.trim() && (
@@ -82,6 +92,9 @@ export default function RecipeCard({
           <div className="flex items-center gap-1"><dt aria-label={t("time")}>⏱</dt><dd>{recipe.prep_time_minutes} {t("min")}</dd></div>
           <div className="flex items-center gap-1"><dt aria-label={t("calories")}>🔥</dt><dd>{recipe.calories} {t("kcal")}</dd></div>
           <div className="flex items-center gap-1"><dt aria-label={t("difficulty")}>📊</dt><dd>{difficulty(recipe.difficulty)}</dd></div>
+          {dishCost && (
+            <div className="flex items-center gap-1"><dt aria-label={t("cost")}>💰</dt><dd>{dishCost}</dd></div>
+          )}
         </dl>
 
         <ul className="mt-3 flex flex-wrap gap-1.5">

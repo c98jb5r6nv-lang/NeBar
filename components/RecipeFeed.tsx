@@ -5,6 +5,7 @@ import { CUISINES, type CuisineId, type Ingredient } from "@/lib/types";
 import type { MatchResult, RecipeMatch } from "@/lib/matcher";
 import { useI18n } from "@/lib/i18n";
 import RecipeCard, { type CardActions } from "./RecipeCard";
+import { formatPriceDate, PRICES } from "@/lib/prices";
 
 export interface Filters {
   maxTime: 15 | 30 | null;
@@ -109,7 +110,7 @@ export default function RecipeFeed({
   result, byId, filters, onFiltersChange, hasSelection, view, onViewChange, collection,
   recentCount, onClearRecent, onCook, favorites, onToggleFavorite, shoppingIds, onAddMissing,
 }: Props) {
-  const { t, cuisine: cuisineName } = useI18n();
+  const { t, cuisine: cuisineName, locale } = useI18n();
   const actions: CardActions = { onCook, favorites, onToggleFavorite, shoppingIds, onAddMissing };
   const setTime = (x: 15 | 30) => onFiltersChange({ ...filters, maxTime: filters.maxTime === x ? null : x });
   const empty = result.ready.length === 0 && result.almost.length === 0;
@@ -199,6 +200,8 @@ export default function RecipeFeed({
 
       {!collection && <Group title={t("groupReady")} tone="ready" items={result.ready} byId={byId} resetKey={resetKey} actions={actions} />}
       {!collection && <Group title={t("groupAlmost")} tone="almost" items={result.almost} byId={byId} resetKey={resetKey} actions={actions} />}
+
+      <p className="px-1 text-xs leading-relaxed text-stone-400">💰 {t("priceNote", { date: formatPriceDate(PRICES.date, locale) })}</p>
     </div>
   );
 }

@@ -103,6 +103,15 @@ const ru = {
   timerDone: "Готово! 🔔",
   timerReset: "Сбросить таймер",
   language: "Язык",
+  costApprox: "≈ {sum}",
+  costFrom: "от {sum}",
+  cost: "Стоимость",
+  costFor: "{cost} на {n} порц.",
+  toBuyCost: "докупить {cost}",
+  priceNote: "Цены примерные: средние по Казахстану на {date}, данные Бюро национальной статистики. «от» значит, что для части продуктов цены нет.",
+  unitKg: "кг",
+  unitL: "л",
+  unitPcs: "шт.",
 };
 type Dict = typeof ru;
 
@@ -190,6 +199,15 @@ const kk: Dict = {
   timerDone: "Дайын! 🔔",
   timerReset: "Таймерді қайтару",
   language: "Тіл",
+  costApprox: "≈ {sum}",
+  costFrom: "{sum} бастап",
+  cost: "Құны",
+  costFor: "{n} порцияға {cost}",
+  toBuyCost: "сатып алу {cost}",
+  priceNote: "Бағалар шамамен: {date} күнгі Қазақстан бойынша орташа баға, Ұлттық статистика бюросының деректері. «бастап» кейбір өнімнің бағасы жоқ екенін білдіреді.",
+  unitKg: "кг",
+  unitL: "л",
+  unitPcs: "дана",
 };
 
 const en: Dict = {
@@ -276,6 +294,15 @@ const en: Dict = {
   timerDone: "Done! 🔔",
   timerReset: "Reset timer",
   language: "Language",
+  costApprox: "≈ {sum}",
+  costFrom: "from {sum}",
+  cost: "Cost",
+  costFor: "{cost} for {n} serv.",
+  toBuyCost: "to buy {cost}",
+  priceNote: "Approximate prices: Kazakhstan averages as of {date}, Bureau of National Statistics data. “from” means some products have no price yet.",
+  unitKg: "kg",
+  unitL: "l",
+  unitPcs: "pcs",
 };
 
 export const DICTS: Record<Lang, Dict> = { ru, kk, en };
@@ -367,6 +394,7 @@ export function makeI18n(lang: Lang) {
     preset: (id: string, ruName: string) => (lang === "ru" ? ruName : PRESET_NAMES[lang][id] ?? ruName),
     amount: (a: string) => localizeAmount(a, lang),
     speech: LANGS.find((l) => l.id === lang)!.speech,
+    locale: lang === "kk" ? "kk-KZ" : lang === "en" ? "en-GB" : "ru-RU",
   };
 }
 export type I18n = ReturnType<typeof makeI18n>;
