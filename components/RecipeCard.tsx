@@ -21,10 +21,12 @@ interface Props extends CardActions {
   byId: Map<string, Ingredient>;
   /** false — пользователь ещё ничего не отметил: не показываем «0%, не хватает всего». */
   showMatch?: boolean;
+  /** Дополнительная плашка, например «потратить ≈ 900 ₸» в режиме бюджета. */
+  extraBadge?: string;
 }
 
 export default function RecipeCard({
-  match, byId, onCook, showMatch = true, favorites, onToggleFavorite, shoppingIds, onAddMissing,
+  match, byId, onCook, showMatch = true, extraBadge, favorites, onToggleFavorite, shoppingIds, onAddMissing,
 }: Props) {
   const { t, ing, title, country, cuisine, difficulty } = useI18n();
   const { recipe, matchPercent, missing } = match;
@@ -65,6 +67,9 @@ export default function RecipeCard({
       </div>
       <div className="flex flex-1 flex-col p-4">
         <div className="flex flex-wrap items-center gap-1.5">
+          {extraBadge && (
+            <span className="rounded-full bg-amber-500 px-2.5 py-1 text-xs font-bold text-white">💰 {extraBadge}</span>
+          )}
           {!showMatch ? null : full ? (
             <span className="rounded-full bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white">100%</span>
           ) : (

@@ -135,3 +135,38 @@ export function costLabel(c: CostEstimate, t: (k: "costApprox" | "costFrom", v: 
   if (c.unpriced === 0) return t("costApprox", { sum: formatTenge(c.total) });
   return t("costFrom", { sum: formatTenge(c.total) });
 }
+
+export interface BudgetPick<M> {
+  item: M;
+  /** Сколько придётся потратить (только на то, чего нет в холодильнике). */
+  cost: number;
+}
+
+/**
+ * Блюда в пределах бюджета. fits — все нужные покупки имеют цену и сумма ≤ бюджета.
+ * maybe — известная часть ≤ бюджета, но у части продуктов цены нет: показываем отдельно, с «от».
+ * Продукты, которые уже есть в холодильнике, считаются бесплатными.
+ */
+export function pickByBudget<M extends { recipe: Recipe }>(
+  items: readonly M[],
+  budget: number,
+  basicIds: ReadonlySet<string>,
+  have: ReadonlySet<string>,
+  book: PriceBook = PRICES,
+): { fits: BudgetPick<M>[]; maybe: BudgetPick<M>[] } {
+  const fits: BudgetPick<M>[] = [];
+  const maybe: BudgetPick<M>[] = [];
+  for (const item of items) {
+    const need = new Set(
+      item.recipe.ingredients_list
+        .filter((ri) => !ri.is_optional && !basicIds.has(ri.ingredient_id) && !have.has(ri.ingredient_id))
+        .map((ri) => ri.ingredient_id),
+    );
+    const c = estimateCost(item.recipe, basicIds, { only: need }, book);
+    if (c.total > budget) continue;
+    if (c.unpriced === 0) fits.push({ item, cost: c.total });
+    else if (c.priced >= c.unpriced) maybe.push({ item, cost: c.total });
+  }
+  const byCost = (a: BudgetPick<M>, b: BudgetPick<M>) => a.cost - b.cost || a.item.recipe.title.localeCompare(b.item.recipe.title, "ru");
+  return { fits: fits.sort(byCost), maybe: maybe.sort(byCost) };
+}

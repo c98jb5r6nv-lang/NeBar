@@ -5,7 +5,7 @@ import { CUISINES, type CuisineId, type Ingredient } from "@/lib/types";
 import type { MatchResult, RecipeMatch } from "@/lib/matcher";
 import { useI18n } from "@/lib/i18n";
 import RecipeCard, { type CardActions } from "./RecipeCard";
-import { formatPriceDate, PRICES } from "@/lib/prices";
+import { formatPriceDate, formatTenge, PRICES, type BudgetPick } from "@/lib/prices";
 
 export interface Filters {
   maxTime: 15 | 30 | null;
@@ -13,7 +13,9 @@ export interface Filters {
 }
 
 /** Что показываем вместо обычной выдачи: кухню, избранное или историю. */
-export type View = CuisineId | "fav" | "recent" | null;
+export type View = CuisineId | "fav" | "recent" | "budget" | null;
+
+const BUDGETS = [1000, 2000, 3000, 5000, 10000];
 
 interface Props extends CardActions {
   result: MatchResult;
@@ -26,6 +28,9 @@ interface Props extends CardActions {
   collection: RecipeMatch[] | null;
   recentCount: number;
   onClearRecent: () => void;
+  budget: number;
+  onBudgetChange: (n: number) => void;
+  budgetResult: { fits: BudgetPick<RecipeMatch>[]; maybe: BudgetPick<RecipeMatch>[] } | null;
 }
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
@@ -66,9 +71,9 @@ function ViewButton({ on, onClick, icon, label, count, activeCls }: {
 
 const PAGE = 12;
 
-function Group({ title, tone, note, showMatch = true, items, byId, resetKey, actions }: {
+function Group({ title, tone, note, showMatch = true, items, byId, resetKey, actions, extra }: {
   title: string; tone: "ready" | "almost" | "cuisine"; note?: string; showMatch?: boolean; items: RecipeMatch[];
-  byId: Map<string, Ingredient>; resetKey: string; actions: CardActions;
+  byId: Map<string, Ingredient>; resetKey: string; actions: CardActions; extra?: (m: RecipeMatch) => string;
 }) {
   const { t } = useI18n();
   const [limit, setLimit] = useState(PAGE);
@@ -90,7 +95,7 @@ function Group({ title, tone, note, showMatch = true, items, byId, resetKey, act
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         {items.slice(0, limit).map((m) => (
-          <RecipeCard key={m.recipe.id} match={m} byId={byId} showMatch={showMatch} {...actions} />
+          <RecipeCard key={m.recipe.id} match={m} byId={byId} showMatch={showMatch} extraBadge={extra?.(m)} {...actions} />
         ))}
       </div>
       {rest > 0 && (
@@ -109,7 +114,9 @@ function Group({ title, tone, note, showMatch = true, items, byId, resetKey, act
 export default function RecipeFeed({
   result, byId, filters, onFiltersChange, hasSelection, view, onViewChange, collection,
   recentCount, onClearRecent, onCook, favorites, onToggleFavorite, shoppingIds, onAddMissing,
+  budget, onBudgetChange, budgetResult,
 }: Props) {
+  const [customBudget, setCustomBudget] = useState("");
   const { t, cuisine: cuisineName, locale } = useI18n();
   const actions: CardActions = { onCook, favorites, onToggleFavorite, shoppingIds, onAddMissing };
   const setTime = (x: 15 | 30) => onFiltersChange({ ...filters, maxTime: filters.maxTime === x ? null : x });
@@ -134,6 +141,10 @@ export default function RecipeFeed({
           <ViewButton on={view === "recent"} onClick={() => pick("recent")} icon="🕘" label={t("recent")} count={recentCount} activeCls="border-violet-600 bg-violet-600" />
         </div>
 
+        <div className="mt-2">
+          <ViewButton on={view === "budget"} onClick={() => pick("budget")} icon="💰" label={t("budget")} activeCls="border-amber-500 bg-amber-500" />
+        </div>
+
         <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-stone-500">{t("topByCuisine")}</p>
         <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
           {CUISINES.map((c) => (
@@ -148,6 +159,53 @@ export default function RecipeFeed({
           </Chip>
         </div>
       </div>
+
+      {view === "budget" && budgetResult && (() => {
+        const costMap = new Map([...budgetResult.fits, ...budgetResult.maybe].map((p) => [p.item.recipe.id, p.cost]));
+        const extra = (m: RecipeMatch) => t("budgetSpend", {
+          cost: (budgetResult.maybe.some((p) => p.item === m) ? t("costFrom", { sum: formatTenge(costMap.get(m.recipe.id) ?? 0) }) : t("costApprox", { sum: formatTenge(costMap.get(m.recipe.id) ?? 0) })),
+          n: m.recipe.servings,
+        });
+        return (
+          <>
+            <div className="rounded-3xl border border-amber-200 bg-amber-50 p-4">
+              <h3 className="text-lg font-bold text-amber-900">💰 {t("budgetTitle", { sum: formatTenge(budget) })}</h3>
+              <p className="mt-1 text-sm text-amber-900/70">{t("budgetHint")}</p>
+              <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1">
+                {BUDGETS.map((b) => (
+                  <Chip key={b} active={budget === b} onClick={() => { onBudgetChange(b); setCustomBudget(""); }}>{formatTenge(b)}</Chip>
+                ))}
+              </div>
+              <form
+                className="mt-2 flex gap-2"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const n = parseInt(customBudget.replace(/\D/g, ""), 10);
+                  if (n > 0) onBudgetChange(n);
+                }}
+              >
+                <input
+                  inputMode="numeric"
+                  value={customBudget}
+                  onChange={(e) => setCustomBudget(e.target.value)}
+                  placeholder={t("budgetCustom")}
+                  aria-label={t("budgetCustom")}
+                  className="min-w-0 flex-1 rounded-2xl border border-amber-300 bg-white px-4 py-2.5 text-base outline-none focus:ring-4 focus:ring-amber-500/20"
+                />
+                <button type="submit" className="rounded-2xl bg-amber-500 px-4 font-semibold text-white hover:bg-amber-600">OK</button>
+              </form>
+            </div>
+            <Group title={`✅ ${t("budgetFits")}`} tone="ready" showMatch={hasSelection} items={budgetResult.fits.map((p) => p.item)} byId={byId} resetKey={`${resetKey}:${budget}`} actions={actions} extra={extra} />
+            <Group title={`❔ ${t("budgetMaybe")}`} tone="almost" showMatch={hasSelection} items={budgetResult.maybe.map((p) => p.item)} byId={byId} resetKey={`${resetKey}:${budget}`} actions={actions} extra={extra} />
+            {budgetResult.fits.length + budgetResult.maybe.length === 0 && (
+              <p className="rounded-3xl border border-dashed border-stone-300 bg-white p-6 text-center text-sm text-stone-500">{t("budgetNone")}</p>
+            )}
+            <button type="button" onClick={() => onViewChange(null)} className="w-full rounded-2xl py-3 text-sm font-semibold text-sky-700 hover:bg-sky-50">
+              {t("backToAll")}
+            </button>
+          </>
+        );
+      })()}
 
       {collection && (
         <>
@@ -182,7 +240,7 @@ export default function RecipeFeed({
         </>
       )}
 
-      {!collection && !hasSelection && (
+      {!view && !hasSelection && (
         <div className="rounded-3xl border border-dashed border-stone-300 bg-white p-8 text-center">
           <div className="text-5xl" aria-hidden>🥕🥚🧀</div>
           <p className="mt-3 font-semibold">{t("emptyTitle")}</p>
@@ -190,7 +248,7 @@ export default function RecipeFeed({
         </div>
       )}
 
-      {!collection && hasSelection && empty && (
+      {!view && hasSelection && empty && (
         <div className="rounded-3xl bg-white p-8 text-center">
           <div className="text-5xl" aria-hidden>🤷</div>
           <p className="mt-3 font-semibold">{t("noMatchTitle")}</p>
@@ -198,8 +256,8 @@ export default function RecipeFeed({
         </div>
       )}
 
-      {!collection && <Group title={t("groupReady")} tone="ready" items={result.ready} byId={byId} resetKey={resetKey} actions={actions} />}
-      {!collection && <Group title={t("groupAlmost")} tone="almost" items={result.almost} byId={byId} resetKey={resetKey} actions={actions} />}
+      {!view && <Group title={t("groupReady")} tone="ready" items={result.ready} byId={byId} resetKey={resetKey} actions={actions} />}
+      {!view && <Group title={t("groupAlmost")} tone="almost" items={result.almost} byId={byId} resetKey={resetKey} actions={actions} />}
 
       <p className="px-1 text-xs leading-relaxed text-stone-400">💰 {t("priceNote", { date: formatPriceDate(PRICES.date, locale) })}</p>
     </div>

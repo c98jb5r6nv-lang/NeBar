@@ -44,3 +44,24 @@ describe("цены", () => {
     expect(costLabel({ total: 100, unpriced: 1, priced: 2 }, t)).toBe("от 100 ₸");
   });
 });
+
+import { pickByBudget } from "./prices";
+describe("бюджет", () => {
+  const all = (recipes as Recipe[]).map((recipe) => ({ recipe }));
+  it("в «точно» только блюда с полной ценой не дороже бюджета, по возрастанию", () => {
+    const { fits, maybe } = pickByBudget(all, 2000, basics, new Set());
+    expect(fits.length).toBeGreaterThan(0);
+    for (const p of fits) {
+      expect(p.cost).toBeLessThanOrEqual(2000);
+      expect(estimateCost(p.item.recipe, basics).unpriced).toBe(0);
+    }
+    expect(fits.map((p) => p.cost)).toEqual([...fits.map((p) => p.cost)].sort((a, b) => a - b));
+    for (const p of maybe) expect(estimateCost(p.item.recipe, basics).unpriced).toBeGreaterThan(0);
+  });
+  it("продукты из холодильника не считаются", () => {
+    const besh = all.filter((x) => x.recipe.id === "beshbarmak");
+    expect(pickByBudget(besh, 3000, basics, new Set()).fits).toHaveLength(0);
+    const have = new Set(besh[0].recipe.ingredients_list.map((i) => i.ingredient_id));
+    expect(pickByBudget(besh, 3000, basics, have).fits[0].cost).toBe(0);
+  });
+});

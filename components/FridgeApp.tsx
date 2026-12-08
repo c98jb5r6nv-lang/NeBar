@@ -6,6 +6,7 @@ import { matchRecipes, rankCuisine, scoreRecipe, type RecipeMatch } from "@/lib/
 import { I18nProvider, LANGS, isLang, makeI18n, type Lang } from "@/lib/i18n";
 import { isStringArray, usePersistent } from "@/lib/usePersistent";
 import { addToShopping, isShopList, type ShopItem } from "@/lib/shopping";
+import { pickByBudget } from "@/lib/prices";
 import FridgeBuilder from "./FridgeBuilder";
 import RecipeFeed, { type Filters, type View } from "./RecipeFeed";
 import CookingMode from "./CookingMode";
@@ -29,6 +30,7 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
   const [cooking, setCooking] = useState<RecipeMatch | null>(null);
   const [view, setView] = useState<View>(null);
   const [shopOpen, setShopOpen] = useState(false);
+  const [budget, setBudget] = usePersistent<number>("nebar:budget:v1", 2000, (v): v is number => typeof v === "number" && v > 0);
 
   const i18n = useMemo(() => makeI18n(lang), [lang]);
   const byId = useMemo(() => new Map(ingredients.map((i) => [i.id, i])), [ingredients]);
@@ -44,7 +46,7 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
 
   // Подборка: кухня, избранное или история.
   const collection = useMemo((): RecipeMatch[] | null => {
-    if (!view) return null;
+    if (!view || view === "budget") return null;
     if (view !== "fav" && view !== "recent") return rankCuisine(recipes, ingredients, selected, view, opts);
     const set = new Set(selected);
     const ids = view === "fav" ? favorites : recent;
@@ -56,6 +58,19 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
         return { ...s, group: s.missing.length === 0 ? "ready" : "almost" } as RecipeMatch;
       });
   }, [view, recipes, ingredients, selected, filters, favorites, recent, recipeById, basicIds]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // «Что поесть за N ₸»: продукты из холодильника бесплатны, считаем только покупки.
+  const budgetResult = useMemo(() => {
+    if (view !== "budget") return null;
+    const set = new Set(selected);
+    const all = recipes
+      .filter((r) => !filters.maxTime || r.prep_time_minutes <= filters.maxTime)
+      .map((r) => {
+        const s = scoreRecipe(r, set, basicIds);
+        return { ...s, group: s.missing.length === 0 ? "ready" : "almost" } as RecipeMatch;
+      });
+    return pickByBudget(all, budget, basicIds, set);
+  }, [view, recipes, selected, basicIds, budget, filters.maxTime]);
 
   const toggle = (id: string) =>
     setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -80,7 +95,9 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
   const shoppingIds = useMemo(() => new Set(shopping.filter((i) => !i.done).map((i) => i.id)), [shopping]);
   const toBuy = shoppingIds.size;
 
-  const total = collection ? collection.length : result.ready.length + result.almost.length;
+  const total = budgetResult
+    ? budgetResult.fits.length + budgetResult.maybe.length
+    : collection ? collection.length : result.ready.length + result.almost.length;
 
   return (
     <I18nProvider lang={lang}>
@@ -151,6 +168,9 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
               onClearRecent={() => setRecent([])}
               shoppingIds={shoppingIds}
               onAddMissing={addMissing}
+              budget={budget}
+              onBudgetChange={setBudget}
+              budgetResult={budgetResult}
             />
           </section>
         </main>
