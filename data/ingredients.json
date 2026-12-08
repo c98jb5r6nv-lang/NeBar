@@ -227,7 +227,7 @@
     "id": "pickles",
     "name": "Солёные огурцы",
     "category": "Бакалея/Соусы",
-    "icon": "🥒",
+    "icon": "🫙",
     "is_basic": false
   },
   {
@@ -241,7 +241,7 @@
     "id": "cocoa",
     "name": "Какао",
     "category": "Бакалея/Соусы",
-    "icon": "☕",
+    "icon": "🟤",
     "is_basic": false
   },
   {
@@ -367,7 +367,7 @@
     "id": "basil",
     "name": "Базилик",
     "category": "Овощи",
-    "icon": "🌿",
+    "icon": "🍃",
     "is_basic": false
   },
   {
@@ -479,7 +479,7 @@
     "id": "cilantro",
     "name": "Кинза",
     "category": "Овощи",
-    "icon": "🌿",
+    "icon": "☘️",
     "is_basic": false
   },
   {

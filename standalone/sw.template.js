@@ -29,7 +29,8 @@ self.addEventListener("fetch", (event) => {
   if (req.mode === "navigate") {
     event.respondWith((async () => {
       try {
-        const res = await fetch(req);
+        // no-cache: не берём страницу из HTTP-кэша браузера (GitHub Pages кэширует на 10 минут).
+        const res = await fetch(req.url, { cache: "no-cache", credentials: "same-origin" });
         const cache = await caches.open(CACHE);
         cache.put("index.html", res.clone()).catch(() => {});
         return res;

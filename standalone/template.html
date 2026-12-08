@@ -21,7 +21,19 @@ try{var m=JSON.parse(localStorage.getItem("nebar:theme")||'"auto"');if(m==="dark
 <script src="app.js"></script>
 <script>
 // Офлайн-режим: только на настоящем сайте (https), в песочницах просто пропускаем.
-if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(function () {});
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  var hadController = !!navigator.serviceWorker.controller, reloaded = false;
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (reg) {
+    reg.update();
+    // Вернулись на вкладку — проверяем, нет ли новой версии.
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") reg.update(); });
+  }).catch(function () {});
+  // Новая версия установилась — один раз перезагружаем страницу, чтобы её показать.
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (hadController && !reloaded) { reloaded = true; location.reload(); }
+    hadController = true;
+  });
+}
 </script>
 </body>
 </html>
