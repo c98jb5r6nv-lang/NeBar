@@ -19,6 +19,10 @@ import RecipeFeed, { type Filters, type View } from "./RecipeFeed";
 import CookingMode from "./CookingMode";
 import ShoppingList from "./ShoppingList";
 import Logo from "./Logo";
+import Home from "./Home";
+
+/** Экран: главная, выбор продуктов или отдельный раздел (бюджет, праздники…). */
+type Screen = "home" | "fridge" | "view";
 
 const RECENT_MAX = 20;
 
@@ -37,6 +41,8 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
   const [diets, setDiets] = usePersistent<Diet[]>("nebar:diets:v1", [], (v): v is Diet[] => Array.isArray(v) && v.every(isDiet));
   const [cooking, setCooking] = useState<RecipeMatch | null>(null);
   const [view, setView] = useState<View>(null);
+  const [screen, setScreen] = useState<Screen>("home");
+  const [fridgeSearch, setFridgeSearch] = useState({ q: "", focus: false, key: 0 });
   const [shopOpen, setShopOpen] = useState(false);
   const [budget, setBudget] = usePersistent<number>("nebar:budget:v1", 2000, (v): v is number => typeof v === "number" && v > 0);
 
@@ -115,12 +121,38 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
       if (!r) return;
       const s = scoreRecipe(r, new Set(selected), basicIds);
       setCooking({ ...s, group: s.missing.length === 0 ? "ready" : "almost" });
-      history.replaceState(null, "", window.location.pathname + window.location.search);
+      history.replaceState(history.state, "", window.location.pathname + window.location.search);
     };
     open();
     window.addEventListener("hashchange", open);
     return () => window.removeEventListener("hashchange", open);
   }, [recipeById]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Экраны пишем в историю браузера: системный жест «назад» на телефоне возвращает на главную.
+  useEffect(() => {
+    history.replaceState({ ...(history.state ?? {}), nebar: { s: "home", v: null } }, "");
+    const onPop = (e: PopStateEvent) => {
+      const st = (e.state as { nebar?: { s: Screen; v: View } } | null)?.nebar;
+      setScreen(st?.s ?? "home");
+      setView(st?.v ?? null);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+  const go = useCallback((s: Screen, v: View = null) => {
+    setScreen(s);
+    setView(v);
+    history.pushState({ nebar: { s, v } }, "");
+    window.scrollTo(0, 0);
+  }, []);
+  const goHome = useCallback(() => {
+    if ((history.state as { nebar?: { s: Screen } } | null)?.nebar?.s && history.state.nebar.s !== "home") history.back();
+    else { setScreen("home"); setView(null); }
+  }, []);
+  const openFridge = useCallback((q = "") => {
+    setFridgeSearch((p) => ({ q, focus: !!q, key: p.key + 1 }));
+    go("fridge");
+  }, [go]);
 
   const toggle = (id: string) =>
     setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -175,7 +207,9 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
             </div>
             <div className="flex flex-col items-center text-center">
               <h1 className="m-0">
-                <Logo />
+                <button type="button" onClick={goHome} aria-label={i18n.t("home")} className="block">
+                  <Logo />
+                </button>
                 <span className="sr-only"> — {i18n.t("tagline")}</span>
               </h1>
             </div>
@@ -200,12 +234,37 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
           </div>
         </header>
 
-        <main className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-6 px-4 py-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <section aria-labelledby="fridge-title" className="lg:sticky lg:top-28 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto lg:pr-1">
-            <FridgeBuilder ingredients={ingredients} selected={selected} onToggle={toggle} onSet={setSelected} />
-          </section>
+        {screen === "home" && (
+          <main className="mx-auto max-w-6xl px-4 py-5">
+            <Home
+              recipes={shown}
+              ingredients={ingredients}
+              selected={selected}
+              onToggle={toggle}
+              byId={byId}
+              selectedCount={selected.length}
+              readyCount={result.ready.length + result.almost.length}
+              favoritesCount={favorites.length}
+              recentCount={recent.length}
+              toBuy={toBuy}
+              onCook={startCooking}
+              onOpenFridge={openFridge}
+              onOpenView={(v) => go("view", v)}
+              onOpenShopping={() => setShopOpen(true)}
+            />
+          </main>
+        )}
 
-          <section id="results" aria-labelledby="results-title" className="scroll-mt-28">
+        {screen === "fridge" && (
+          <main className="mx-auto max-w-6xl px-4 py-4">
+          <button type="button" onClick={goHome} className="mb-3 flex items-center gap-1 rounded-full px-1 py-1 text-sm font-semibold text-emerald-700 hover:underline">
+            ← {i18n.t("home")}
+          </button>
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+              <section aria-labelledby="fridge-title" className="lg:sticky lg:top-28 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto lg:pr-1">
+                <FridgeBuilder key={fridgeSearch.key} ingredients={ingredients} selected={selected} onToggle={toggle} onSet={setSelected} initialQuery={fridgeSearch.q} autoFocus={fridgeSearch.focus} />
+              </section>
+              <section id="results" aria-labelledby="results-title" className="scroll-mt-28">
             <RecipeFeed
               result={result}
               byId={byId}
@@ -214,7 +273,7 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
               hasSelection={selected.length > 0}
               onCook={startCooking}
               view={view}
-              onViewChange={setView}
+              onViewChange={(v) => (v ? go("view", v) : goHome())}
               collection={collection}
               favorites={favorites}
               onToggleFavorite={toggleFavorite}
@@ -261,10 +320,77 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
                 ) : null
               }
             />
-          </section>
-        </main>
+              </section>
+            </div>
+          </main>
+        )}
 
-        {(selected.length > 0 || view) && (
+        {screen === "view" && (
+          <main className="mx-auto max-w-3xl px-4 py-4">
+          <button type="button" onClick={goHome} className="mb-3 flex items-center gap-1 rounded-full px-1 py-1 text-sm font-semibold text-emerald-700 hover:underline">
+            ← {i18n.t("home")}
+          </button>
+            <section id="results" aria-labelledby="results-title">
+            <RecipeFeed
+              result={result}
+              byId={byId}
+              filters={filters}
+              onFiltersChange={setFilters}
+              hasSelection={selected.length > 0}
+              onCook={startCooking}
+              view={view}
+              onViewChange={(v) => (v ? go("view", v) : goHome())}
+              collection={collection}
+              favorites={favorites}
+              onToggleFavorite={toggleFavorite}
+              recentCount={recent.length}
+              onClearRecent={() => setRecent([])}
+              shoppingIds={shoppingIds}
+              onAddMissing={addMissing}
+              budget={budget}
+              onBudgetChange={setBudget}
+              budgetResult={budgetResult}
+              diets={diets}
+              onDietsChange={setDiets}
+              allRecipes={recipes}
+              holiday={holiday}
+              onHolidayChange={setHoliday}
+              kidsAge={kidsAge}
+              onKidsAgeChange={setKidsAge}
+              kbjuPanel={
+                view === "kbju" ? (
+                  <KbjuPanel
+                    profile={profile ?? DEFAULT_PROFILE}
+                    hasProfile={!!profile}
+                    onProfileChange={setProfile}
+                    log={today}
+                    onLogChange={setDayLog}
+                    recipeById={recipeById}
+                    byId={byId}
+                    basicIds={basicIds}
+                    selected={selected}
+                    onCook={startCooking}
+                  />
+                ) : null
+              }
+              weekMenu={
+                view === "week" ? (
+                  <WeekMenu
+                    recipes={shown}
+                    byId={byId}
+                    selected={selected}
+                    basicIds={basicIds}
+                    onCook={startCooking}
+                    onAddToShopping={(list) => setShopping((prev) => list.reduce((acc, x) => addToShopping(acc, x.ids, x.recipeId), prev))}
+                  />
+                ) : null
+              }
+            />
+            </section>
+          </main>
+        )}
+
+        {screen === "fridge" && selected.length > 0 && (
           <div className="fixed inset-x-0 bottom-0 z-20 border-t border-stone-200 bg-white/95 p-3 backdrop-blur lg:hidden">
             <a
               href="#results"

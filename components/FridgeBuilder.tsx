@@ -11,13 +11,16 @@ interface Props {
   selected: string[];
   onToggle: (id: string) => void;
   onSet: (ids: string[]) => void;
+  /** Поиск, начатый на главном экране. */
+  initialQuery?: string;
+  autoFocus?: boolean;
 }
 
 const norm = (s: string) => s.toLowerCase().replace(/ё/g, "е").trim();
 
-export default function FridgeBuilder({ ingredients, selected, onToggle, onSet }: Props) {
+export default function FridgeBuilder({ ingredients, selected, onToggle, onSet, initialQuery = "", autoFocus = false }: Props) {
   const { t, ing, cat: catName, preset } = useI18n();
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery);
   const [category, setCategory] = useState<Category | "all">("all");
   const selectedSet = useMemo(() => new Set(selected), [selected]);
 
@@ -63,6 +66,7 @@ export default function FridgeBuilder({ ingredients, selected, onToggle, onSet }
           <input
             type="search"
             value={query}
+            autoFocus={autoFocus}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t("searchPh")}
             aria-label={t("searchLabel")}

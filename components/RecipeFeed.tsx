@@ -5,14 +5,9 @@ import { CUISINES, type CuisineId, type Ingredient } from "@/lib/types";
 import type { MatchResult, RecipeMatch } from "@/lib/matcher";
 import { useI18n } from "@/lib/i18n";
 import RecipeCard, { type CardActions } from "./RecipeCard";
-import { basicsOf, costLabel, estimateCost, formatPriceDate, formatTenge, PRICES, type BudgetPick } from "@/lib/prices";
+import { formatPriceDate, formatTenge, PRICES, type BudgetPick } from "@/lib/prices";
 import { DIETS, type Diet } from "@/lib/diets";
-import { dishOfDay } from "@/lib/week";
 import type { Recipe } from "@/lib/types";
-import { scoreRecipe } from "@/lib/matcher";
-import photoIds from "@/data/photos.json";
-import DishCover from "./DishCover";
-import ShareButton from "./ShareButton";
 import { HOLIDAYS, type HolidayId, type KidsAge } from "@/lib/collections";
 
 export interface Filters {
@@ -63,27 +58,6 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       }`}
     >
       {children}
-    </button>
-  );
-}
-
-function ViewButton({ on, onClick, icon, label, count, activeCls }: {
-  on: boolean; onClick: () => void; icon: string; label: string; count?: number; activeCls: string;
-}) {
-  return (
-    <button
-      type="button"
-      aria-pressed={on}
-      onClick={onClick}
-      className={`flex min-w-0 items-center justify-center gap-2 rounded-2xl border px-3 py-2.5 text-sm font-semibold transition active:scale-95 ${
-        on ? `${activeCls} text-white shadow-sm` : "border-stone-200 bg-white text-stone-800 hover:bg-stone-100"
-      }`}
-    >
-      <span className="text-lg leading-none" aria-hidden>{icon}</span>
-      <span className="truncate">{label}</span>
-      {count !== undefined && count > 0 && (
-        <span className={`rounded-full px-1.5 text-xs ${on ? "bg-white/25" : "bg-stone-100 text-stone-600"}`}>{count}</span>
-      )}
     </button>
   );
 }
@@ -144,7 +118,6 @@ export default function RecipeFeed({
   const empty = result.ready.length === 0 && result.almost.length === 0;
   const resetKey = `${result.ready.length}:${result.almost.length}:${filters.maxTime}:${filters.onlyFull}:${view}`;
   const activeCuisine = CUISINES.find((c) => c.id === view);
-  const pick = (v: View) => onViewChange(view === v ? null : v);
 
   let groupTitle = "";
   let emptyText = t("noneWithFilters");
@@ -155,6 +128,9 @@ export default function RecipeFeed({
   if (view === "holiday") groupTitle = `${hol.icon} ${t(`hol_${hol.id}`)}`;
   if (view === "quick") groupTitle = `⚡ ${t("quick")}`;
   if (view === "kids") groupTitle = `🧒 ${t("kids")} · ${t(kidsAge === 1 ? "kidsAge1" : "kidsAge3")}`;
+  const headTitle = view === "budget" ? `💰 ${t("budget")}` : view === "week" ? `📅 ${t("week")}` : view === "kbju" ? `⚖️ ${t("kbju")}`
+    : view === "holiday" ? `🎉 ${t("holidays")}` : view === "kids" ? `🧒 ${t("kids")}` : view === "quick" ? `⚡ ${t("quick")}`
+    : view === "fav" ? `♥ ${t("favorites")}` : view === "recent" ? `🕘 ${t("recent")}` : activeCuisine ? `${activeCuisine.flag} ${cuisineName(activeCuisine.id)}` : t("recipes");
   let groupNote: string | undefined;
   if (activeCuisine) groupNote = hasSelection ? t("cuisineNoteSel") : t("cuisineNoteEmpty");
   if (view === "holiday") groupNote = t(`holNote_${hol.id}`);
@@ -163,31 +139,8 @@ export default function RecipeFeed({
   return (
     <div className="space-y-5">
       <div>
-        <h2 id="results-title" className="text-xl font-bold">{t("recipes")}</h2>
+        <h2 id="results-title" className="text-xl font-bold">{headTitle}</h2>
 
-        <div className="mt-3 grid grid-cols-2 gap-2">
-          <ViewButton on={view === "fav"} onClick={() => pick("fav")} icon="♥" label={t("favorites")} count={favorites.length} activeCls="border-rose-500 bg-rose-500" />
-          <ViewButton on={view === "recent"} onClick={() => pick("recent")} icon="🕘" label={t("recent")} count={recentCount} activeCls="border-violet-600 bg-violet-600" />
-        </div>
-
-        <div className="mt-2 grid grid-cols-2 gap-2">
-          <ViewButton on={view === "budget"} onClick={() => pick("budget")} icon="💰" label={t("budget")} activeCls="border-amber-500 bg-amber-500" />
-          <ViewButton on={view === "week"} onClick={() => pick("week")} icon="📅" label={t("week")} activeCls="border-teal-600 bg-teal-600" />
-        </div>
-
-        <div className="mt-2 grid grid-cols-2 gap-2">
-          <ViewButton on={view === "holiday"} onClick={() => pick("holiday")} icon="🎉" label={t("holidays")} activeCls="border-fuchsia-600 bg-fuchsia-600" />
-          <ViewButton on={view === "quick"} onClick={() => pick("quick")} icon="⚡" label={t("quick")} activeCls="border-orange-500 bg-orange-500" />
-          <ViewButton on={view === "kids"} onClick={() => pick("kids")} icon="🧒" label={t("kids")} activeCls="border-pink-500 bg-pink-500" />
-          <ViewButton on={view === "kbju"} onClick={() => pick("kbju")} icon="⚖️" label={t("kbju")} activeCls="border-indigo-600 bg-indigo-600" />
-        </div>
-
-        <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-stone-500">{t("topByCuisine")}</p>
-        <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {CUISINES.map((c) => (
-            <ViewButton key={c.id} on={view === c.id} onClick={() => pick(c.id)} icon={c.flag} label={cuisineName(c.id)} activeCls="border-sky-600 bg-sky-600" />
-          ))}
-        </div>
         <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1">
           <Chip active={filters.maxTime === 15} onClick={() => setTime(15)}>{t("upTo15")}</Chip>
           <Chip active={filters.maxTime === 30} onClick={() => setTime(30)}>{t("upTo30")}</Chip>
@@ -230,30 +183,6 @@ export default function RecipeFeed({
         </div>
       )}
 
-      {!view && (() => {
-        const withPhoto = allRecipes.filter((r) => (photoIds as string[]).includes(r.id));
-        if (!withPhoto.length) return null;
-        const r = dishOfDay(withPhoto);
-        const cost = costLabel(estimateCost(r, basicsOf(byId)), t);
-        const open = () => {
-          const m = scoreRecipe(r, new Set(), basicsOf(byId));
-          const fromFeed = [...result.ready, ...result.almost].find((x) => x.recipe.id === r.id);
-          onCook(fromFeed ?? { ...m, group: m.missing.length === 0 ? "ready" : "almost" });
-        };
-        return (
-          <div className="overflow-hidden rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white shadow-sm">
-            <div className="flex items-center gap-3 p-3">
-              <button type="button" onClick={open} className="shrink-0"><DishCover recipe={r} byId={byId} size="thumb" /></button>
-              <button type="button" onClick={open} className="min-w-0 flex-1 text-left">
-                <span className="block text-xs font-bold uppercase tracking-wide text-amber-700">{t("dishOfDay")}</span>
-                <span className="block truncate text-base font-bold">{title(r)}</span>
-                <span className="block text-xs text-stone-500">⏱ {r.prep_time_minutes} {t("min")}{cost ? ` · 💰 ${cost}` : ""}</span>
-              </button>
-              <ShareButton recipe={r} byId={byId} compact className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-lg shadow-sm ring-1 ring-stone-200" />
-            </div>
-          </div>
-        );
-      })()}
 
       {view === "budget" && budgetResult && (() => {
         const costMap = new Map([...budgetResult.fits, ...budgetResult.maybe].map((p) => [p.item.recipe.id, p.cost]));
