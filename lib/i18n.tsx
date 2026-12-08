@@ -9,6 +9,7 @@ import ingKk from "@/data/i18n/ingredients.kk.json";
 import ingEn from "@/data/i18n/ingredients.en.json";
 import recKk from "@/data/i18n/recipes.kk.json";
 import recEn from "@/data/i18n/recipes.en.json";
+import textsKk from "@/data/i18n/recipe-texts.kk.json";
 import type { Category, CuisineId, Difficulty, Ingredient, Recipe } from "./types";
 
 export const LANGS = [
@@ -215,7 +216,7 @@ const kk: Dict = {
   addMissing: "🛒 Жетпейтінін сатып алу тізіміне қосу",
   addedMissing: "✓ Жетпейтіні тізімде",
   steps: "Дайындалуы",
-  stepsRuNote: "Қадамдар әзірге орыс тілінде.",
+  stepsRuNote: "",
   enjoy: "Ас болсын!",
   shopping: "Сатып алу тізімі",
   shoppingOpen: "Сатып алу тізімін ашу",
@@ -486,6 +487,13 @@ export function makeI18n(lang: Lang) {
     ing: (i: Pick<Ingredient, "id" | "name"> | undefined, fallbackId = "") =>
       (i && ingMap?.[i.id]) || i?.name || fallbackId,
     title: (r: Pick<Recipe, "id" | "title">) => recMap?.[r.id] ?? r.title,
+    /** Описание и шаги: на казахском есть полный перевод, на английском пока русский текст. */
+    desc: (r: Pick<Recipe, "id" | "description">) =>
+      (lang === "kk" && (textsKk as Record<string, { description: string }>)[r.id]?.description) || r.description,
+    steps: (r: Pick<Recipe, "id" | "steps">) => {
+      const kk = lang === "kk" ? (textsKk as Record<string, { steps: string[] }>)[r.id]?.steps : undefined;
+      return kk && kk.length === r.steps.length ? kk : r.steps;
+    },
     cat: (c: Category) => (lang === "ru" ? c : CATEGORY_NAMES[lang][c]),
     cuisine: (c: CuisineId) => CUISINE_NAMES[lang][c],
     country: (c: string) => (lang === "ru" ? c : COUNTRIES[lang][c] ?? c),

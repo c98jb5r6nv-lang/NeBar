@@ -29,7 +29,7 @@ interface Props extends CardActions {
 export default function RecipeCard({
   match, byId, onCook, showMatch = true, extraBadge, favorites, onToggleFavorite, shoppingIds, onAddMissing,
 }: Props) {
-  const { t, ing, title, country, cuisine, difficulty } = useI18n();
+  const { t, ing, title, country, cuisine, difficulty, desc } = useI18n();
   const { recipe, matchPercent, missing } = match;
   const name = (id: string) => ing(byId.get(id), id);
   const full = missing.length === 0;
@@ -95,7 +95,7 @@ export default function RecipeCard({
         </div>
 
         <h4 className="mt-3 text-lg font-bold leading-snug">{title(recipe)}</h4>
-        <p className="mt-1 line-clamp-2 text-sm text-stone-500">{recipe.description}</p>
+        <p className="mt-1 line-clamp-2 text-sm text-stone-500">{desc(recipe)}</p>
 
         <dl className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-stone-600">
           <div className="flex items-center gap-1"><dt aria-label={t("time")}>⏱</dt><dd>{recipe.prep_time_minutes} {t("min")}</dd></div>

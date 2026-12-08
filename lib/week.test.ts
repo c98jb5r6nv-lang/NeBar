@@ -55,3 +55,18 @@ describe("меню на неделю", () => {
     expect(dishOfDay(rs, d).id).toBe(dishOfDay(rs, new Date(2026, 11, 8, 23)).id);
   });
 });
+
+import textsKk from "@/data/i18n/recipe-texts.kk.json";
+describe("казахские тексты рецептов", () => {
+  it("есть для всех рецептов, шагов столько же, числа сохранены", () => {
+    const kk = textsKk as Record<string, { description: string; steps: string[] }>;
+    for (const r of rs) {
+      expect(kk[r.id]?.description, r.id).toBeTruthy();
+      expect(kk[r.id].steps.length, r.id).toBe(r.steps.length);
+      r.steps.forEach((s, i) => {
+        const nums = (x: string) => (x.match(/\d+(?:[.,]\d+)?/g) ?? []).sort().join(",");
+        expect(nums(kk[r.id].steps[i]), `${r.id}#${i}`).toBe(nums(s));
+      });
+    }
+  });
+});

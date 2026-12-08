@@ -23,7 +23,8 @@ interface Props {
 
 export default function CookingMode({ match, byId, onClose, favorite, onToggleFavorite, inShopping, onAddMissing }: Props) {
   const { recipe } = match;
-  const { t, ing, title, amount: localAmount, locale } = useI18n();
+  const { t, ing, title, amount: localAmount, locale, steps: localSteps } = useI18n();
+  const shownSteps = localSteps(recipe);
   const [servings, setServings] = useState(recipe.servings);
   const factor = servings / recipe.servings;
   const missingRequired = match.missing.length;
@@ -174,7 +175,7 @@ export default function CookingMode({ match, byId, onClose, favorite, onToggleFa
                     >
                       {done ? "✓" : idx + 1}
                     </span>
-                    <span className={`pt-1 text-xl leading-relaxed ${done ? "line-through" : ""}`}>{step}</span>
+                    <span className={`pt-1 text-xl leading-relaxed ${done ? "line-through" : ""}`}>{shownSteps[idx]}</span>
                   </button>
                   {timer && !done && <StepTimer seconds={timer} />}
                 </li>
