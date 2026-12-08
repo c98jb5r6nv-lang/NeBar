@@ -1,0 +1,105 @@
+import { describe, expect, it } from "vitest";
+import recipesData from "@/data/recipes.json";
+import ingredientsData from "@/data/ingredients.json";
+import textsKk from "@/data/i18n/recipe-texts.kk.json";
+import textsEn from "@/data/i18n/recipe-texts.en.json";
+import titlesKk from "@/data/i18n/recipes.kk.json";
+import titlesEn from "@/data/i18n/recipes.en.json";
+import type { Ingredient, Recipe } from "./types";
+import { recipeMacros, gramsOf } from "./nutrition";
+import { HOLIDAYS, fitsKids, rankByList, rankWhere, basicIdsOf } from "./collections";
+import { addToLog, dailyTarget, DEFAULT_PROFILE, forToday, sumLog } from "./kbju";
+
+const recipes = recipesData as Recipe[];
+const ingredients = ingredientsData as Ingredient[];
+const byId = new Map(recipes.map((r) => [r.id, r]));
+const basics = basicIdsOf(ingredients);
+
+describe("КБЖУ по составу", () => {
+  it("в data/recipes.json записаны актуальные КБЖУ (npm run nutrition)", () => {
+    for (const r of recipes) {
+      const m = recipeMacros(r);
+      expect([r.calories, r.protein, r.fat, r.carbs], r.id).toEqual([m.kcal, m.protein, m.fat, m.carbs]);
+    }
+  });
+  it("калорийность сходится с БЖУ (4/9/4) и правдоподобна", () => {
+    for (const r of recipes) {
+      const fromMacros = 4 * r.protein! + 9 * r.fat! + 4 * r.carbs!;
+      expect(Math.abs(fromMacros - r.calories), r.id).toBeLessThan(Math.max(25, r.calories * 0.2));
+      expect(r.calories, r.id).toBeGreaterThan(20);
+      expect(r.calories, r.id).toBeLessThan(1300);
+    }
+  });
+  it("разбирает количества", () => {
+    expect(gramsOf("2 шт.", "eggs")).toBe(110);
+    expect(gramsOf("3 ст. л.", "flour")).toBe(45);
+    expect(gramsOf("по вкусу", "salt")).toBe(0);
+    expect(gramsOf("500 мл для фритюра", "vegetable-oil")).toBeCloseTo(60);
+    expect(gramsOf("1 кг (на кости)", "lamb")).toBe(650);
+    expect(gramsOf("1 банка", "canned-beans")).toBe(240);
+  });
+});
+
+describe("подборки", () => {
+  it("все блюда праздников есть в базе, без свинины на мусульманских праздниках", () => {
+    for (const h of HOLIDAYS) {
+      for (const id of h.ids) expect(byId.has(id), `${h.id}:${id}`).toBe(true);
+      if (h.id !== "newyear") {
+        for (const id of h.ids) {
+          const req = byId.get(id)!.ingredients_list.filter((i) => !i.is_optional).map((i) => i.ingredient_id);
+          expect(req.some((x) => ["pork", "bacon", "ham"].includes(x)), `${h.id}:${id}`).toBe(false);
+        }
+      }
+    }
+    expect(rankByList(recipes, HOLIDAYS[0].ids, new Set(), basics)[0].recipe.id).toBe("nauryz-kozhe");
+  });
+  it("за 15 минут — только быстрые блюда", () => {
+    const quick = rankWhere(recipes, (r) => r.prep_time_minutes <= 15, new Set(), basics);
+    expect(quick.length).toBeGreaterThan(20);
+    expect(quick.every((m) => m.recipe.prep_time_minutes <= 15)).toBe(true);
+  });
+  it("детское меню: с 1 года строже, чем с 3 лет", () => {
+    const one = recipes.filter((r) => fitsKids(r, 1));
+    const three = recipes.filter((r) => fitsKids(r, 3));
+    expect(one.length).toBeGreaterThan(20);
+    expect(three.length).toBeGreaterThan(one.length);
+    expect(one.every((r) => three.includes(r))).toBe(true);
+    expect(fitsKids(byId.get("oatmeal")!, 1)).toBe(true);
+    expect(fitsKids(byId.get("fried-potatoes-mushrooms")!, 3)).toBe(false);
+    expect(fitsKids(byId.get("pasta-sausages-cheese")!, 1)).toBe(false);
+    expect(fitsKids(byId.get("pasta-sausages-cheese")!, 3)).toBe(true);
+    expect(fitsKids(byId.get("salmon-poke")!, 3)).toBe(false);
+  });
+});
+
+describe("дневник КБЖУ", () => {
+  it("норма по Миффлину — Сан Жеору", () => {
+    const keep = dailyTarget({ ...DEFAULT_PROFILE, sex: "m", age: 30, height: 180, weight: 80, activity: 1.2, goal: "keep" });
+    // BMR = 800 + 1125 - 150 + 5 = 1780; ×1.2 = 2136 → 2140
+    expect(keep.kcal).toBe(2140);
+    const lose = dailyTarget({ ...DEFAULT_PROFILE, sex: "m", age: 30, height: 180, weight: 80, activity: 1.2, goal: "lose" });
+    expect(lose.kcal).toBeLessThan(keep.kcal);
+    expect(lose.protein).toBe(128);
+    expect(Math.abs(4 * keep.protein + 9 * keep.fat + 4 * keep.carbs - keep.kcal)).toBeLessThan(10);
+  });
+  it("складывает съеденное и обнуляется на следующий день", () => {
+    let log = addToLog({ date: "", items: [] }, "oatmeal", 1, "2026-12-08");
+    log = addToLog(log, "oatmeal", 2, "2026-12-08");
+    const oat = byId.get("oatmeal")!;
+    expect(sumLog(log, byId).kcal).toBe(oat.calories * 3);
+    expect(forToday(log, "2026-12-09").items).toEqual([]);
+  });
+});
+
+describe("новые блюда переведены", () => {
+  it("у всех рецептов есть казахские и английские тексты", () => {
+    for (const r of recipes) {
+      for (const [name, d] of [["kk", textsKk], ["en", textsEn]] as const) {
+        const tr = (d as Record<string, { steps: string[] }>)[r.id];
+        expect(tr?.steps.length, `${name}:${r.id}`).toBe(r.steps.length);
+      }
+      expect((titlesKk as Record<string, string>)[r.id], r.id).toBeTruthy();
+      expect((titlesEn as Record<string, string>)[r.id], r.id).toBeTruthy();
+    }
+  });
+});

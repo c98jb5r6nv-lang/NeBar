@@ -1482,5 +1482,37 @@
    "Drizzle with oil, sprinkle with herbs and salt and cover with foil.",
    "Bake at 180 °C for 45 minutes."
   ]
+ },
+ "nauryz-kozhe": {
+  "description": "A festive seven-ingredient soup of meat, grains, ayran and milk. The main dish of Nauryz, it wishes plenty for the whole year.",
+  "steps": [
+   "Cover the meat with cold water, bring to the boil, skim and simmer for 90 minutes.",
+   "Take out the meat, let it cool and cut into small cubes.",
+   "Rinse the millet and rice, add to the broth and cook for 25 minutes until soft.",
+   "Return the meat to the pot, add salt and let the broth cool completely.",
+   "Pour the ayran (kefir) and milk into the cold broth and stir.",
+   "Let the kozhe rest somewhere cool for 30 minutes and serve in bowls."
+  ]
+ },
+ "chak-chak": {
+  "description": "Crunchy bits of dough in honey syrup — the sweet centrepiece of any toi.",
+  "steps": [
+   "Beat the eggs with salt, add the flour and knead a stiff dough.",
+   "Cover the dough and leave for 20 minutes.",
+   "Roll it out thinly, cut into strips and then into small sticks.",
+   "Deep-fry the sticks in small batches for 2 minutes until golden.",
+   "Melt the honey with the sugar and heat for 3 minutes, stirring, until the sugar dissolves.",
+   "Mix the fried dough with the hot syrup, pile it up and let it cool for 30 minutes."
+  ]
+ },
+ "meat-french": {
+  "description": "Pork chops under onion, potato and a cheese crust. A New Year table classic.",
+  "steps": [
+   "Slice the meat 1 cm thick, pound it and season with salt and pepper.",
+   "Grease a baking dish with oil and lay the meat in it.",
+   "Top with thin onion rings, then thinly sliced potato, and add salt.",
+   "Spread with mayonnaise and add tomato slices if you like.",
+   "Sprinkle with grated cheese and bake at 190 °C for 50 minutes until golden."
+  ]
  }
 }

@@ -100,6 +100,9 @@ export default function RecipeCard({
         <dl className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-stone-600">
           <div className="flex items-center gap-1"><dt aria-label={t("time")}>⏱</dt><dd>{recipe.prep_time_minutes} {t("min")}</dd></div>
           <div className="flex items-center gap-1"><dt aria-label={t("calories")}>🔥</dt><dd>{recipe.calories} {t("kcal")}</dd></div>
+          {recipe.protein != null && (
+            <div className="flex items-center gap-1 tabular-nums"><dt className="sr-only">{t("kbju")}</dt><dd>{t("pShort")} {recipe.protein} · {t("fShort")} {recipe.fat} · {t("cShort")} {recipe.carbs}</dd></div>
+          )}
           <div className="flex items-center gap-1"><dt aria-label={t("difficulty")}>📊</dt><dd>{difficulty(recipe.difficulty)}</dd></div>
           {dishCost && (
             <div className="flex items-center gap-1"><dt aria-label={t("cost")}>💰</dt><dd>{dishCost}</dd></div>

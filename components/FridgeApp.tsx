@@ -8,7 +8,12 @@ import { isStringArray, usePersistent } from "@/lib/usePersistent";
 import { addToShopping, isShopList, type ShopItem } from "@/lib/shopping";
 import { pickByBudget } from "@/lib/prices";
 import { isDiet, recipeDiets, type Diet } from "@/lib/diets";
+import { HOLIDAYS, fitsKids, isHoliday, isKidsAge, QUICK_MAX_MIN, rankByList, rankWhere, type HolidayId, type KidsAge } from "@/lib/collections";
+import { addToLog, DEFAULT_PROFILE, forToday, isDayLog, isProfile, todayKey, type DayLog, type Profile } from "@/lib/kbju";
 import WeekMenu from "./WeekMenu";
+import KbjuPanel from "./KbjuPanel";
+import ThemeToggle from "./ThemeToggle";
+import OfflineBadge from "./OfflineBadge";
 import FridgeBuilder from "./FridgeBuilder";
 import RecipeFeed, { type Filters, type View } from "./RecipeFeed";
 import CookingMode from "./CookingMode";
@@ -34,6 +39,16 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
   const [view, setView] = useState<View>(null);
   const [shopOpen, setShopOpen] = useState(false);
   const [budget, setBudget] = usePersistent<number>("nebar:budget:v1", 2000, (v): v is number => typeof v === "number" && v > 0);
+
+  // Ближайший праздник по сезону: зимой — Новый год, весной — Наурыз.
+  const [holiday, setHoliday] = useState<HolidayId>(() => {
+    const m = new Date().getMonth();
+    return m === 11 || m === 0 ? "newyear" : m >= 1 && m <= 3 ? "nauryz" : "toy";
+  });
+  const [kidsAge, setKidsAge] = usePersistent<KidsAge>("nebar:kids-age:v1", 3, isKidsAge);
+  const [profile, setProfile] = usePersistent<Profile | null>("nebar:profile:v1", null, (v): v is Profile | null => v === null || isProfile(v));
+  const [dayLog, setDayLog] = usePersistent<DayLog>("nebar:daylog:v1", { date: "", items: [] }, isDayLog);
+  const today = forToday(dayLog);
 
   const i18n = useMemo(() => makeI18n(lang), [lang]);
   // Язык страницы для экранных дикторов и переносов слов.
@@ -62,7 +77,11 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
 
   // Подборка: кухня, избранное или история.
   const collection = useMemo((): RecipeMatch[] | null => {
-    if (!view || view === "budget" || view === "week") return null;
+    if (!view || view === "budget" || view === "week" || view === "kbju") return null;
+    const set0 = new Set(selected);
+    if (view === "holiday") return rankByList(shown, HOLIDAYS.find((h) => h.id === holiday)?.ids ?? [], set0, basicIds);
+    if (view === "quick") return rankWhere(shown, (r) => r.prep_time_minutes <= QUICK_MAX_MIN, set0, basicIds);
+    if (view === "kids") return rankWhere(shown, (r) => fitsKids(r, kidsAge) && (!filters.maxTime || r.prep_time_minutes <= filters.maxTime), set0, basicIds);
     if (view !== "fav" && view !== "recent") return rankCuisine(shown, ingredients, selected, view, opts);
     const set = new Set(selected);
     const ids = view === "fav" ? favorites : recent;
@@ -73,7 +92,7 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
         const s = scoreRecipe(r, set, basicIds);
         return { ...s, group: s.missing.length === 0 ? "ready" : "almost" } as RecipeMatch;
       });
-  }, [view, shown, ingredients, selected, filters, favorites, recent, recipeById, basicIds]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [view, shown, ingredients, selected, filters, favorites, recent, recipeById, basicIds, holiday, kidsAge]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // «Что поесть за N ₸»: продукты из холодильника бесплатны, считаем только покупки.
   const budgetResult = useMemo(() => {
@@ -126,14 +145,16 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
   const shoppingIds = useMemo(() => new Set(shopping.filter((i) => !i.done).map((i) => i.id)), [shopping]);
   const toBuy = shoppingIds.size;
 
-  const total = view === "week" ? 7 : budgetResult
+  const ate = useCallback((id: string, servings: number) => setDayLog((prev) => addToLog(prev, id, servings, todayKey())), [setDayLog]);
+
+  const total = view === "week" ? 7 : view === "kbju" ? today.items.length : budgetResult
     ? budgetResult.fits.length + budgetResult.maybe.length
     : collection ? collection.length : result.ready.length + result.almost.length;
 
   return (
     <I18nProvider lang={lang}>
       <div className="min-h-dvh pb-24 lg:pb-8" lang={lang}>
-        <header className="sticky top-0 z-20 bg-gradient-to-b from-emerald-600 to-emerald-700 shadow-md shadow-emerald-900/10">
+        <header className="keep-light sticky top-0 z-20 bg-gradient-to-b from-emerald-600 to-emerald-700 shadow-md shadow-emerald-900/10">
           <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 pb-2.5 pt-3">
             <div className="flex justify-start" role="group" aria-label={i18n.t("language")}>
               <div className="flex rounded-full bg-emerald-800/40 p-0.5">
@@ -158,7 +179,8 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
                 <span className="sr-only"> — {i18n.t("tagline")}</span>
               </h1>
             </div>
-            <div className="flex justify-end">
+            <div className="flex items-center justify-end gap-1.5">
+              <ThemeToggle label={(k) => i18n.t(k)} />
               <button
                 type="button"
                 onClick={() => setShopOpen(true)}
@@ -174,6 +196,7 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
               </button>
             </div>
             <p className="col-span-3 -mt-0.5 text-center text-xs font-medium text-emerald-50/90">{i18n.t("tagline")}</p>
+            <OfflineBadge text={i18n.t("offline")} />
           </div>
         </header>
 
@@ -205,6 +228,26 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
               diets={diets}
               onDietsChange={setDiets}
               allRecipes={recipes}
+              holiday={holiday}
+              onHolidayChange={setHoliday}
+              kidsAge={kidsAge}
+              onKidsAgeChange={setKidsAge}
+              kbjuPanel={
+                view === "kbju" ? (
+                  <KbjuPanel
+                    profile={profile ?? DEFAULT_PROFILE}
+                    hasProfile={!!profile}
+                    onProfileChange={setProfile}
+                    log={today}
+                    onLogChange={setDayLog}
+                    recipeById={recipeById}
+                    byId={byId}
+                    basicIds={basicIds}
+                    selected={selected}
+                    onCook={startCooking}
+                  />
+                ) : null
+              }
               weekMenu={
                 view === "week" ? (
                   <WeekMenu
@@ -242,6 +285,7 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
             onToggleFavorite={() => toggleFavorite(cooking.recipe.id)}
             inShopping={cooking.missing.length > 0 && cooking.missing.every((id) => shoppingIds.has(id))}
             onAddMissing={() => addMissing(cooking)}
+            onAte={(servings) => ate(cooking.recipe.id, servings)}
           />
         )}
 

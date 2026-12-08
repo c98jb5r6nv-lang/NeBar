@@ -9,6 +9,7 @@ import { basicsOf, costLabel, estimateCost, formatPriceDate, PRICES } from "@/li
 import StepTimer from "./StepTimer";
 import DishCover from "./DishCover";
 import ShareButton from "./ShareButton";
+import { MacroLine } from "./KbjuPanel";
 
 interface Props {
   match: RecipeMatch;
@@ -19,9 +20,11 @@ interface Props {
   /** Все недостающие продукты уже в списке покупок. */
   inShopping: boolean;
   onAddMissing: () => void;
+  /** Записать съеденные порции в дневник КБЖУ. */
+  onAte: (servings: number) => void;
 }
 
-export default function CookingMode({ match, byId, onClose, favorite, onToggleFavorite, inShopping, onAddMissing }: Props) {
+export default function CookingMode({ match, byId, onClose, favorite, onToggleFavorite, inShopping, onAddMissing, onAte }: Props) {
   const { recipe } = match;
   const { t, ing, title, amount: localAmount, locale, steps: localSteps } = useI18n();
   const shownSteps = localSteps(recipe);
@@ -33,6 +36,8 @@ export default function CookingMode({ match, byId, onClose, favorite, onToggleFa
   const [checked, setChecked] = useState<Set<string>>(
     () => new Set(match.ingredients.filter((i) => i.have).map((i) => i.ingredient_id)),
   );
+  const [ateCount, setAteCount] = useState(0);
+  const eat = () => { onAte(1); setAteCount((n) => n + 1); };
   const [doneSteps, setDoneSteps] = useState<Set<number>>(new Set());
 
   // Блокируем прокрутку фона, закрытие по Esc и просим экран не гаснуть.
@@ -109,6 +114,14 @@ export default function CookingMode({ match, byId, onClose, favorite, onToggleFa
               <span className="block text-xs text-stone-400">{t("priceNote", { date: formatPriceDate(PRICES.date, locale) })}</span>
             </p>
           )}
+          <MacroLine recipe={recipe} t={t} />
+          <button
+            type="button"
+            onClick={eat}
+            className="mt-2 w-full rounded-2xl bg-indigo-50 py-3 text-base font-semibold text-indigo-800 ring-1 ring-indigo-200 hover:bg-indigo-100"
+          >
+            {ateCount > 0 ? `${t("ateAdded")} ×${ateCount}` : t("ateServing")}
+          </button>
           <ul className="mt-3 divide-y divide-stone-100">
             {match.ingredients.map((i) => {
               const ingr = byId.get(i.ingredient_id);
@@ -187,6 +200,9 @@ export default function CookingMode({ match, byId, onClose, favorite, onToggleFa
             <div className="mt-6 rounded-3xl bg-emerald-600 p-6 text-center text-white">
               <div className="text-5xl" aria-hidden>🎉</div>
               <p className="mt-2 text-2xl font-bold">{t("enjoy")}</p>
+              <button type="button" onClick={eat} className="mt-4 rounded-2xl bg-white/20 px-5 py-3 text-base font-semibold hover:bg-white/30">
+                {ateCount > 0 ? `${t("ateAdded")} ×${ateCount}` : t("ateServing")}
+              </button>
             </div>
           )}
         </div>

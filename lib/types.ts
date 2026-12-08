@@ -48,7 +48,12 @@ export interface Recipe {
   description: string;
   prep_time_minutes: number;
   difficulty: Difficulty;
+  /** ккал на порцию, посчитаны по составу (npm run nutrition). */
   calories: number;
+  /** Белки, жиры, углеводы на порцию, г. */
+  protein?: number;
+  fat?: number;
+  carbs?: number;
   servings: number;
   ingredients_list: RecipeIngredient[];
   /** Кухни, к которым относится блюдо (одно блюдо может быть общим, например бешбармак). */

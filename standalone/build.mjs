@@ -45,4 +45,12 @@ fs.writeFileSync(path.join(out, "manifest.webmanifest"), JSON.stringify({
     { src: "icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
   ],
 }, null, 2));
+// Офлайн-режим: service worker со списком всех файлов сайта.
+const photos = fs.readdirSync(path.join(out, "photos")).map((f) => `photos/${f}`);
+const core = ["./", "index.html", `app.${hash}.js`, "manifest.webmanifest", ...fs.readdirSync(path.join(out, "icons")).map((f) => `icons/${f}`)];
+const version = (await import("node:crypto")).createHash("sha256").update(html).update(js).update(photos.join()).digest("hex").slice(0, 10);
+fs.writeFileSync(path.join(out, "sw.js"), fs.readFileSync(path.join(root, "standalone/sw.template.js"), "utf8")
+  .replace("__VERSION__", version)
+  .replace("__CORE__", JSON.stringify(core))
+  .replace("__PHOTOS__", JSON.stringify(photos)));
 for (const f of fs.readdirSync(out)) console.log(`${f}\t${(fs.statSync(path.join(out, f)).size / 1024).toFixed(0)} KB`);

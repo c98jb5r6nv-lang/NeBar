@@ -19,6 +19,9 @@ CREATE TABLE recipes (
   prep_time_minutes  INTEGER NOT NULL CHECK (prep_time_minutes > 0),
   difficulty         recipe_difficulty NOT NULL,
   calories           INTEGER NOT NULL CHECK (calories >= 0),
+  protein            INTEGER,
+  fat                INTEGER,
+  carbs              INTEGER,
   servings           INTEGER NOT NULL DEFAULT 1,
   steps              TEXT[] NOT NULL
 );

@@ -13,6 +13,7 @@ import { scoreRecipe } from "@/lib/matcher";
 import photoIds from "@/data/photos.json";
 import DishCover from "./DishCover";
 import ShareButton from "./ShareButton";
+import { HOLIDAYS, type HolidayId, type KidsAge } from "@/lib/collections";
 
 export interface Filters {
   maxTime: 15 | 30 | null;
@@ -20,9 +21,9 @@ export interface Filters {
 }
 
 /** Что показываем вместо обычной выдачи: кухню, избранное или историю. */
-export type View = CuisineId | "fav" | "recent" | "budget" | "week" | null;
+export type View = CuisineId | "fav" | "recent" | "budget" | "week" | "holiday" | "quick" | "kids" | "kbju" | null;
 
-const DIET_KEYS = { halal: "dietHalal", veg: "dietVeg", kids: "dietKids", pp: "dietPp", fast: "dietFast" } as const;
+const DIET_KEYS = { halal: "dietHalal", veg: "dietVeg", pp: "dietPp", fast: "dietFast" } as const;
 
 const BUDGETS = [1000, 2000, 3000, 5000, 10000];
 
@@ -44,6 +45,11 @@ interface Props extends CardActions {
   onDietsChange: (d: Diet[]) => void;
   allRecipes: Recipe[];
   weekMenu: React.ReactNode;
+  holiday: HolidayId;
+  onHolidayChange: (h: HolidayId) => void;
+  kidsAge: KidsAge;
+  onKidsAgeChange: (a: KidsAge) => void;
+  kbjuPanel: React.ReactNode;
 }
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
@@ -128,6 +134,7 @@ export default function RecipeFeed({
   result, byId, filters, onFiltersChange, hasSelection, view, onViewChange, collection,
   recentCount, onClearRecent, onCook, favorites, onToggleFavorite, shoppingIds, onAddMissing,
   budget, onBudgetChange, budgetResult, diets, onDietsChange, allRecipes, weekMenu,
+  holiday, onHolidayChange, kidsAge, onKidsAgeChange, kbjuPanel,
 }: Props) {
   const [dietInfo, setDietInfo] = useState(false);
   const [customBudget, setCustomBudget] = useState("");
@@ -144,6 +151,14 @@ export default function RecipeFeed({
   if (activeCuisine) groupTitle = `${activeCuisine.flag} ${t("topOf", { name: cuisineName(activeCuisine.id) })}`;
   if (view === "fav") { groupTitle = `♥ ${t("favorites")}`; emptyText = t("favEmpty"); }
   if (view === "recent") { groupTitle = `🕘 ${t("recent")}`; emptyText = t("recentEmpty"); }
+  const hol = HOLIDAYS.find((h) => h.id === holiday) ?? HOLIDAYS[0];
+  if (view === "holiday") groupTitle = `${hol.icon} ${t(`hol_${hol.id}`)}`;
+  if (view === "quick") groupTitle = `⚡ ${t("quick")}`;
+  if (view === "kids") groupTitle = `🧒 ${t("kids")} · ${t(kidsAge === 1 ? "kidsAge1" : "kidsAge3")}`;
+  let groupNote: string | undefined;
+  if (activeCuisine) groupNote = hasSelection ? t("cuisineNoteSel") : t("cuisineNoteEmpty");
+  if (view === "holiday") groupNote = t(`holNote_${hol.id}`);
+  if (view === "quick") groupNote = t("quickNote");
 
   return (
     <div className="space-y-5">
@@ -158,6 +173,13 @@ export default function RecipeFeed({
         <div className="mt-2 grid grid-cols-2 gap-2">
           <ViewButton on={view === "budget"} onClick={() => pick("budget")} icon="💰" label={t("budget")} activeCls="border-amber-500 bg-amber-500" />
           <ViewButton on={view === "week"} onClick={() => pick("week")} icon="📅" label={t("week")} activeCls="border-teal-600 bg-teal-600" />
+        </div>
+
+        <div className="mt-2 grid grid-cols-2 gap-2">
+          <ViewButton on={view === "holiday"} onClick={() => pick("holiday")} icon="🎉" label={t("holidays")} activeCls="border-fuchsia-600 bg-fuchsia-600" />
+          <ViewButton on={view === "quick"} onClick={() => pick("quick")} icon="⚡" label={t("quick")} activeCls="border-orange-500 bg-orange-500" />
+          <ViewButton on={view === "kids"} onClick={() => pick("kids")} icon="🧒" label={t("kids")} activeCls="border-pink-500 bg-pink-500" />
+          <ViewButton on={view === "kbju"} onClick={() => pick("kbju")} icon="⚖️" label={t("kbju")} activeCls="border-indigo-600 bg-indigo-600" />
         </div>
 
         <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-stone-500">{t("topByCuisine")}</p>
@@ -187,6 +209,26 @@ export default function RecipeFeed({
       </div>
 
       {view === "week" && weekMenu}
+      {view === "kbju" && kbjuPanel}
+
+      {view === "holiday" && (
+        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label={t("holidays")}>
+          {HOLIDAYS.map((h) => (
+            <Chip key={h.id} active={holiday === h.id} onClick={() => onHolidayChange(h.id)}>{h.icon} {t(`hol_${h.id}`)}</Chip>
+          ))}
+        </div>
+      )}
+
+      {view === "kids" && (
+        <div className="space-y-2">
+          <div className="flex gap-2" role="group" aria-label={t("kids")}>
+            {([1, 3] as const).map((a) => (
+              <Chip key={a} active={kidsAge === a} onClick={() => onKidsAgeChange(a)}>{t(a === 1 ? "kidsAge1" : "kidsAge3")}</Chip>
+            ))}
+          </div>
+          <p className="rounded-2xl bg-pink-50 px-3 py-2 text-xs leading-relaxed text-pink-900">{t("kidsNote")}</p>
+        </div>
+      )}
 
       {!view && (() => {
         const withPhoto = allRecipes.filter((r) => (photoIds as string[]).includes(r.id));
@@ -266,7 +308,7 @@ export default function RecipeFeed({
             title={groupTitle}
             tone="cuisine"
             showMatch={hasSelection}
-            note={activeCuisine ? (hasSelection ? t("cuisineNoteSel") : t("cuisineNoteEmpty")) : undefined}
+            note={groupNote}
             items={collection}
             byId={byId}
             resetKey={resetKey}
