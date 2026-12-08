@@ -38,8 +38,9 @@ describe("цены", () => {
     expect(c.unpriced).toBe(0);
     expect(costLabel(c, t)).toMatch(/^≈ /);
   });
-  it("не показывает цену, если посчитано меньше половины продуктов", () => {
-    expect(costLabel({ total: 100, unpriced: 3, priced: 1 }, t)).toBeNull();
+  it("пишет «от», если часть продуктов без цены", () => {
+    expect(costLabel({ total: 100, unpriced: 3, priced: 1 }, t)).toBe("от 100 ₸");
+    expect(costLabel({ total: 0, unpriced: 3, priced: 0 }, t)).toBeNull();
     expect(costLabel({ total: 100, unpriced: 1, priced: 2 }, t)).toBe("от 100 ₸");
   });
 });

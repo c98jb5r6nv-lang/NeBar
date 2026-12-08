@@ -129,10 +129,9 @@ export function basicsOf(byId: Map<string, { is_basic: boolean }>): Set<string> 
   return set;
 }
 
-/** Текст цены: «≈ 1 250 ₸», «от 600 ₸» или null, если посчитано меньше половины продуктов. */
+/** Текст цены: «≈ 1 250 ₸», если посчитаны все продукты, иначе «от 600 ₸»; null — цен нет совсем. */
 export function costLabel(c: CostEstimate, t: (k: "costApprox" | "costFrom", v: { sum: string }) => string): string | null {
   if (c.total <= 0) return null;
   if (c.unpriced === 0) return t("costApprox", { sum: formatTenge(c.total) });
-  if (c.priced < c.unpriced) return null;
   return t("costFrom", { sum: formatTenge(c.total) });
 }

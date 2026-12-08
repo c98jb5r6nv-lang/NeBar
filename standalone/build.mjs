@@ -25,7 +25,13 @@ execFileSync(process.execPath, [cli, "-i", path.join(root, "app/globals.css"), "
 const css = fs.readFileSync(cssFile, "utf8");
 fs.rmSync(cssFile);
 
-const html = fs.readFileSync(path.join(root, "standalone/template.html"), "utf8").replace("/*CSS*/", () => css);
+// Имя app.<хэш>.js: после каждого обновления браузер гарантированно скачает новую версию, а не старую из кэша.
+const js = fs.readFileSync(path.join(out, "app.js"));
+const hash = (await import("node:crypto")).createHash("sha256").update(js).digest("hex").slice(0, 10);
+fs.renameSync(path.join(out, "app.js"), path.join(out, `app.${hash}.js`));
+const html = fs.readFileSync(path.join(root, "standalone/template.html"), "utf8")
+  .replace("/*CSS*/", () => css)
+  .replace('src="app.js"', `src="app.${hash}.js"`);
 fs.writeFileSync(path.join(out, "index.html"), html);
 fs.cpSync(path.join(root, "public/photos"), path.join(out, "photos"), { recursive: true });
 fs.cpSync(path.join(root, "public/icons"), path.join(out, "icons"), { recursive: true });
