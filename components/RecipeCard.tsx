@@ -1,0 +1,134 @@
+"use client";
+
+import { CUISINES, type Ingredient } from "@/lib/types";
+import type { RecipeMatch } from "@/lib/matcher";
+import { useI18n } from "@/lib/i18n";
+import DishCover from "./DishCover";
+
+/** Действия с карточкой, общие для всей выдачи. */
+export interface CardActions {
+  onCook: (m: RecipeMatch) => void;
+  favorites: string[];
+  onToggleFavorite: (recipeId: string) => void;
+  /** Продукты, которые уже лежат в списке покупок (не купленные). */
+  shoppingIds: ReadonlySet<string>;
+  onAddMissing: (m: RecipeMatch) => void;
+}
+
+interface Props extends CardActions {
+  match: RecipeMatch;
+  byId: Map<string, Ingredient>;
+  /** false — пользователь ещё ничего не отметил: не показываем «0%, не хватает всего». */
+  showMatch?: boolean;
+}
+
+export default function RecipeCard({
+  match, byId, onCook, showMatch = true, favorites, onToggleFavorite, shoppingIds, onAddMissing,
+}: Props) {
+  const { t, ing, title, country, cuisine, difficulty } = useI18n();
+  const { recipe, matchPercent, missing } = match;
+  const name = (id: string) => ing(byId.get(id), id);
+  const full = missing.length === 0;
+  const fav = favorites.includes(recipe.id);
+  const allInList = missing.length > 0 && missing.every((id) => shoppingIds.has(id));
+  const visible = match.ingredients.filter((i) => !i.is_basic);
+  const missingList = missing.slice(0, 3).map(name).join(", ").toLowerCase();
+  const missingText = missing.length <= 3 ? missingList : t("andMore", { list: missingList, n: missing.length - 3 });
+  const flags = (recipe.cuisines ?? []).map((c) => CUISINES.find((x) => x.id === c)).filter(Boolean);
+  const originLabel = recipe.origin
+    ? `🇪🇺 ${country(recipe.origin)}`
+    : flags.map((f) => f!.flag).join(" ") + (flags.length === 1 ? ` ${cuisine(flags[0]!.id)}` : "");
+
+  const required = visible.filter((i) => !i.is_optional);
+  const optional = visible.filter((i) => i.is_optional);
+
+  return (
+    <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm transition hover:shadow-md">
+      <div className="relative">
+        <DishCover recipe={recipe} byId={byId} />
+        <button
+          type="button"
+          onClick={() => onToggleFavorite(recipe.id)}
+          aria-pressed={fav}
+          aria-label={fav ? t("favRemove") : t("favAdd")}
+          className={`absolute right-3 top-3 grid size-10 place-items-center rounded-full text-xl shadow-md backdrop-blur transition active:scale-90 ${
+            fav ? "bg-rose-500 text-white" : "bg-white/85 text-stone-700 hover:bg-white"
+          }`}
+        >
+          {fav ? "♥" : "♡"}
+        </button>
+      </div>
+      <div className="flex flex-1 flex-col p-4">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {!showMatch ? null : full ? (
+            <span className="rounded-full bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white">100%</span>
+          ) : (
+            <>
+              <span className="rounded-full bg-stone-200 px-2.5 py-1 text-xs font-bold text-stone-700">{matchPercent}%</span>
+              <span className="rounded-full bg-red-100 px-2.5 py-1 text-xs font-semibold text-red-700 ring-1 ring-red-200">
+                {t("missing", { list: missingText })}
+              </span>
+            </>
+          )}
+          {originLabel.trim() && (
+            <span className="rounded-full bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-800 ring-1 ring-sky-200">{originLabel}</span>
+          )}
+        </div>
+
+        <h4 className="mt-3 text-lg font-bold leading-snug">{title(recipe)}</h4>
+        <p className="mt-1 line-clamp-2 text-sm text-stone-500">{recipe.description}</p>
+
+        <dl className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-stone-600">
+          <div className="flex items-center gap-1"><dt aria-label={t("time")}>⏱</dt><dd>{recipe.prep_time_minutes} {t("min")}</dd></div>
+          <div className="flex items-center gap-1"><dt aria-label={t("calories")}>🔥</dt><dd>{recipe.calories} {t("kcal")}</dd></div>
+          <div className="flex items-center gap-1"><dt aria-label={t("difficulty")}>📊</dt><dd>{difficulty(recipe.difficulty)}</dd></div>
+        </dl>
+
+        <ul className="mt-3 flex flex-wrap gap-1.5">
+          {required.map((i) => {
+            const cls = !showMatch
+              ? "bg-stone-50 text-stone-700 ring-stone-200"
+              : i.have
+                ? "bg-emerald-50 text-emerald-800 ring-emerald-200"
+                : "bg-red-50 text-red-700 ring-red-200";
+            return (
+              <li key={i.ingredient_id} className={`rounded-lg px-2 py-1 text-xs font-medium ring-1 ${cls}`}>
+                {byId.get(i.ingredient_id)?.icon} {name(i.ingredient_id)}
+              </li>
+            );
+          })}
+        </ul>
+        {optional.length > 0 && (
+          <p className="mt-2 text-xs leading-relaxed text-stone-400">
+            {t("optional", { list: optional.map((i) => name(i.ingredient_id).toLowerCase()).join(", ") })}
+          </p>
+        )}
+
+        <div className="min-h-4 flex-1" aria-hidden />
+        <div className="mt-auto flex gap-2">
+          {showMatch && !full && (
+            <button
+              type="button"
+              onClick={() => onAddMissing(match)}
+              disabled={allInList}
+              className={`shrink-0 rounded-2xl px-3 py-3 text-sm font-semibold transition active:scale-[0.98] ${
+                allInList ? "bg-amber-50 text-amber-700" : "bg-amber-100 text-amber-900 hover:bg-amber-200"
+              }`}
+            >
+              {allInList ? t("inList") : t("toList")}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => onCook(match)}
+            className={`min-w-0 flex-1 rounded-2xl py-3 text-base font-semibold transition active:scale-[0.99] ${
+              full || !showMatch ? "bg-emerald-600 text-white hover:bg-emerald-700" : "bg-stone-900 text-white hover:bg-stone-800"
+            }`}
+          >
+            {t("cookNow")}
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+}

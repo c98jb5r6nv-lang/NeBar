@@ -1,0 +1,926 @@
+[
+  {
+    "id": "salt",
+    "name": "Соль",
+    "category": "Базовые/Специи",
+    "icon": "🧂",
+    "is_basic": true
+  },
+  {
+    "id": "black-pepper",
+    "name": "Чёрный перец",
+    "category": "Базовые/Специи",
+    "icon": "🌶️",
+    "is_basic": true
+  },
+  {
+    "id": "water",
+    "name": "Вода",
+    "category": "Базовые/Специи",
+    "icon": "💧",
+    "is_basic": true
+  },
+  {
+    "id": "vegetable-oil",
+    "name": "Растительное масло",
+    "category": "Базовые/Специи",
+    "icon": "🫗",
+    "is_basic": true
+  },
+  {
+    "id": "sugar",
+    "name": "Сахар",
+    "category": "Базовые/Специи",
+    "icon": "🍬",
+    "is_basic": true
+  },
+  {
+    "id": "paprika",
+    "name": "Паприка",
+    "category": "Базовые/Специи",
+    "icon": "🟠",
+    "is_basic": false
+  },
+  {
+    "id": "bay-leaf",
+    "name": "Лавровый лист",
+    "category": "Базовые/Специи",
+    "icon": "🍃",
+    "is_basic": false
+  },
+  {
+    "id": "cinnamon",
+    "name": "Корица",
+    "category": "Базовые/Специи",
+    "icon": "🪵",
+    "is_basic": false
+  },
+  {
+    "id": "italian-herbs",
+    "name": "Итальянские травы",
+    "category": "Базовые/Специи",
+    "icon": "🌱",
+    "is_basic": false
+  },
+  {
+    "id": "curry",
+    "name": "Карри",
+    "category": "Базовые/Специи",
+    "icon": "🟡",
+    "is_basic": false
+  },
+  {
+    "id": "chili-flakes",
+    "name": "Хлопья чили",
+    "category": "Базовые/Специи",
+    "icon": "🔥",
+    "is_basic": false
+  },
+  {
+    "id": "cumin",
+    "name": "Зира",
+    "category": "Базовые/Специи",
+    "icon": "🟤",
+    "is_basic": false
+  },
+  {
+    "id": "vanilla-sugar",
+    "name": "Ванильный сахар",
+    "category": "Базовые/Специи",
+    "icon": "🍦",
+    "is_basic": false
+  },
+  {
+    "id": "baking-powder",
+    "name": "Разрыхлитель",
+    "category": "Базовые/Специи",
+    "icon": "🧁",
+    "is_basic": false
+  },
+  {
+    "id": "baking-soda",
+    "name": "Сода",
+    "category": "Базовые/Специи",
+    "icon": "⚗️",
+    "is_basic": false
+  },
+  {
+    "id": "dry-yeast",
+    "name": "Сухие дрожжи",
+    "category": "Базовые/Специи",
+    "icon": "🫧",
+    "is_basic": false
+  },
+  {
+    "id": "starch",
+    "name": "Крахмал",
+    "category": "Базовые/Специи",
+    "icon": "🥄",
+    "is_basic": false
+  },
+  {
+    "id": "turmeric",
+    "name": "Куркума / шафран",
+    "category": "Базовые/Специи",
+    "icon": "🟨",
+    "is_basic": false
+  },
+  {
+    "id": "soy-sauce",
+    "name": "Соевый соус",
+    "category": "Бакалея/Соусы",
+    "icon": "🥢",
+    "is_basic": false
+  },
+  {
+    "id": "tomato-paste",
+    "name": "Томатная паста",
+    "category": "Бакалея/Соусы",
+    "icon": "🥫",
+    "is_basic": false
+  },
+  {
+    "id": "mayonnaise",
+    "name": "Майонез",
+    "category": "Бакалея/Соусы",
+    "icon": "🫙",
+    "is_basic": false
+  },
+  {
+    "id": "ketchup",
+    "name": "Кетчуп",
+    "category": "Бакалея/Соусы",
+    "icon": "🍅",
+    "is_basic": false
+  },
+  {
+    "id": "mustard",
+    "name": "Горчица",
+    "category": "Бакалея/Соусы",
+    "icon": "🌭",
+    "is_basic": false
+  },
+  {
+    "id": "vinegar",
+    "name": "Уксус",
+    "category": "Бакалея/Соусы",
+    "icon": "🍶",
+    "is_basic": false
+  },
+  {
+    "id": "honey",
+    "name": "Мёд",
+    "category": "Бакалея/Соусы",
+    "icon": "🍯",
+    "is_basic": false
+  },
+  {
+    "id": "olive-oil",
+    "name": "Оливковое масло",
+    "category": "Бакалея/Соусы",
+    "icon": "🫒",
+    "is_basic": false
+  },
+  {
+    "id": "canned-tomatoes",
+    "name": "Томаты в с/с",
+    "category": "Бакалея/Соусы",
+    "icon": "🥫",
+    "is_basic": false
+  },
+  {
+    "id": "canned-beans",
+    "name": "Фасоль (консервы)",
+    "category": "Бакалея/Соусы",
+    "icon": "🫘",
+    "is_basic": false
+  },
+  {
+    "id": "canned-corn",
+    "name": "Кукуруза (консервы)",
+    "category": "Бакалея/Соусы",
+    "icon": "🌽",
+    "is_basic": false
+  },
+  {
+    "id": "canned-peas",
+    "name": "Зелёный горошек",
+    "category": "Бакалея/Соусы",
+    "icon": "🟢",
+    "is_basic": false
+  },
+  {
+    "id": "chickpeas",
+    "name": "Нут (консервы)",
+    "category": "Бакалея/Соусы",
+    "icon": "🧆",
+    "is_basic": false
+  },
+  {
+    "id": "olives",
+    "name": "Оливки",
+    "category": "Бакалея/Соусы",
+    "icon": "🫒",
+    "is_basic": false
+  },
+  {
+    "id": "pickles",
+    "name": "Солёные огурцы",
+    "category": "Бакалея/Соусы",
+    "icon": "🥒",
+    "is_basic": false
+  },
+  {
+    "id": "chocolate",
+    "name": "Шоколад",
+    "category": "Бакалея/Соусы",
+    "icon": "🍫",
+    "is_basic": false
+  },
+  {
+    "id": "cocoa",
+    "name": "Какао",
+    "category": "Бакалея/Соусы",
+    "icon": "☕",
+    "is_basic": false
+  },
+  {
+    "id": "walnuts",
+    "name": "Грецкие орехи",
+    "category": "Бакалея/Соусы",
+    "icon": "🌰",
+    "is_basic": false
+  },
+  {
+    "id": "raisins",
+    "name": "Изюм",
+    "category": "Бакалея/Соусы",
+    "icon": "🍇",
+    "is_basic": false
+  },
+  {
+    "id": "condensed-milk",
+    "name": "Сгущёнка",
+    "category": "Бакалея/Соусы",
+    "icon": "🥫",
+    "is_basic": false
+  },
+  {
+    "id": "sesame",
+    "name": "Кунжут",
+    "category": "Бакалея/Соусы",
+    "icon": "⚪",
+    "is_basic": false
+  },
+  {
+    "id": "coffee",
+    "name": "Кофе",
+    "category": "Бакалея/Соусы",
+    "icon": "☕",
+    "is_basic": false
+  },
+  {
+    "id": "savoiardi",
+    "name": "Печенье савоярди",
+    "category": "Бакалея/Соусы",
+    "icon": "🍪",
+    "is_basic": false
+  },
+  {
+    "id": "potato",
+    "name": "Картофель",
+    "category": "Овощи",
+    "icon": "🥔",
+    "is_basic": false
+  },
+  {
+    "id": "onion",
+    "name": "Лук",
+    "category": "Овощи",
+    "icon": "🧅",
+    "is_basic": false
+  },
+  {
+    "id": "carrot",
+    "name": "Морковь",
+    "category": "Овощи",
+    "icon": "🥕",
+    "is_basic": false
+  },
+  {
+    "id": "garlic",
+    "name": "Чеснок",
+    "category": "Овощи",
+    "icon": "🧄",
+    "is_basic": false
+  },
+  {
+    "id": "tomato",
+    "name": "Помидоры",
+    "category": "Овощи",
+    "icon": "🍅",
+    "is_basic": false
+  },
+  {
+    "id": "cucumber",
+    "name": "Огурцы",
+    "category": "Овощи",
+    "icon": "🥒",
+    "is_basic": false
+  },
+  {
+    "id": "bell-pepper",
+    "name": "Болгарский перец",
+    "category": "Овощи",
+    "icon": "🫑",
+    "is_basic": false
+  },
+  {
+    "id": "cabbage",
+    "name": "Капуста",
+    "category": "Овощи",
+    "icon": "🥬",
+    "is_basic": false
+  },
+  {
+    "id": "mushrooms",
+    "name": "Шампиньоны",
+    "category": "Овощи",
+    "icon": "🍄",
+    "is_basic": false
+  },
+  {
+    "id": "zucchini",
+    "name": "Кабачок",
+    "category": "Овощи",
+    "icon": "🥒",
+    "is_basic": false
+  },
+  {
+    "id": "greens",
+    "name": "Зелень",
+    "category": "Овощи",
+    "icon": "🌿",
+    "is_basic": false
+  },
+  {
+    "id": "basil",
+    "name": "Базилик",
+    "category": "Овощи",
+    "icon": "🌿",
+    "is_basic": false
+  },
+  {
+    "id": "avocado",
+    "name": "Авокадо",
+    "category": "Овощи",
+    "icon": "🥑",
+    "is_basic": false
+  },
+  {
+    "id": "beet",
+    "name": "Свёкла",
+    "category": "Овощи",
+    "icon": "🟣",
+    "is_basic": false
+  },
+  {
+    "id": "eggplant",
+    "name": "Баклажан",
+    "category": "Овощи",
+    "icon": "🍆",
+    "is_basic": false
+  },
+  {
+    "id": "broccoli",
+    "name": "Брокколи",
+    "category": "Овощи",
+    "icon": "🥦",
+    "is_basic": false
+  },
+  {
+    "id": "cauliflower",
+    "name": "Цветная капуста",
+    "category": "Овощи",
+    "icon": "🥦",
+    "is_basic": false
+  },
+  {
+    "id": "pumpkin",
+    "name": "Тыква",
+    "category": "Овощи",
+    "icon": "🎃",
+    "is_basic": false
+  },
+  {
+    "id": "spinach",
+    "name": "Шпинат",
+    "category": "Овощи",
+    "icon": "🥬",
+    "is_basic": false
+  },
+  {
+    "id": "lettuce",
+    "name": "Салат листовой",
+    "category": "Овощи",
+    "icon": "🥗",
+    "is_basic": false
+  },
+  {
+    "id": "green-onion",
+    "name": "Зелёный лук",
+    "category": "Овощи",
+    "icon": "🌱",
+    "is_basic": false
+  },
+  {
+    "id": "ginger",
+    "name": "Имбирь",
+    "category": "Овощи",
+    "icon": "🫚",
+    "is_basic": false
+  },
+  {
+    "id": "chili-pepper",
+    "name": "Острый перец",
+    "category": "Овощи",
+    "icon": "🌶️",
+    "is_basic": false
+  },
+  {
+    "id": "radish",
+    "name": "Редис",
+    "category": "Овощи",
+    "icon": "🔴",
+    "is_basic": false
+  },
+  {
+    "id": "celery",
+    "name": "Сельдерей",
+    "category": "Овощи",
+    "icon": "🥬",
+    "is_basic": false
+  },
+  {
+    "id": "green-beans",
+    "name": "Стручковая фасоль",
+    "category": "Овощи",
+    "icon": "🫛",
+    "is_basic": false
+  },
+  {
+    "id": "green-radish",
+    "name": "Зелёная редька",
+    "category": "Овощи",
+    "icon": "🥬",
+    "is_basic": false
+  },
+  {
+    "id": "cilantro",
+    "name": "Кинза",
+    "category": "Овощи",
+    "icon": "🌿",
+    "is_basic": false
+  },
+  {
+    "id": "lemon",
+    "name": "Лимон",
+    "category": "Фрукты/Ягоды",
+    "icon": "🍋",
+    "is_basic": false
+  },
+  {
+    "id": "lime",
+    "name": "Лайм",
+    "category": "Фрукты/Ягоды",
+    "icon": "🍋‍🟩",
+    "is_basic": false
+  },
+  {
+    "id": "apple",
+    "name": "Яблоки",
+    "category": "Фрукты/Ягоды",
+    "icon": "🍎",
+    "is_basic": false
+  },
+  {
+    "id": "banana",
+    "name": "Бананы",
+    "category": "Фрукты/Ягоды",
+    "icon": "🍌",
+    "is_basic": false
+  },
+  {
+    "id": "orange",
+    "name": "Апельсин",
+    "category": "Фрукты/Ягоды",
+    "icon": "🍊",
+    "is_basic": false
+  },
+  {
+    "id": "pear",
+    "name": "Груша",
+    "category": "Фрукты/Ягоды",
+    "icon": "🍐",
+    "is_basic": false
+  },
+  {
+    "id": "berries",
+    "name": "Ягоды",
+    "category": "Фрукты/Ягоды",
+    "icon": "🫐",
+    "is_basic": false
+  },
+  {
+    "id": "chicken-fillet",
+    "name": "Куриное филе",
+    "category": "Мясо/Птица",
+    "icon": "🍗",
+    "is_basic": false
+  },
+  {
+    "id": "chicken-thighs",
+    "name": "Куриные бёдра",
+    "category": "Мясо/Птица",
+    "icon": "🍗",
+    "is_basic": false
+  },
+  {
+    "id": "chicken-wings",
+    "name": "Куриные крылья",
+    "category": "Мясо/Птица",
+    "icon": "🍗",
+    "is_basic": false
+  },
+  {
+    "id": "chicken-liver",
+    "name": "Куриная печень",
+    "category": "Мясо/Птица",
+    "icon": "🫀",
+    "is_basic": false
+  },
+  {
+    "id": "turkey",
+    "name": "Индейка",
+    "category": "Мясо/Птица",
+    "icon": "🦃",
+    "is_basic": false
+  },
+  {
+    "id": "minced-meat",
+    "name": "Фарш",
+    "category": "Мясо/Птица",
+    "icon": "🥩",
+    "is_basic": false
+  },
+  {
+    "id": "beef",
+    "name": "Говядина",
+    "category": "Мясо/Птица",
+    "icon": "🥩",
+    "is_basic": false
+  },
+  {
+    "id": "pork",
+    "name": "Свинина",
+    "category": "Мясо/Птица",
+    "icon": "🐖",
+    "is_basic": false
+  },
+  {
+    "id": "lamb",
+    "name": "Баранина",
+    "category": "Мясо/Птица",
+    "icon": "🐑",
+    "is_basic": false
+  },
+  {
+    "id": "horse-meat",
+    "name": "Конина / казы",
+    "category": "Мясо/Птица",
+    "icon": "🐎",
+    "is_basic": false
+  },
+  {
+    "id": "fat-tail",
+    "name": "Курдюк",
+    "category": "Мясо/Птица",
+    "icon": "🥓",
+    "is_basic": false
+  },
+  {
+    "id": "beef-liver",
+    "name": "Печень говяжья / баранья",
+    "category": "Мясо/Птица",
+    "icon": "🫀",
+    "is_basic": false
+  },
+  {
+    "id": "sausages",
+    "name": "Сосиски",
+    "category": "Мясо/Птица",
+    "icon": "🌭",
+    "is_basic": false
+  },
+  {
+    "id": "bacon",
+    "name": "Бекон",
+    "category": "Мясо/Птица",
+    "icon": "🥓",
+    "is_basic": false
+  },
+  {
+    "id": "ham",
+    "name": "Ветчина",
+    "category": "Мясо/Птица",
+    "icon": "🍖",
+    "is_basic": false
+  },
+  {
+    "id": "smoked-sausage",
+    "name": "Копчёная колбаса",
+    "category": "Мясо/Птица",
+    "icon": "🥓",
+    "is_basic": false
+  },
+  {
+    "id": "boiled-sausage",
+    "name": "Варёная колбаса",
+    "category": "Мясо/Птица",
+    "icon": "🍖",
+    "is_basic": false
+  },
+  {
+    "id": "tuna",
+    "name": "Тунец (консервы)",
+    "category": "Рыба/Морепродукты",
+    "icon": "🐟",
+    "is_basic": false
+  },
+  {
+    "id": "salmon",
+    "name": "Лосось / сёмга",
+    "category": "Рыба/Морепродукты",
+    "icon": "🐟",
+    "is_basic": false
+  },
+  {
+    "id": "white-fish",
+    "name": "Белая рыба",
+    "category": "Рыба/Морепродукты",
+    "icon": "🐟",
+    "is_basic": false
+  },
+  {
+    "id": "herring",
+    "name": "Сельдь",
+    "category": "Рыба/Морепродукты",
+    "icon": "🐟",
+    "is_basic": false
+  },
+  {
+    "id": "shrimp",
+    "name": "Креветки",
+    "category": "Рыба/Морепродукты",
+    "icon": "🦐",
+    "is_basic": false
+  },
+  {
+    "id": "squid",
+    "name": "Кальмары",
+    "category": "Рыба/Морепродукты",
+    "icon": "🦑",
+    "is_basic": false
+  },
+  {
+    "id": "crab-sticks",
+    "name": "Крабовые палочки",
+    "category": "Рыба/Морепродукты",
+    "icon": "🦀",
+    "is_basic": false
+  },
+  {
+    "id": "eggs",
+    "name": "Яйца",
+    "category": "Молочка",
+    "icon": "🥚",
+    "is_basic": false
+  },
+  {
+    "id": "milk",
+    "name": "Молоко",
+    "category": "Молочка",
+    "icon": "🥛",
+    "is_basic": false
+  },
+  {
+    "id": "kefir",
+    "name": "Кефир",
+    "category": "Молочка",
+    "icon": "🥛",
+    "is_basic": false
+  },
+  {
+    "id": "yogurt",
+    "name": "Йогурт",
+    "category": "Молочка",
+    "icon": "🍶",
+    "is_basic": false
+  },
+  {
+    "id": "cheese",
+    "name": "Сыр",
+    "category": "Молочка",
+    "icon": "🧀",
+    "is_basic": false
+  },
+  {
+    "id": "mozzarella",
+    "name": "Моцарелла",
+    "category": "Молочка",
+    "icon": "🧀",
+    "is_basic": false
+  },
+  {
+    "id": "parmesan",
+    "name": "Пармезан",
+    "category": "Молочка",
+    "icon": "🧀",
+    "is_basic": false
+  },
+  {
+    "id": "feta",
+    "name": "Фета / брынза",
+    "category": "Молочка",
+    "icon": "🧀",
+    "is_basic": false
+  },
+  {
+    "id": "processed-cheese",
+    "name": "Плавленый сыр",
+    "category": "Молочка",
+    "icon": "🧀",
+    "is_basic": false
+  },
+  {
+    "id": "cream-cheese",
+    "name": "Сливочный сыр",
+    "category": "Молочка",
+    "icon": "🧀",
+    "is_basic": false
+  },
+  {
+    "id": "mascarpone",
+    "name": "Маскарпоне",
+    "category": "Молочка",
+    "icon": "🧀",
+    "is_basic": false
+  },
+  {
+    "id": "butter",
+    "name": "Сливочное масло",
+    "category": "Молочка",
+    "icon": "🧈",
+    "is_basic": false
+  },
+  {
+    "id": "sour-cream",
+    "name": "Сметана",
+    "category": "Молочка",
+    "icon": "🥣",
+    "is_basic": false
+  },
+  {
+    "id": "cream",
+    "name": "Сливки",
+    "category": "Молочка",
+    "icon": "🍶",
+    "is_basic": false
+  },
+  {
+    "id": "cottage-cheese",
+    "name": "Творог",
+    "category": "Молочка",
+    "icon": "⚪",
+    "is_basic": false
+  },
+  {
+    "id": "pasta",
+    "name": "Макароны",
+    "category": "Крупы/Макароны",
+    "icon": "🍝",
+    "is_basic": false
+  },
+  {
+    "id": "spaghetti",
+    "name": "Спагетти",
+    "category": "Крупы/Макароны",
+    "icon": "🍝",
+    "is_basic": false
+  },
+  {
+    "id": "egg-noodles",
+    "name": "Лапша",
+    "category": "Крупы/Макароны",
+    "icon": "🍜",
+    "is_basic": false
+  },
+  {
+    "id": "rice",
+    "name": "Рис",
+    "category": "Крупы/Макароны",
+    "icon": "🍚",
+    "is_basic": false
+  },
+  {
+    "id": "buckwheat",
+    "name": "Гречка",
+    "category": "Крупы/Макароны",
+    "icon": "🌰",
+    "is_basic": false
+  },
+  {
+    "id": "oats",
+    "name": "Овсяные хлопья",
+    "category": "Крупы/Макароны",
+    "icon": "🥣",
+    "is_basic": false
+  },
+  {
+    "id": "semolina",
+    "name": "Манка",
+    "category": "Крупы/Макароны",
+    "icon": "🌾",
+    "is_basic": false
+  },
+  {
+    "id": "millet",
+    "name": "Пшено",
+    "category": "Крупы/Макароны",
+    "icon": "🌾",
+    "is_basic": false
+  },
+  {
+    "id": "bulgur",
+    "name": "Булгур",
+    "category": "Крупы/Макароны",
+    "icon": "🌾",
+    "is_basic": false
+  },
+  {
+    "id": "red-lentils",
+    "name": "Красная чечевица",
+    "category": "Крупы/Макароны",
+    "icon": "🟠",
+    "is_basic": false
+  },
+  {
+    "id": "flour",
+    "name": "Мука",
+    "category": "Крупы/Макароны",
+    "icon": "🌾",
+    "is_basic": false
+  },
+  {
+    "id": "bread",
+    "name": "Хлеб",
+    "category": "Крупы/Макароны",
+    "icon": "🍞",
+    "is_basic": false
+  },
+  {
+    "id": "lavash",
+    "name": "Лаваш",
+    "category": "Крупы/Макароны",
+    "icon": "🫓",
+    "is_basic": false
+  },
+  {
+    "id": "breadcrumbs",
+    "name": "Панировочные сухари",
+    "category": "Крупы/Макароны",
+    "icon": "🍞",
+    "is_basic": false
+  },
+  {
+    "id": "puff-pastry",
+    "name": "Слоёное тесто",
+    "category": "Крупы/Макароны",
+    "icon": "🥐",
+    "is_basic": false
+  },
+  {
+    "id": "funchoza",
+    "name": "Фунчоза / крахмальная лапша",
+    "category": "Крупы/Макароны",
+    "icon": "🍜",
+    "is_basic": false
+  },
+  {
+    "id": "lasagna-sheets",
+    "name": "Листы для лазаньи",
+    "category": "Крупы/Макароны",
+    "icon": "🟨",
+    "is_basic": false
+  }
+]

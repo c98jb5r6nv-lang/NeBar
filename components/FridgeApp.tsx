@@ -1,0 +1,194 @@
+"use client";
+
+import { useCallback, useMemo, useState } from "react";
+import type { Ingredient, Recipe } from "@/lib/types";
+import { matchRecipes, rankCuisine, scoreRecipe, type RecipeMatch } from "@/lib/matcher";
+import { I18nProvider, LANGS, isLang, makeI18n, type Lang } from "@/lib/i18n";
+import { isStringArray, usePersistent } from "@/lib/usePersistent";
+import { addToShopping, isShopList, type ShopItem } from "@/lib/shopping";
+import FridgeBuilder from "./FridgeBuilder";
+import RecipeFeed, { type Filters, type View } from "./RecipeFeed";
+import CookingMode from "./CookingMode";
+import ShoppingList from "./ShoppingList";
+import Logo from "./Logo";
+
+const RECENT_MAX = 20;
+
+interface Props {
+  ingredients: Ingredient[];
+  recipes: Recipe[];
+}
+
+export default function FridgeApp({ ingredients, recipes }: Props) {
+  const [lang, setLang] = usePersistent<Lang>("nebar:lang", "ru", isLang);
+  const [selected, setSelected] = usePersistent<string[]>("fridge:selected:v1", [], isStringArray);
+  const [favorites, setFavorites] = usePersistent<string[]>("nebar:favorites:v1", [], isStringArray);
+  const [recent, setRecent] = usePersistent<string[]>("nebar:recent:v1", [], isStringArray);
+  const [shopping, setShopping] = usePersistent<ShopItem[]>("nebar:shopping:v1", [], isShopList);
+  const [filters, setFilters] = useState<Filters>({ maxTime: null, onlyFull: false });
+  const [cooking, setCooking] = useState<RecipeMatch | null>(null);
+  const [view, setView] = useState<View>(null);
+  const [shopOpen, setShopOpen] = useState(false);
+
+  const i18n = useMemo(() => makeI18n(lang), [lang]);
+  const byId = useMemo(() => new Map(ingredients.map((i) => [i.id, i])), [ingredients]);
+  const recipeById = useMemo(() => new Map(recipes.map((r) => [r.id, r])), [recipes]);
+  const basicIds = useMemo(() => new Set(ingredients.filter((i) => i.is_basic).map((i) => i.id)), [ingredients]);
+
+  const opts = { maxTimeMinutes: filters.maxTime, onlyFullMatch: filters.onlyFull };
+
+  const result = useMemo(
+    () => matchRecipes(recipes, ingredients, selected, opts),
+    [recipes, ingredients, selected, filters], // eslint-disable-line react-hooks/exhaustive-deps
+  );
+
+  // Подборка: кухня, избранное или история.
+  const collection = useMemo((): RecipeMatch[] | null => {
+    if (!view) return null;
+    if (view !== "fav" && view !== "recent") return rankCuisine(recipes, ingredients, selected, view, opts);
+    const set = new Set(selected);
+    const ids = view === "fav" ? favorites : recent;
+    return ids
+      .map((id) => recipeById.get(id))
+      .filter((r): r is Recipe => !!r)
+      .map((r) => {
+        const s = scoreRecipe(r, set, basicIds);
+        return { ...s, group: s.missing.length === 0 ? "ready" : "almost" } as RecipeMatch;
+      });
+  }, [view, recipes, ingredients, selected, filters, favorites, recent, recipeById, basicIds]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const toggle = (id: string) =>
+    setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+
+  const toggleFavorite = useCallback(
+    (id: string) => setFavorites((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [id, ...prev])),
+    [setFavorites],
+  );
+
+  const startCooking = useCallback(
+    (m: RecipeMatch) => {
+      setCooking(m);
+      setRecent((prev) => [m.recipe.id, ...prev.filter((x) => x !== m.recipe.id)].slice(0, RECENT_MAX));
+    },
+    [setRecent],
+  );
+
+  const addMissing = useCallback(
+    (m: RecipeMatch) => setShopping((prev) => addToShopping(prev, m.missing, m.recipe.id)),
+    [setShopping],
+  );
+  const shoppingIds = useMemo(() => new Set(shopping.filter((i) => !i.done).map((i) => i.id)), [shopping]);
+  const toBuy = shoppingIds.size;
+
+  const total = collection ? collection.length : result.ready.length + result.almost.length;
+
+  return (
+    <I18nProvider lang={lang}>
+      <div className="min-h-dvh pb-24 lg:pb-8" lang={lang}>
+        <header className="sticky top-0 z-20 bg-gradient-to-b from-emerald-600 to-emerald-700 shadow-md shadow-emerald-900/10">
+          <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 pb-2.5 pt-3">
+            <div className="flex justify-start" role="group" aria-label={i18n.t("language")}>
+              <div className="flex rounded-full bg-emerald-800/40 p-0.5">
+                {LANGS.map((l) => (
+                  <button
+                    key={l.id}
+                    type="button"
+                    aria-pressed={lang === l.id}
+                    onClick={() => setLang(l.id)}
+                    className={`rounded-full px-2 py-1 text-[11px] font-bold transition sm:px-2.5 sm:text-xs ${
+                      lang === l.id ? "bg-white text-emerald-800" : "text-emerald-50 hover:bg-white/10"
+                    }`}
+                  >
+                    {l.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-col items-center text-center">
+              <h1 className="m-0">
+                <Logo />
+                <span className="sr-only"> — {i18n.t("tagline")}</span>
+              </h1>
+            </div>
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => setShopOpen(true)}
+                aria-label={i18n.t("shoppingOpen")}
+                className="relative grid size-11 place-items-center rounded-full bg-white/15 text-xl transition hover:bg-white/25 active:scale-95"
+              >
+                🛒
+                {toBuy > 0 && (
+                  <span className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-lime-300 px-1 text-xs font-bold text-emerald-900">
+                    {toBuy}
+                  </span>
+                )}
+              </button>
+            </div>
+            <p className="col-span-3 -mt-0.5 text-center text-xs font-medium text-emerald-50/90">{i18n.t("tagline")}</p>
+          </div>
+        </header>
+
+        <main className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-6 px-4 py-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <section aria-labelledby="fridge-title" className="lg:sticky lg:top-28 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto lg:pr-1">
+            <FridgeBuilder ingredients={ingredients} selected={selected} onToggle={toggle} onSet={setSelected} />
+          </section>
+
+          <section id="results" aria-labelledby="results-title" className="scroll-mt-28">
+            <RecipeFeed
+              result={result}
+              byId={byId}
+              filters={filters}
+              onFiltersChange={setFilters}
+              hasSelection={selected.length > 0}
+              onCook={startCooking}
+              view={view}
+              onViewChange={setView}
+              collection={collection}
+              favorites={favorites}
+              onToggleFavorite={toggleFavorite}
+              recentCount={recent.length}
+              onClearRecent={() => setRecent([])}
+              shoppingIds={shoppingIds}
+              onAddMissing={addMissing}
+            />
+          </section>
+        </main>
+
+        {(selected.length > 0 || view) && (
+          <div className="fixed inset-x-0 bottom-0 z-20 border-t border-stone-200 bg-white/95 p-3 backdrop-blur lg:hidden">
+            <a
+              href="#results"
+              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 py-3.5 text-base font-semibold text-white shadow-lg shadow-emerald-600/20 active:scale-[0.99]"
+            >
+              {i18n.t("showRecipes")}
+              <span className="rounded-full bg-white/20 px-2 py-0.5 text-sm">{total}</span>
+            </a>
+          </div>
+        )}
+
+        {cooking && (
+          <CookingMode
+            match={cooking}
+            byId={byId}
+            onClose={() => setCooking(null)}
+            favorite={favorites.includes(cooking.recipe.id)}
+            onToggleFavorite={() => toggleFavorite(cooking.recipe.id)}
+            inShopping={cooking.missing.length > 0 && cooking.missing.every((id) => shoppingIds.has(id))}
+            onAddMissing={() => addMissing(cooking)}
+          />
+        )}
+
+        {shopOpen && (
+          <ShoppingList
+            items={shopping}
+            onChange={setShopping}
+            byId={byId}
+            recipeById={recipeById}
+            onClose={() => setShopOpen(false)}
+          />
+        )}
+      </div>
+    </I18nProvider>
+  );
+}

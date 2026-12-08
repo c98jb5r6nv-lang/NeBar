@@ -1,0 +1,10 @@
+node_modules/
+.next/
+dist-static/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+.vercel
+AGENTS.md
+CLAUDE.md
