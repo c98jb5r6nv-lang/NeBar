@@ -13,12 +13,15 @@ interface Props {
   onSet: (ids: string[]) => void;
   /** Поиск, начатый на главном экране. */
   initialQuery?: string;
+  /** Продукты, которые скоро испортятся. */
+  urgent?: string[];
+  onToggleUrgent?: (id: string) => void;
   autoFocus?: boolean;
 }
 
 const norm = (s: string) => s.toLowerCase().replace(/ё/g, "е").trim();
 
-export default function FridgeBuilder({ ingredients, selected, onToggle, onSet, initialQuery = "", autoFocus = false }: Props) {
+export default function FridgeBuilder({ ingredients, selected, onToggle, onSet, initialQuery = "", autoFocus = false, urgent = [], onToggleUrgent }: Props) {
   const { t, ing, cat: catName, preset } = useI18n();
   const [query, setQuery] = useState(initialQuery);
   const [category, setCategory] = useState<Category | "all">("all");
@@ -90,6 +93,31 @@ export default function FridgeBuilder({ ingredients, selected, onToggle, onSet, 
         ))}
       </div>
 
+      {selected.length > 0 && onToggleUrgent && (
+        <div className="rounded-2xl border border-orange-200 bg-orange-50 p-3">
+          <p className="text-sm font-bold text-orange-900">{t("urgentTitle")}</p>
+          <p className="text-xs text-orange-900/70">{t("urgentHint")}</p>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {selected.map((id) => {
+              const i = ingredients.find((x) => x.id === id);
+              if (!i) return null;
+              const on = urgent.includes(id);
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => onToggleUrgent(id)}
+                  className={`rounded-full border px-2.5 py-1.5 text-xs font-medium transition active:scale-95 ${on ? "border-orange-500 bg-orange-500 text-white" : "border-orange-200 bg-white text-stone-700"}`}
+                >
+                  {on ? "⏳ " : ""}{i.icon} {ing(i)}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       <div className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1" role="tablist" aria-label={t("categories")}>
         {(["all", ...CATEGORIES] as const).map((c) => {
           const active = category === c && !q;
@@ -136,6 +164,9 @@ export default function FridgeBuilder({ ingredients, selected, onToggle, onSet, 
                       : "border-stone-200 bg-white text-stone-700 hover:border-stone-300"
                   }`}
                 >
+                  {on && urgent.includes(i.id) && (
+                    <span className="absolute left-1.5 top-1.5 text-xs" aria-hidden>⏳</span>
+                  )}
                   {on && (
                     <span className="absolute right-1.5 top-1.5 grid size-5 place-items-center rounded-full bg-emerald-600 text-[11px] font-bold text-white" aria-hidden>✓</span>
                   )}

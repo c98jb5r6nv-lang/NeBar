@@ -120,3 +120,27 @@ describe("ссылки на видео", () => {
     expect(videoUrl("instagram", besh, "ru")).toBe(`https://www.instagram.com/explore/tags/${encodeURIComponent("бешбармақ")}/`);
   });
 });
+
+import { cookedOrder, pickLucky, prioritizeUrgent, urgentUsed } from "./personal";
+import { scoreRecipe } from "./matcher";
+describe("скоро испортится и мне повезёт", () => {
+  const m = (id: string) => ({ ...scoreRecipe(byId.get(id)!, new Set(), basics), group: "almost" as const });
+  it("блюда со срочными продуктами идут первыми, порядок остальных сохраняется", () => {
+    const list = [m("cheese-omelette"), m("oatmeal"), m("carbonara"), m("syrniki")];
+    const urgent = new Set(["milk"]);
+    expect(urgentUsed(byId.get("oatmeal")!, urgent)).toEqual(["milk"]);
+    const ids = prioritizeUrgent(list, urgent).map((x) => x.recipe.id);
+    expect(ids).toEqual(["cheese-omelette", "oatmeal", "carbonara", "syrniki"].sort((a, b) => urgentUsed(byId.get(b)!, urgent).length - urgentUsed(byId.get(a)!, urgent).length));
+    expect(prioritizeUrgent(list, new Set()).map((x) => x.recipe.id)).toEqual(list.map((x) => x.recipe.id));
+  });
+  it("мне повезёт: сначала из готового, срочные в приоритете, не повторяет текущее", () => {
+    const ready = [m("oatmeal"), m("carbonara")];
+    expect(pickLucky(ready, [], [], new Set(["milk"]), () => 0.99)!.recipe.id).toBe("oatmeal");
+    expect(pickLucky(ready, [], [], new Set(), () => 0, "oatmeal")!.recipe.id).toBe("carbonara");
+    expect(pickLucky([], [], [m("plov")], new Set(), () => 0)!.recipe.id).toBe("plov");
+    expect(pickLucky([], [], [], new Set())).toBeNull();
+  });
+  it("мои блюда: последние приготовленные сверху", () => {
+    expect(cookedOrder({ a: [1, 5], b: [9], c: [] })).toEqual(["b", "a"]);
+  });
+});

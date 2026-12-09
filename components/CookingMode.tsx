@@ -11,6 +11,7 @@ import DishCover from "./DishCover";
 import ShareButton from "./ShareButton";
 import VideoLinks from "./VideoLinks";
 import { MacroLine } from "./KbjuPanel";
+import CookedPanel from "./CookedPanel";
 
 interface Props {
   match: RecipeMatch;
@@ -23,9 +24,15 @@ interface Props {
   onAddMissing: () => void;
   /** Записать съеденные порции в дневник КБЖУ. */
   onAte: (servings: number) => void;
+  rating: number;
+  onRate: (n: number) => void;
+  cookedTimes: number[];
+  onCooked: (ts: number) => void;
+  /** Открыто через «Мне повезёт»: можно попросить другое блюдо. */
+  onLuckyAgain?: () => void;
 }
 
-export default function CookingMode({ match, byId, onClose, favorite, onToggleFavorite, inShopping, onAddMissing, onAte }: Props) {
+export default function CookingMode({ match, byId, onClose, favorite, onToggleFavorite, inShopping, onAddMissing, onAte, rating, onRate, cookedTimes, onCooked, onLuckyAgain }: Props) {
   const { recipe } = match;
   const { t, ing, title, amount: localAmount, locale, steps: localSteps } = useI18n();
   const shownSteps = localSteps(recipe);
@@ -38,6 +45,7 @@ export default function CookingMode({ match, byId, onClose, favorite, onToggleFa
     () => new Set(match.ingredients.filter((i) => i.have).map((i) => i.ingredient_id)),
   );
   const [ateCount, setAteCount] = useState(0);
+  const [awake, setAwake] = useState(false);
   const eat = () => { onAte(1); setAteCount((n) => n + 1); };
   const [doneSteps, setDoneSteps] = useState<Set<number>>(new Set());
 
@@ -48,13 +56,29 @@ export default function CookingMode({ match, byId, onClose, favorite, onToggleFa
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
 
+    // Экран не гаснет, пока открыт режим готовки. После сворачивания браузер снимает
+    // блокировку сам, поэтому при возвращении на вкладку просим её снова.
     let lock: { release: () => Promise<void> } | null = null;
-    const nav = navigator as Navigator & { wakeLock?: { request: (t: "screen") => Promise<{ release: () => Promise<void> }> } };
-    nav.wakeLock?.request("screen").then((l) => (lock = l)).catch(() => {});
+    let closed = false;
+    const nav = navigator as Navigator & { wakeLock?: { request: (t: "screen") => Promise<{ release: () => Promise<void>; addEventListener?: (e: "release", f: () => void) => void }> } };
+    const acquire = () => {
+      if (!nav.wakeLock || document.visibilityState !== "visible") return;
+      nav.wakeLock.request("screen").then((l) => {
+        if (closed) { l.release().catch(() => {}); return; }
+        lock = l;
+        setAwake(true);
+        l.addEventListener?.("release", () => setAwake(false));
+      }).catch(() => setAwake(false));
+    };
+    acquire();
+    const onVis = () => document.visibilityState === "visible" && acquire();
+    document.addEventListener("visibilitychange", onVis);
 
     return () => {
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
+      closed = true;
+      document.removeEventListener("visibilitychange", onVis);
       lock?.release().catch(() => {});
     };
   }, [onClose]);
@@ -100,6 +124,12 @@ export default function CookingMode({ match, byId, onClose, favorite, onToggleFa
         </div>
 
         <div className="flex-1 overflow-y-auto px-5 py-5">
+          {awake && <p className="mb-3 rounded-2xl bg-amber-50 px-3 py-2 text-center text-sm font-medium text-amber-900">{t("wakeOn")}</p>}
+          {onLuckyAgain && (
+            <button type="button" onClick={onLuckyAgain} className="mb-3 w-full rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 py-3 text-base font-semibold text-white">
+              {t("luckyAgain")}
+            </button>
+          )}
           <DishCover recipe={recipe} byId={byId} size="hero" />
           <div className="mt-4"><VideoLinks recipe={recipe} big /></div>
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
@@ -207,6 +237,8 @@ export default function CookingMode({ match, byId, onClose, favorite, onToggleFa
               </button>
             </div>
           )}
+
+          <CookedPanel recipeId={recipe.id} rating={rating} onRate={onRate} cookedTimes={cookedTimes} onCooked={onCooked} />
         </div>
       </div>
     </div>

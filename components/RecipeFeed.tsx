@@ -16,7 +16,7 @@ export interface Filters {
 }
 
 /** Что показываем вместо обычной выдачи: кухню, избранное или историю. */
-export type View = CuisineId | "fav" | "recent" | "budget" | "week" | "holiday" | "quick" | "kids" | "kbju" | null;
+export type View = CuisineId | "fav" | "recent" | "budget" | "week" | "holiday" | "quick" | "kids" | "kbju" | "cooked" | null;
 
 const DIET_KEYS = { halal: "dietHalal", veg: "dietVeg", pp: "dietPp", fast: "dietFast" } as const;
 
@@ -45,6 +45,7 @@ interface Props extends CardActions {
   kidsAge: KidsAge;
   onKidsAgeChange: (a: KidsAge) => void;
   kbjuPanel: React.ReactNode;
+  onLucky: () => void;
 }
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
@@ -108,12 +109,12 @@ export default function RecipeFeed({
   result, byId, filters, onFiltersChange, hasSelection, view, onViewChange, collection,
   recentCount, onClearRecent, onCook, favorites, onToggleFavorite, shoppingIds, onAddMissing,
   budget, onBudgetChange, budgetResult, diets, onDietsChange, allRecipes, weekMenu,
-  holiday, onHolidayChange, kidsAge, onKidsAgeChange, kbjuPanel,
+  holiday, onHolidayChange, kidsAge, onKidsAgeChange, kbjuPanel, personal, onLucky,
 }: Props) {
   const [dietInfo, setDietInfo] = useState(false);
   const [customBudget, setCustomBudget] = useState("");
   const { t, cuisine: cuisineName, locale, title } = useI18n();
-  const actions: CardActions = { onCook, favorites, onToggleFavorite, shoppingIds, onAddMissing };
+  const actions: CardActions = { onCook, favorites, onToggleFavorite, shoppingIds, onAddMissing, personal };
   const setTime = (x: 15 | 30) => onFiltersChange({ ...filters, maxTime: filters.maxTime === x ? null : x });
   const empty = result.ready.length === 0 && result.almost.length === 0;
   const resetKey = `${result.ready.length}:${result.almost.length}:${filters.maxTime}:${filters.onlyFull}:${view}`;
@@ -124,13 +125,14 @@ export default function RecipeFeed({
   if (activeCuisine) groupTitle = `${activeCuisine.flag} ${t("topOf", { name: cuisineName(activeCuisine.id) })}`;
   if (view === "fav") { groupTitle = `♥ ${t("favorites")}`; emptyText = t("favEmpty"); }
   if (view === "recent") { groupTitle = `🕘 ${t("recent")}`; emptyText = t("recentEmpty"); }
+  if (view === "cooked") { groupTitle = `✅ ${t("myDishes")}`; emptyText = t("myDishesEmpty"); }
   const hol = HOLIDAYS.find((h) => h.id === holiday) ?? HOLIDAYS[0];
   if (view === "holiday") groupTitle = `${hol.icon} ${t(`hol_${hol.id}`)}`;
   if (view === "quick") groupTitle = `⚡ ${t("quick")}`;
   if (view === "kids") groupTitle = `🧒 ${t("kids")} · ${t(kidsAge === 1 ? "kidsAge1" : "kidsAge3")}`;
   const headTitle = view === "budget" ? `💰 ${t("budget")}` : view === "week" ? `📅 ${t("week")}` : view === "kbju" ? `⚖️ ${t("kbju")}`
     : view === "holiday" ? `🎉 ${t("holidays")}` : view === "kids" ? `🧒 ${t("kids")}` : view === "quick" ? `⚡ ${t("quick")}`
-    : view === "fav" ? `♥ ${t("favorites")}` : view === "recent" ? `🕘 ${t("recent")}` : activeCuisine ? `${activeCuisine.flag} ${cuisineName(activeCuisine.id)}` : t("recipes");
+    : view === "fav" ? `♥ ${t("favorites")}` : view === "recent" ? `🕘 ${t("recent")}` : view === "cooked" ? `✅ ${t("myDishes")}` : activeCuisine ? `${activeCuisine.flag} ${cuisineName(activeCuisine.id)}` : t("recipes");
   let groupNote: string | undefined;
   if (activeCuisine) groupNote = hasSelection ? t("cuisineNoteSel") : t("cuisineNoteEmpty");
   if (view === "holiday") groupNote = t(`holNote_${hol.id}`);
@@ -280,6 +282,11 @@ export default function RecipeFeed({
         </div>
       )}
 
+      {!view && hasSelection && !empty && (
+        <button type="button" onClick={onLucky} className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 py-3 text-base font-semibold text-white shadow-sm active:scale-[0.99]">
+          🎲 {t("lucky")}
+        </button>
+      )}
       {!view && <Group title={t("groupReady")} tone="ready" items={result.ready} byId={byId} resetKey={resetKey} actions={actions} />}
       {!view && <Group title={t("groupAlmost")} tone="almost" items={result.almost} byId={byId} resetKey={resetKey} actions={actions} />}
 

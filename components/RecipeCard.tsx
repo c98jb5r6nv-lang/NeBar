@@ -7,6 +7,7 @@ import DishCover from "./DishCover";
 import ShareButton from "./ShareButton";
 import VideoLinks from "./VideoLinks";
 import { basicsOf, costLabel, estimateCost } from "@/lib/prices";
+import { urgentUsed, type Personal } from "@/lib/personal";
 
 /** Действия с карточкой, общие для всей выдачи. */
 export interface CardActions {
@@ -16,6 +17,8 @@ export interface CardActions {
   /** Продукты, которые уже лежат в списке покупок (не купленные). */
   shoppingIds: ReadonlySet<string>;
   onAddMissing: (m: RecipeMatch) => void;
+  /** Скоро испортится, оценки, «приготовлено». */
+  personal?: Personal;
 }
 
 interface Props extends CardActions {
@@ -28,7 +31,7 @@ interface Props extends CardActions {
 }
 
 export default function RecipeCard({
-  match, byId, onCook, showMatch = true, extraBadge, favorites, onToggleFavorite, shoppingIds, onAddMissing,
+  match, byId, onCook, showMatch = true, extraBadge, favorites, onToggleFavorite, shoppingIds, onAddMissing, personal,
 }: Props) {
   const { t, ing, title, country, cuisine, difficulty, desc } = useI18n();
   const { recipe, matchPercent, missing } = match;
@@ -89,6 +92,17 @@ export default function RecipeCard({
                 </span>
               )}
             </>
+          )}
+          {personal && urgentUsed(recipe, personal.urgent).length > 0 && (
+            <span className="rounded-full bg-orange-500 px-2.5 py-1 text-xs font-bold text-white">
+              {t("urgentBadge", { list: urgentUsed(recipe, personal.urgent).map(name).join(", ").toLowerCase().replace(/^⏳ /, "") })}
+            </span>
+          )}
+          {personal?.ratings[recipe.id] && (
+            <span className="rounded-full bg-yellow-100 px-2.5 py-1 text-xs font-bold text-yellow-900 ring-1 ring-yellow-300">{"★".repeat(personal.ratings[recipe.id])}</span>
+          )}
+          {!!personal?.cooked[recipe.id]?.length && (
+            <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200">✅ ×{personal.cooked[recipe.id].length}</span>
           )}
           {originLabel.trim() && (
             <span className="rounded-full bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-800 ring-1 ring-sky-200">{originLabel}</span>

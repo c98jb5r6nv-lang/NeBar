@@ -27,6 +27,9 @@ interface Props {
   onOpenFridge: (query?: string) => void;
   onOpenView: (v: Exclude<View, null>) => void;
   onOpenShopping: () => void;
+  onLucky: () => void;
+  urgentNames: string[];
+  cookedCount: number;
 }
 
 function BigTile({ icon, title, sub, onClick, cls }: { icon: string; title: string; sub: string; onClick: () => void; cls: string }) {
@@ -52,7 +55,7 @@ function SmallTile({ icon, label, count, onClick }: { icon: string; label: strin
 }
 
 export default function Home({
-  recipes, ingredients, selected, onToggle, byId, selectedCount, readyCount, favoritesCount, recentCount, toBuy, onCook, onOpenFridge, onOpenView, onOpenShopping,
+  recipes, ingredients, selected, onToggle, byId, selectedCount, readyCount, favoritesCount, recentCount, toBuy, onCook, onOpenFridge, onOpenView, onOpenShopping, onLucky, urgentNames, cookedCount,
 }: Props) {
   const { t, title, cuisine, ing } = useI18n();
   const [q, setQ] = useState("");
@@ -126,6 +129,13 @@ export default function Home({
         );
       })()}
 
+      {urgentNames.length > 0 && (
+        <button type="button" onClick={() => onOpenFridge()} className="flex w-full items-center justify-between gap-2 rounded-2xl bg-orange-50 px-4 py-3 text-left ring-1 ring-orange-200">
+          <span className="min-w-0 text-sm font-semibold text-orange-900">{t("urgentHome", { list: urgentNames.join(", ") })}</span>
+          <span className="shrink-0 rounded-full bg-orange-500 px-3 py-1 text-sm font-semibold text-white">{t("urgentHomeBtn")}</span>
+        </button>
+      )}
+
       {selectedCount > 0 && (
         <button type="button" onClick={() => onOpenFridge()} className="flex w-full items-center justify-between gap-2 rounded-2xl bg-emerald-50 px-4 py-3 text-left ring-1 ring-emerald-200">
           <span className="text-sm font-semibold text-emerald-900">🧊 {t("fridgeCount", { n: selectedCount })}</span>
@@ -140,6 +150,14 @@ export default function Home({
         <BigTile icon="🎉" title={t("holidays")} sub={t("tileHolidaySub")} onClick={() => onOpenView("holiday")} cls="bg-gradient-to-br from-fuchsia-500 to-violet-600" />
       </div>
 
+      <button type="button" onClick={onLucky} className="flex w-full items-center gap-3 rounded-3xl bg-gradient-to-r from-violet-600 to-fuchsia-600 p-4 text-left text-white shadow-sm active:scale-[0.99]">
+        <span className="text-3xl leading-none" aria-hidden>🎲</span>
+        <span>
+          <span className="block text-lg font-bold leading-tight">{t("lucky")}</span>
+          <span className="block text-xs font-medium text-white/85">{t("luckySub")}</span>
+        </span>
+      </button>
+
       <div>
         <p className="text-xs font-semibold uppercase tracking-wide text-stone-500">{t("moreSections")}</p>
         <div className="mt-2 grid grid-cols-2 gap-2">
@@ -149,6 +167,7 @@ export default function Home({
           <SmallTile icon="🛒" label={t("shopping")} count={toBuy} onClick={onOpenShopping} />
           <SmallTile icon="♥" label={t("favorites")} count={favoritesCount} onClick={() => onOpenView("fav")} />
           <SmallTile icon="🕘" label={t("recent")} count={recentCount} onClick={() => onOpenView("recent")} />
+          <SmallTile icon="✅" label={t("myDishes")} count={cookedCount} onClick={() => onOpenView("cooked")} />
         </div>
       </div>
 
