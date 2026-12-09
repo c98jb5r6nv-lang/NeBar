@@ -163,7 +163,7 @@ export default function FridgeBuilder({ ingredients, selected, onToggle, onSet, 
                   className={`relative flex min-h-20 flex-col items-center justify-center gap-1 rounded-2xl border p-2 text-center transition active:scale-95 ${
                     on
                       ? "border-emerald-500 bg-emerald-50 text-emerald-900 shadow-sm ring-2 ring-emerald-500/30"
-                      : "border-stone-200 bg-white text-stone-700 hover:border-stone-300"
+                      : "border-stone-200 bg-white text-stone-700 hover:border-emerald-300 hover:bg-emerald-50/40"
                   }`}
                 >
                   {on && urgent.includes(i.id) && (

@@ -172,6 +172,21 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
     go("fridge");
   }, [go]);
 
+  // «/» — сразу в поиск (как на многих сайтах), если не печатаем в другом поле.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement;
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable) return;
+      const search = document.querySelector<HTMLInputElement>('main input[type="search"]');
+      if (search) {
+        e.preventDefault();
+        search.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   const toggle = (id: string) =>
     setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
 
@@ -220,7 +235,7 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
     <I18nProvider lang={lang}>
       <div className="min-h-dvh pb-24 lg:pb-8" lang={lang}>
         <header className="keep-light sticky top-0 z-20 bg-gradient-to-b from-emerald-600 to-emerald-700 shadow-md shadow-emerald-900/10">
-          <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 pb-2.5 pt-3">
+          <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 pb-2.5 pt-3 lg:px-8">
             <div className="flex justify-start" role="group" aria-label={i18n.t("language")}>
               <div className="flex rounded-full bg-emerald-800/40 p-0.5">
                 {LANGS.map((l) => (
@@ -268,7 +283,7 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
         </header>
 
         {screen === "home" && (
-          <main className="mx-auto max-w-6xl px-4 py-5">
+          <main className="mx-auto max-w-[1440px] px-4 py-5 lg:px-8 lg:py-8">
             <Home
               recipes={shown}
               ingredients={ingredients}
@@ -293,11 +308,11 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
         )}
 
         {screen === "fridge" && (
-          <main className="mx-auto max-w-6xl px-4 py-4">
+          <main className="mx-auto max-w-[1440px] px-4 py-4 lg:px-8">
           <button type="button" onClick={goHome} className="mb-3 flex items-center gap-1 rounded-full px-1 py-1 text-sm font-semibold text-emerald-700 hover:underline">
             ← {i18n.t("home")}
           </button>
-            <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
               <section aria-labelledby="fridge-title" className="lg:sticky lg:top-28 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto lg:pr-1">
                 <div className="mb-4 grid grid-cols-2 gap-1 rounded-2xl bg-stone-200/70 p-1" role="tablist">
                   {(["fridge", "freezer"] as const).map((m) => (
@@ -393,12 +408,13 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
         )}
 
         {screen === "view" && (
-          <main className="mx-auto max-w-3xl px-4 py-4">
+          <main className="mx-auto max-w-[1440px] px-4 py-4 lg:px-8">
           <button type="button" onClick={goHome} className="mb-3 flex items-center gap-1 rounded-full px-1 py-1 text-sm font-semibold text-emerald-700 hover:underline">
             ← {i18n.t("home")}
           </button>
             <section id="results" aria-labelledby="results-title">
             <RecipeFeed
+              layout="wide"
               result={result}
               byId={byId}
               filters={filters}

@@ -290,3 +290,11 @@ body {
 :root.dark .bg-stone-900.text-white { background-color: oklch(92.3% 0.003 48.717); color: oklch(21.6% 0.006 56.043); border-color: oklch(92.3% 0.003 48.717); }
 :root.dark .hover\:bg-stone-800:hover { background-color: oklch(86.9% 0.005 56.366); }
 :root.dark img { filter: brightness(0.92); }
+
+/* ---------- Клавиатура ----------
+   Видимая рамка фокуса для кнопок и ссылок при навигации Tab (мышью и пальцем её не видно). */
+:where(button, a, [role="tab"], [role="radio"], summary):focus-visible,
+label:has(input.sr-only:focus-visible) {
+  outline: 3px solid #10b981;
+  outline-offset: 2px;
+}

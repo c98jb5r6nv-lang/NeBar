@@ -48,6 +48,8 @@ interface Props extends CardActions {
   kbjuPanel: React.ReactNode;
   onLucky: () => void;
   leftover: LeftoverId;
+  /** Широкий экран компьютера: больше колонок карточек. */
+  layout?: "side" | "wide";
   onLeftoverChange: (l: LeftoverId) => void;
 }
 
@@ -66,10 +68,11 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
   );
 }
 
+// 12 карточек делятся и на 2, и на 3, и на 4 колонки без «хвоста».
 const PAGE = 12;
 
-function Group({ title, tone, note, showMatch = true, items, byId, resetKey, actions, extra }: {
-  title: string; tone: "ready" | "almost" | "cuisine"; note?: string; showMatch?: boolean; items: RecipeMatch[];
+function Group({ title, tone, note, showMatch = true, items, byId, resetKey, actions, extra, cols }: {
+  cols: string; title: string; tone: "ready" | "almost" | "cuisine"; note?: string; showMatch?: boolean; items: RecipeMatch[];
   byId: Map<string, Ingredient>; resetKey: string; actions: CardActions; extra?: (m: RecipeMatch) => string;
 }) {
   const { t } = useI18n();
@@ -90,7 +93,7 @@ function Group({ title, tone, note, showMatch = true, items, byId, resetKey, act
         </h3>
         {note && <p className="mt-0.5 text-sm text-stone-500">{note}</p>}
       </div>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className={`grid gap-3 sm:grid-cols-2 ${cols}`}>
         {items.slice(0, limit).map((m) => (
           <RecipeCard key={m.recipe.id} match={m} byId={byId} showMatch={showMatch} extraBadge={extra?.(m)} {...actions} />
         ))}
@@ -112,11 +115,12 @@ export default function RecipeFeed({
   result, byId, filters, onFiltersChange, hasSelection, view, onViewChange, collection,
   recentCount, onClearRecent, onCook, favorites, onToggleFavorite, shoppingIds, onAddMissing,
   budget, onBudgetChange, budgetResult, diets, onDietsChange, allRecipes, weekMenu,
-  holiday, onHolidayChange, kidsAge, onKidsAgeChange, kbjuPanel, personal, onLucky, leftover, onLeftoverChange,
+  holiday, onHolidayChange, kidsAge, onKidsAgeChange, kbjuPanel, personal, onLucky, leftover, onLeftoverChange, layout = "side",
 }: Props) {
   const [dietInfo, setDietInfo] = useState(false);
   const [customBudget, setCustomBudget] = useState("");
   const { t, cuisine: cuisineName, locale, title } = useI18n();
+  const cols = layout === "wide" ? "lg:grid-cols-3 2xl:grid-cols-4" : "2xl:grid-cols-3";
   const actions: CardActions = { onCook, favorites, onToggleFavorite, shoppingIds, onAddMissing, personal };
   const setTime = (x: 15 | 30) => onFiltersChange({ ...filters, maxTime: filters.maxTime === x ? null : x });
   const empty = result.ready.length === 0 && result.almost.length === 0;
@@ -167,8 +171,8 @@ export default function RecipeFeed({
         {dietInfo && <p className="mt-1 rounded-2xl bg-stone-100 px-3 py-2 text-xs leading-relaxed text-stone-600">{t("dietsNote")}</p>}
       </div>
 
-      {view === "week" && weekMenu}
-      {view === "kbju" && kbjuPanel}
+      {view === "week" && <div className="max-w-3xl">{weekMenu}</div>}
+      {view === "kbju" && <div className="max-w-3xl">{kbjuPanel}</div>}
 
       {view === "holiday" && (
         <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label={t("holidays")}>
@@ -237,8 +241,8 @@ export default function RecipeFeed({
                 <button type="submit" className="rounded-2xl bg-amber-500 px-4 font-semibold text-white hover:bg-amber-600">OK</button>
               </form>
             </div>
-            <Group title={`✅ ${t("budgetFits")}`} tone="ready" showMatch={hasSelection} items={budgetResult.fits.map((p) => p.item)} byId={byId} resetKey={`${resetKey}:${budget}`} actions={actions} extra={extra} />
-            <Group title={`❔ ${t("budgetMaybe")}`} tone="almost" showMatch={hasSelection} items={budgetResult.maybe.map((p) => p.item)} byId={byId} resetKey={`${resetKey}:${budget}`} actions={actions} extra={extra} />
+            <Group cols={cols} title={`✅ ${t("budgetFits")}`} tone="ready" showMatch={hasSelection} items={budgetResult.fits.map((p) => p.item)} byId={byId} resetKey={`${resetKey}:${budget}`} actions={actions} extra={extra} />
+            <Group cols={cols} title={`❔ ${t("budgetMaybe")}`} tone="almost" showMatch={hasSelection} items={budgetResult.maybe.map((p) => p.item)} byId={byId} resetKey={`${resetKey}:${budget}`} actions={actions} extra={extra} />
             {budgetResult.fits.length + budgetResult.maybe.length === 0 && (
               <p className="rounded-3xl border border-dashed border-stone-300 bg-white p-6 text-center text-sm text-stone-500">{t("budgetNone")}</p>
             )}
@@ -251,7 +255,7 @@ export default function RecipeFeed({
 
       {collection && (
         <>
-          <Group
+          <Group cols={cols}
             title={groupTitle}
             tone="cuisine"
             showMatch={hasSelection}
@@ -303,8 +307,8 @@ export default function RecipeFeed({
           🎲 {t("lucky")}
         </button>
       )}
-      {!view && <Group title={t("groupReady")} tone="ready" items={result.ready} byId={byId} resetKey={resetKey} actions={actions} />}
-      {!view && <Group title={t("groupAlmost")} tone="almost" items={result.almost} byId={byId} resetKey={resetKey} actions={actions} />}
+      {!view && <Group cols={cols} title={t("groupReady")} tone="ready" items={result.ready} byId={byId} resetKey={resetKey} actions={actions} />}
+      {!view && <Group cols={cols} title={t("groupAlmost")} tone="almost" items={result.almost} byId={byId} resetKey={resetKey} actions={actions} />}
 
       <p className="px-1 text-xs leading-relaxed text-stone-400">💰 {t("priceNote", { date: formatPriceDate(PRICES.date, locale) })}</p>
     </div>

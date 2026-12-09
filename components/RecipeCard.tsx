@@ -55,7 +55,7 @@ export default function RecipeCard({
   const optional = visible.filter((i) => i.is_optional);
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm transition hover:shadow-md">
+    <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
       <div className="relative">
         <DishCover recipe={recipe} byId={byId} />
         <button

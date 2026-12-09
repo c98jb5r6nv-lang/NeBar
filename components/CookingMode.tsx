@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Ingredient } from "@/lib/types";
 import { parseStepTimer, type RecipeMatch } from "@/lib/matcher";
 import { scaleAmount } from "@/lib/amount";
@@ -50,6 +50,9 @@ export default function CookingMode({ match, byId, onClose, favorite, onToggleFa
   );
   const [ateCount, setAteCount] = useState(0);
   const [awake, setAwake] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  // Фокус в окно рецепта: с клавиатуры сразу можно листать Tab-ом или закрыть Esc.
+  useEffect(() => closeRef.current?.focus({ preventScroll: true }), []);
   const eat = () => { onAte(1); setAteCount((n) => n + 1); };
   const [doneSteps, setDoneSteps] = useState<Set<number>>(new Set());
 
@@ -98,7 +101,7 @@ export default function CookingMode({ match, byId, onClose, favorite, onToggleFa
 
   return (
     <div role="dialog" aria-modal="true" aria-labelledby="cook-title" className="fixed inset-0 z-50 flex justify-center bg-black/50 sm:p-6">
-      <div className="flex h-full w-full max-w-2xl flex-col overflow-hidden bg-white sm:rounded-3xl">
+      <div className="flex h-full w-full max-w-2xl lg:max-w-6xl flex-col overflow-hidden bg-white sm:rounded-3xl">
         <div className="flex items-start gap-2 border-b border-stone-200 px-5 py-4">
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">{t("cookingNow")}</p>
@@ -119,6 +122,7 @@ export default function CookingMode({ match, byId, onClose, favorite, onToggleFa
           </button>
           <button
             type="button"
+            ref={closeRef}
             onClick={onClose}
             aria-label={t("close")}
             className="grid size-11 shrink-0 place-items-center rounded-full bg-stone-100 text-xl hover:bg-stone-200"
@@ -127,7 +131,9 @@ export default function CookingMode({ match, byId, onClose, favorite, onToggleFa
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-5 py-5">
+        <div className="flex-1 overflow-y-auto lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:overflow-hidden">
+          {/* Компьютер: слева фото и ингредиенты, справа шаги; колонки прокручиваются отдельно. */}
+          <div className="px-5 pt-5 lg:overflow-y-auto lg:border-r lg:border-stone-200 lg:p-6">
           {awake && <p className="mb-3 rounded-2xl bg-amber-50 px-3 py-2 text-center text-sm font-medium text-amber-900">{t("wakeOn")}</p>}
           {onLuckyAgain && (
             <button type="button" onClick={onLuckyAgain} className="mb-3 w-full rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 py-3 text-base font-semibold text-white">
@@ -207,7 +213,9 @@ export default function CookingMode({ match, byId, onClose, favorite, onToggleFa
             </button>
           )}
 
-          <h3 className="mt-8 text-xl font-bold">{t("steps")}</h3>
+          </div>
+          <div className="px-5 pb-5 lg:overflow-y-auto lg:p-6">
+          <h3 className="mt-8 text-xl font-bold lg:mt-0">{t("steps")}</h3>
           {t("stepsRuNote") && <p className="mt-1 text-sm text-stone-400">{t("stepsRuNote")}</p>}
           {recipe.steps.some((st) => parseStepTimer(st)) && <p className="mt-1 text-xs leading-relaxed text-stone-400">⏰ {t("timerBgNote")}</p>}
           <ol className="mt-3 space-y-3">
@@ -255,6 +263,7 @@ export default function CookingMode({ match, byId, onClose, favorite, onToggleFa
 
           <CookedPanel recipeId={recipe.id} rating={rating} onRate={onRate} cookedTimes={cookedTimes} onCooked={onCooked} />
         </div>
+          </div>
       </div>
     </div>
   );
