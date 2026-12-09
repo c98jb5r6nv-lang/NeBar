@@ -9,6 +9,7 @@ import { basicsOf, costLabel, estimateCost, formatPriceDate, PRICES } from "@/li
 import StepTimer from "./StepTimer";
 import DishCover from "./DishCover";
 import ShareButton from "./ShareButton";
+import VideoLinks from "./VideoLinks";
 import { MacroLine } from "./KbjuPanel";
 
 interface Props {
@@ -100,6 +101,7 @@ export default function CookingMode({ match, byId, onClose, favorite, onToggleFa
 
         <div className="flex-1 overflow-y-auto px-5 py-5">
           <DishCover recipe={recipe} byId={byId} size="hero" />
+          <div className="mt-4"><VideoLinks recipe={recipe} big /></div>
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
             <h3 className="text-xl font-bold">{t("ingredients")}</h3>
             <div className="flex items-center gap-1 rounded-2xl bg-stone-100 p-1" role="group" aria-label={t("servings")}>

@@ -5,6 +5,7 @@ import type { RecipeMatch } from "@/lib/matcher";
 import { useI18n } from "@/lib/i18n";
 import DishCover from "./DishCover";
 import ShareButton from "./ShareButton";
+import VideoLinks from "./VideoLinks";
 import { basicsOf, costLabel, estimateCost } from "@/lib/prices";
 
 /** Действия с карточкой, общие для всей выдачи. */
@@ -128,6 +129,8 @@ export default function RecipeCard({
             {t("optional", { list: optional.map((i) => name(i.ingredient_id).toLowerCase()).join(", ") })}
           </p>
         )}
+
+        <div className="mt-3"><VideoLinks recipe={recipe} /></div>
 
         <div className="min-h-4 flex-1" aria-hidden />
         <div className="mt-auto flex gap-2">

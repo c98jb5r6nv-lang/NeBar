@@ -103,3 +103,20 @@ describe("новые блюда переведены", () => {
     }
   });
 });
+
+import { videoQuery, videoUrl } from "./video";
+describe("ссылки на видео", () => {
+  it("казахские блюда ищем на казахском при любом языке, остальные — на языке интерфейса", () => {
+    const besh = byId.get("beshbarmak")!;
+    expect(videoQuery(besh, "ru")).toBe("Бешбармақ рецепті");
+    expect(videoQuery(besh, "en")).toBe("Бешбармақ рецепті");
+    const carb = byId.get("carbonara")!;
+    expect(videoQuery(carb, "ru")).toBe("Паста карбонара рецепт");
+    expect(videoQuery(carb, "en")).toMatch(/recipe$/);
+    expect(videoQuery(carb, "kk")).toBe("Паста карбонара рецепт");
+    expect(videoQuery(byId.get("tashkent-salad")!, "ru")).not.toMatch(/[«»]/);
+    expect(videoUrl("youtube", carb, "ru")).toBe("https://www.youtube.com/results?search_query=" + encodeURIComponent("Паста карбонара рецепт"));
+    expect(videoUrl("tiktok", carb, "ru")).toContain("tiktok.com/search?q=");
+    expect(videoUrl("instagram", besh, "ru")).toBe(`https://www.instagram.com/explore/tags/${encodeURIComponent("бешбармақ")}/`);
+  });
+});
