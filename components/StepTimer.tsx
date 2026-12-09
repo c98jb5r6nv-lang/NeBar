@@ -9,33 +9,80 @@ function format(sec: number) {
   return `${m}:${String(s).padStart(2, "0")}`;
 }
 
-/** Короткий сигнал без аудиофайлов: WebAudio + вибрация. */
+// Один AudioContext на страницу. На iPhone звук разрешён только после касания,
+// поэтому «разблокируем» его в момент нажатия «Старт».
+let audio: AudioContext | null = null;
+function unlockAudio() {
+  try {
+    const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    audio = audio ?? new Ctx();
+    if (audio.state === "suspended") audio.resume().catch(() => {});
+    // Тихий короткий звук — чтобы iOS запомнил, что звук разрешён.
+    const o = audio.createOscillator();
+    const g = audio.createGain();
+    g.gain.value = 0.0001;
+    o.connect(g).connect(audio.destination);
+    o.start();
+    o.stop(audio.currentTime + 0.05);
+  } catch {
+    /* без звука */
+  }
+}
+
+/** Один «звонок»: три сигнала + вибрация (на Android; iPhone вибрацию из браузера не даёт). */
 function ring() {
   try {
     navigator.vibrate?.([300, 150, 300, 150, 300]);
-    const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    const ctx = new Ctx();
+    const ctx = audio;
+    if (!ctx) return;
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
     [0, 0.35, 0.7].forEach((t) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.frequency.value = 880;
-      gain.gain.setValueAtTime(0.25, ctx.currentTime + t);
+      gain.gain.setValueAtTime(0.3, ctx.currentTime + t);
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + 0.3);
       osc.connect(gain).connect(ctx.destination);
       osc.start(ctx.currentTime + t);
       osc.stop(ctx.currentTime + t + 0.3);
     });
-    setTimeout(() => ctx.close(), 1500);
   } catch {
     /* звук недоступен — не страшно */
   }
 }
 
-export default function StepTimer({ seconds }: { seconds: number }) {
+/** Системное уведомление, если вкладка свёрнута и человек разрешил уведомления. */
+function notify(text: string) {
+  try {
+    if (typeof Notification === "undefined" || Notification.permission !== "granted" || document.visibilityState === "visible") return;
+    navigator.serviceWorker?.getRegistration().then((reg) => {
+      if (reg) reg.showNotification(text, { tag: "nebar-timer", icon: "icons/icon-192.png" } as NotificationOptions);
+      else new Notification(text);
+    }).catch(() => {});
+  } catch {
+    /* нет уведомлений */
+  }
+}
+
+export default function StepTimer({ seconds, label = "" }: { seconds: number; label?: string }) {
   const { t } = useI18n();
   const [left, setLeft] = useState(seconds);
   const [running, setRunning] = useState(false);
   const endAt = useRef<number | null>(null);
+  const [alarm, setAlarm] = useState(false);
+
+  // Сигнал повторяется, пока его не выключат (но не дольше минуты).
+  useEffect(() => {
+    if (!alarm) return;
+    ring();
+    notify(t("timerNotify", { title: label }));
+    const id = setInterval(ring, 2000);
+    const stop = setTimeout(() => setAlarm(false), 60000);
+    return () => {
+      clearInterval(id);
+      clearTimeout(stop);
+    };
+  }, [alarm]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!running) return;
@@ -46,13 +93,30 @@ export default function StepTimer({ seconds }: { seconds: number }) {
       setLeft(rest);
       if (rest === 0) {
         setRunning(false);
-        ring();
+        setAlarm(true);
       }
     }, 250);
-    return () => clearInterval(id);
+    // Вернулись на вкладку — сразу пересчитываем (iPhone в фоне останавливает таймеры страницы).
+    const onVis = () => {
+      if (document.visibilityState !== "visible") return;
+      const rest = Math.max(0, Math.round(((endAt.current ?? 0) - Date.now()) / 1000));
+      setLeft(rest);
+      if (rest === 0) {
+        setRunning(false);
+        setAlarm(true);
+      }
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener("visibilitychange", onVis);
+    };
   }, [running]);
 
   const start = () => {
+    unlockAudio();
+    setAlarm(false);
+    if (typeof Notification !== "undefined" && Notification.permission === "default") Notification.requestPermission().catch(() => {});
     const from = left === 0 ? seconds : left;
     setLeft(from);
     endAt.current = Date.now() + from * 1000;
@@ -60,6 +124,7 @@ export default function StepTimer({ seconds }: { seconds: number }) {
   };
   const pause = () => setRunning(false);
   const reset = () => {
+    setAlarm(false);
     setRunning(false);
     setLeft(seconds);
   };
@@ -87,6 +152,9 @@ export default function StepTimer({ seconds }: { seconds: number }) {
         <button type="button" onClick={start} className="rounded-xl bg-emerald-600 px-4 py-3 text-lg font-semibold text-white shadow-sm">
           {done ? "↻" : left < seconds ? "▶" : t("timerStart")}
         </button>
+      )}
+      {alarm && (
+        <button type="button" onClick={() => setAlarm(false)} aria-label={t("timerAlarmStop")} className="animate-pulse rounded-xl bg-red-600 px-3 py-3 text-lg text-white">🔕</button>
       )}
       {(left !== seconds || running) && (
         <button type="button" onClick={reset} aria-label={t("timerReset")} className="rounded-xl bg-white/70 px-3 py-3 text-lg">⟲</button>

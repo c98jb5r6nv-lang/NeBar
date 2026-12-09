@@ -11,6 +11,7 @@ import { isDiet, recipeDiets, type Diet } from "@/lib/diets";
 import { HOLIDAYS, fitsKids, isHoliday, isKidsAge, QUICK_MAX_MIN, rankByList, rankWhere, type HolidayId, type KidsAge } from "@/lib/collections";
 import { addToLog, DEFAULT_PROFILE, forToday, isDayLog, isProfile, todayKey, type DayLog, type Profile } from "@/lib/kbju";
 import { cookedOrder, isCookedLog, isRatings, pickLucky, prioritizeUrgent, type CookedLog, type Personal, type Ratings } from "@/lib/personal";
+import { isFreezable, isLeftover, LEFTOVERS, mergeHave, type LeftoverId } from "@/lib/kitchen";
 import WeekMenu from "./WeekMenu";
 import KbjuPanel from "./KbjuPanel";
 import ThemeToggle from "./ThemeToggle";
@@ -35,6 +36,11 @@ interface Props {
 export default function FridgeApp({ ingredients, recipes }: Props) {
   const [lang, setLang] = usePersistent<Lang>("nebar:lang", "kk", isLang);
   const [selected, setSelected] = usePersistent<string[]>("fridge:selected:v1", [], isStringArray);
+  const [freezer, setFreezer] = usePersistent<string[]>("nebar:freezer:v1", [], isStringArray);
+  // Есть дома = холодильник + морозилка: по этому списку подбираем блюда.
+  const have = useMemo(() => mergeHave(selected, freezer), [selected, freezer]);
+  const [fridgeMode, setFridgeMode] = useState<"fridge" | "freezer">("fridge");
+  const [leftover, setLeftover] = usePersistent<LeftoverId>("nebar:leftover:v1", "plov", isLeftover);
   const [favorites, setFavorites] = usePersistent<string[]>("nebar:favorites:v1", [], isStringArray);
   const [recent, setRecent] = usePersistent<string[]>("nebar:recent:v1", [], isStringArray);
   const [shopping, setShopping] = usePersistent<ShopItem[]>("nebar:shopping:v1", [], isShopList);
@@ -69,6 +75,7 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
+  const freezableIngredients = useMemo(() => ingredients.filter((i) => i.is_basic || isFreezable(i)), [ingredients]);
   const byId = useMemo(() => new Map(ingredients.map((i) => [i.id, i])), [ingredients]);
   const recipeById = useMemo(() => new Map(recipes.map((r) => [r.id, r])), [recipes]);
   const basicIds = useMemo(() => new Set(ingredients.filter((i) => i.is_basic).map((i) => i.id)), [ingredients]);
@@ -85,20 +92,21 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
   const opts = { maxTimeMinutes: filters.maxTime, onlyFullMatch: filters.onlyFull };
 
   const result = useMemo(() => {
-    const r = matchRecipes(shown, ingredients, selected, opts);
+    const r = matchRecipes(shown, ingredients, have, opts);
     // Блюда, которые спасают «скоро испортится», — первыми в каждой группе.
     return { ...r, ready: prioritizeUrgent(r.ready, urgent), almost: prioritizeUrgent(r.almost, urgent) };
-  }, [shown, ingredients, selected, filters, urgent]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [shown, ingredients, have, filters, urgent]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Подборка: кухня, избранное или история.
   const collection = useMemo((): RecipeMatch[] | null => {
     if (!view || view === "budget" || view === "week" || view === "kbju") return null;
-    const set0 = new Set(selected);
+    const set0 = new Set(have);
+    if (view === "leftovers") return rankByList(shown, LEFTOVERS.find((l) => l.id === leftover)?.ids ?? [], set0, basicIds);
     if (view === "holiday") return rankByList(shown, HOLIDAYS.find((h) => h.id === holiday)?.ids ?? [], set0, basicIds);
     if (view === "quick") return rankWhere(shown, (r) => r.prep_time_minutes <= QUICK_MAX_MIN, set0, basicIds);
     if (view === "kids") return rankWhere(shown, (r) => fitsKids(r, kidsAge) && (!filters.maxTime || r.prep_time_minutes <= filters.maxTime), set0, basicIds);
-    if (view !== "fav" && view !== "recent" && view !== "cooked") return rankCuisine(shown, ingredients, selected, view, opts);
-    const set = new Set(selected);
+    if (view !== "fav" && view !== "recent" && view !== "cooked") return rankCuisine(shown, ingredients, have, view, opts);
+    const set = new Set(have);
     const ids = view === "fav" ? favorites : view === "cooked" ? cookedOrder(cooked) : recent;
     return ids
       .map((id) => recipeById.get(id))
@@ -107,12 +115,12 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
         const s = scoreRecipe(r, set, basicIds);
         return { ...s, group: s.missing.length === 0 ? "ready" : "almost" } as RecipeMatch;
       });
-  }, [view, shown, ingredients, selected, filters, favorites, recent, recipeById, basicIds, holiday, kidsAge, cooked]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [view, shown, ingredients, have, filters, favorites, recent, recipeById, basicIds, holiday, kidsAge, cooked, leftover]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // «Что поесть за N ₸»: продукты из холодильника бесплатны, считаем только покупки.
   const budgetResult = useMemo(() => {
     if (view !== "budget") return null;
-    const set = new Set(selected);
+    const set = new Set(have);
     const all = shown
       .filter((r) => !filters.maxTime || r.prep_time_minutes <= filters.maxTime)
       .map((r) => {
@@ -120,7 +128,7 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
         return { ...s, group: s.missing.length === 0 ? "ready" : "almost" } as RecipeMatch;
       });
     return pickByBudget(all, budget, basicIds, set);
-  }, [view, shown, selected, basicIds, budget, filters.maxTime]);
+  }, [view, shown, have, basicIds, budget, filters.maxTime]);
 
   // Ссылка вида …#r=plov сразу открывает рецепт (так работают «Поделиться»).
   useEffect(() => {
@@ -128,7 +136,7 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
       const m = window.location.hash.match(/^#r=(.+)$/);
       const r = m && recipeById.get(decodeURIComponent(m[1]));
       if (!r) return;
-      const s = scoreRecipe(r, new Set(selected), basicIds);
+      const s = scoreRecipe(r, new Set(have), basicIds);
       setCooking({ ...s, group: s.missing.length === 0 ? "ready" : "almost" });
       history.replaceState(history.state, "", window.location.pathname + window.location.search);
     };
@@ -158,8 +166,9 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
     if ((history.state as { nebar?: { s: Screen } } | null)?.nebar?.s && history.state.nebar.s !== "home") history.back();
     else { setScreen("home"); setView(null); }
   }, []);
-  const openFridge = useCallback((q = "") => {
+  const openFridge = useCallback((q = "", toFreezer = false) => {
     setFridgeSearch((p) => ({ q, focus: !!q, key: p.key + 1 }));
+    setFridgeMode(toFreezer ? "freezer" : "fridge");
     go("fridge");
   }, [go]);
 
@@ -187,14 +196,14 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
   const toBuy = shoppingIds.size;
 
   const lucky = useCallback((avoidId?: string) => {
-    const set = new Set(selected);
+    const set = new Set(have);
     const all = shown.map((r) => {
       const s = scoreRecipe(r, set, basicIds);
       return { ...s, group: s.missing.length === 0 ? "ready" : "almost" } as RecipeMatch;
     });
-    const m = pickLucky(selected.length ? result.ready : [], selected.length ? result.almost : [], all, urgent, Math.random, avoidId);
+    const m = pickLucky(have.length ? result.ready : [], have.length ? result.almost : [], all, urgent, Math.random, avoidId);
     if (m) { startCooking(m); setLuckyMode(true); }
-  }, [selected, shown, basicIds, result, urgent, startCooking]);
+  }, [have, shown, basicIds, result, urgent, startCooking]);
 
   const toggleUrgent = useCallback(
     (id: string) => setUrgent((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id])),
@@ -266,7 +275,7 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
               selected={selected}
               onToggle={toggle}
               byId={byId}
-              selectedCount={selected.length}
+              selectedCount={have.length}
               readyCount={result.ready.length + result.almost.length}
               favoritesCount={favorites.length}
               recentCount={recent.length}
@@ -278,6 +287,7 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
               onLucky={() => lucky()}
               urgentNames={[...urgent].map((id) => i18n.ing(byId.get(id), id).toLowerCase())}
               cookedCount={cookedOrder(cooked).length}
+              freezerCount={freezer.length}
             />
           </main>
         )}
@@ -289,7 +299,33 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
           </button>
             <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
               <section aria-labelledby="fridge-title" className="lg:sticky lg:top-28 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto lg:pr-1">
-                <FridgeBuilder urgent={[...urgent]} onToggleUrgent={toggleUrgent} key={fridgeSearch.key} ingredients={ingredients} selected={selected} onToggle={toggle} onSet={setSelected} initialQuery={fridgeSearch.q} autoFocus={fridgeSearch.focus} />
+                <div className="mb-4 grid grid-cols-2 gap-1 rounded-2xl bg-stone-200/70 p-1" role="tablist">
+                  {(["fridge", "freezer"] as const).map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      role="tab"
+                      aria-selected={fridgeMode === m}
+                      onClick={() => setFridgeMode(m)}
+                      className={`rounded-xl py-2.5 text-sm font-semibold transition ${fridgeMode === m ? (m === "freezer" ? "bg-sky-600 text-white shadow-sm" : "bg-emerald-600 text-white shadow-sm") : "text-stone-600"}`}
+                    >
+                      {m === "fridge" ? `🧊 ${i18n.t("fridgeTab")}` : `❄️ ${i18n.t("freezer")}`}
+                      {(m === "fridge" ? selected : freezer).length > 0 && ` · ${(m === "fridge" ? selected : freezer).length}`}
+                    </button>
+                  ))}
+                </div>
+                {fridgeMode === "fridge" ? (
+                  <FridgeBuilder urgent={[...urgent]} onToggleUrgent={toggleUrgent} key={fridgeSearch.key} ingredients={ingredients} selected={selected} onToggle={toggle} onSet={setSelected} initialQuery={fridgeSearch.q} autoFocus={fridgeSearch.focus} />
+                ) : (
+                  <FridgeBuilder
+                    key={`fz${fridgeSearch.key}`}
+                    ingredients={freezableIngredients}
+                    selected={freezer}
+                    onToggle={(id) => setFreezer((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]))}
+                    onSet={setFreezer}
+                    variant="freezer"
+                  />
+                )}
               </section>
               <section id="results" aria-labelledby="results-title" className="scroll-mt-28">
             <RecipeFeed
@@ -297,7 +333,7 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
               byId={byId}
               filters={filters}
               onFiltersChange={setFilters}
-              hasSelection={selected.length > 0}
+              hasSelection={have.length > 0}
               onCook={startCooking}
               view={view}
               onViewChange={(v) => (v ? go("view", v) : goHome())}
@@ -315,6 +351,8 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
               onDietsChange={setDiets}
               allRecipes={recipes}
               personal={personal}
+              leftover={leftover}
+              onLeftoverChange={setLeftover}
               onLucky={() => lucky()}
               holiday={holiday}
               onHolidayChange={setHoliday}
@@ -331,7 +369,7 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
                     recipeById={recipeById}
                     byId={byId}
                     basicIds={basicIds}
-                    selected={selected}
+                    selected={have}
                     onCook={startCooking}
                   />
                 ) : null
@@ -341,7 +379,7 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
                   <WeekMenu
                     recipes={shown}
                     byId={byId}
-                    selected={selected}
+                    selected={have}
                     basicIds={basicIds}
                     onCook={startCooking}
                     onAddToShopping={(list) => setShopping((prev) => list.reduce((acc, x) => addToShopping(acc, x.ids, x.recipeId), prev))}
@@ -365,7 +403,7 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
               byId={byId}
               filters={filters}
               onFiltersChange={setFilters}
-              hasSelection={selected.length > 0}
+              hasSelection={have.length > 0}
               onCook={startCooking}
               view={view}
               onViewChange={(v) => (v ? go("view", v) : goHome())}
@@ -383,6 +421,8 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
               onDietsChange={setDiets}
               allRecipes={recipes}
               personal={personal}
+              leftover={leftover}
+              onLeftoverChange={setLeftover}
               onLucky={() => lucky()}
               holiday={holiday}
               onHolidayChange={setHoliday}
@@ -399,7 +439,7 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
                     recipeById={recipeById}
                     byId={byId}
                     basicIds={basicIds}
-                    selected={selected}
+                    selected={have}
                     onCook={startCooking}
                   />
                 ) : null
@@ -409,7 +449,7 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
                   <WeekMenu
                     recipes={shown}
                     byId={byId}
-                    selected={selected}
+                    selected={have}
                     basicIds={basicIds}
                     onCook={startCooking}
                     onAddToShopping={(list) => setShopping((prev) => list.reduce((acc, x) => addToShopping(acc, x.ids, x.recipeId), prev))}
@@ -421,7 +461,7 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
           </main>
         )}
 
-        {screen === "fridge" && selected.length > 0 && (
+        {screen === "fridge" && have.length > 0 && (
           <div className="fixed inset-x-0 bottom-0 z-20 border-t border-stone-200 bg-white/95 p-3 backdrop-blur lg:hidden">
             <a
               href="#results"
@@ -449,6 +489,7 @@ export default function FridgeApp({ ingredients, recipes }: Props) {
             cookedTimes={cooked[cooking.recipe.id] ?? []}
             onCooked={(ts) => setCooked((p) => ({ ...p, [cooking.recipe.id]: [...(p[cooking.recipe.id] ?? []), ts] }))}
             onLuckyAgain={luckyMode ? () => lucky(cooking.recipe.id) : undefined}
+            have={new Set(have)}
           />
         )}
 

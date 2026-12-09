@@ -17,11 +17,13 @@ interface Props {
   urgent?: string[];
   onToggleUrgent?: (id: string) => void;
   autoFocus?: boolean;
+  /** Морозилка: свой заголовок, без готовых наборов. */
+  variant?: "fridge" | "freezer";
 }
 
 const norm = (s: string) => s.toLowerCase().replace(/ё/g, "е").trim();
 
-export default function FridgeBuilder({ ingredients, selected, onToggle, onSet, initialQuery = "", autoFocus = false, urgent = [], onToggleUrgent }: Props) {
+export default function FridgeBuilder({ ingredients, selected, onToggle, onSet, initialQuery = "", autoFocus = false, urgent = [], onToggleUrgent, variant = "fridge" }: Props) {
   const { t, ing, cat: catName, preset } = useI18n();
   const [query, setQuery] = useState(initialQuery);
   const [category, setCategory] = useState<Category | "all">("all");
@@ -48,9 +50,9 @@ export default function FridgeBuilder({ ingredients, selected, onToggle, onSet, 
     <div className="space-y-4">
       <div className="flex items-end justify-between gap-3">
         <div>
-          <h2 id="fridge-title" className="text-xl font-bold">{t("fridge")}</h2>
+          <h2 id="fridge-title" className="text-xl font-bold">{variant === "freezer" ? `❄️ ${t("freezer")}` : t("fridge")}</h2>
           <p className="text-sm text-stone-500">
-            {selected.length === 0 ? t("fridgeEmpty") : t("fridgeCount", { n: selected.length })}
+            {variant === "freezer" ? t("freezerHint") : selected.length === 0 ? t("fridgeEmpty") : t("fridgeCount", { n: selected.length })}
           </p>
         </div>
         <button
@@ -79,7 +81,7 @@ export default function FridgeBuilder({ ingredients, selected, onToggle, onSet, 
         <VoiceInput ingredients={ingredients} onFound={addMany} />
       </div>
 
-      <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+      {variant === "fridge" && <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
         {PRESETS.map((p) => (
           <button
             key={p.id}
@@ -91,7 +93,7 @@ export default function FridgeBuilder({ ingredients, selected, onToggle, onSet, 
             {p.icon} {preset(p.id, p.name)}
           </button>
         ))}
-      </div>
+      </div>}
 
       {selected.length > 0 && onToggleUrgent && (
         <div className="rounded-2xl border border-orange-200 bg-orange-50 p-3">

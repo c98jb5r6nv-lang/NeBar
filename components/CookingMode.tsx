@@ -12,6 +12,8 @@ import ShareButton from "./ShareButton";
 import VideoLinks from "./VideoLinks";
 import { MacroLine } from "./KbjuPanel";
 import CookedPanel from "./CookedPanel";
+import StoryButton from "./StoryButton";
+import { substitutesFor } from "@/lib/kitchen";
 
 interface Props {
   match: RecipeMatch;
@@ -30,9 +32,11 @@ interface Props {
   onCooked: (ts: number) => void;
   /** Открыто через «Мне повезёт»: можно попросить другое блюдо. */
   onLuckyAgain?: () => void;
+  /** Что есть дома (холодильник + морозилка): для подсказок замен. */
+  have: ReadonlySet<string>;
 }
 
-export default function CookingMode({ match, byId, onClose, favorite, onToggleFavorite, inShopping, onAddMissing, onAte, rating, onRate, cookedTimes, onCooked, onLuckyAgain }: Props) {
+export default function CookingMode({ match, byId, onClose, favorite, onToggleFavorite, inShopping, onAddMissing, onAte, rating, onRate, cookedTimes, onCooked, onLuckyAgain, have }: Props) {
   const { recipe } = match;
   const { t, ing, title, amount: localAmount, locale, steps: localSteps } = useI18n();
   const shownSteps = localSteps(recipe);
@@ -132,6 +136,7 @@ export default function CookingMode({ match, byId, onClose, favorite, onToggleFa
           )}
           <DishCover recipe={recipe} byId={byId} size="hero" />
           <div className="mt-4"><VideoLinks recipe={recipe} big /></div>
+          <div className="mt-3"><StoryButton recipe={recipe} byId={byId} /></div>
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
             <h3 className="text-xl font-bold">{t("ingredients")}</h3>
             <div className="flex items-center gap-1 rounded-2xl bg-stone-100 p-1" role="group" aria-label={t("servings")}>
@@ -177,6 +182,15 @@ export default function CookingMode({ match, byId, onClose, favorite, onToggleFa
                     </span>
                     <span className="max-w-[45%] text-right text-lg text-stone-500">{localAmount(scaleAmount(i.amount, factor))}</span>
                   </label>
+                  {!i.have && !on && substitutesFor(i.ingredient_id, have).length > 0 && (
+                    <p className="-mt-1 pb-3 pl-11 text-sm text-stone-500">
+                      {t("subsShort", {
+                        list: substitutesFor(i.ingredient_id, have)
+                          .map((x) => `${ing(byId.get(x.id), x.id).toLowerCase()}${x.have ? ` (✓ ${t("subsHave")})` : ""}`)
+                          .join(", "),
+                      })}
+                    </p>
+                  )}
                 </li>
               );
             })}
@@ -195,6 +209,7 @@ export default function CookingMode({ match, byId, onClose, favorite, onToggleFa
 
           <h3 className="mt-8 text-xl font-bold">{t("steps")}</h3>
           {t("stepsRuNote") && <p className="mt-1 text-sm text-stone-400">{t("stepsRuNote")}</p>}
+          {recipe.steps.some((st) => parseStepTimer(st)) && <p className="mt-1 text-xs leading-relaxed text-stone-400">⏰ {t("timerBgNote")}</p>}
           <ol className="mt-3 space-y-3">
             {recipe.steps.map((step, idx) => {
               const timer = parseStepTimer(step);
@@ -222,7 +237,7 @@ export default function CookingMode({ match, byId, onClose, favorite, onToggleFa
                     </span>
                     <span className={`pt-1 text-xl leading-relaxed ${done ? "line-through" : ""}`}>{shownSteps[idx]}</span>
                   </button>
-                  {timer && !done && <StepTimer seconds={timer} />}
+                  {timer && !done && <StepTimer seconds={timer} label={title(recipe)} />}
                 </li>
               );
             })}

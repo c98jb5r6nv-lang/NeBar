@@ -8,6 +8,7 @@ import RecipeCard, { type CardActions } from "./RecipeCard";
 import { formatPriceDate, formatTenge, PRICES, type BudgetPick } from "@/lib/prices";
 import { DIETS, type Diet } from "@/lib/diets";
 import type { Recipe } from "@/lib/types";
+import { LEFTOVERS, type LeftoverId } from "@/lib/kitchen";
 import { HOLIDAYS, type HolidayId, type KidsAge } from "@/lib/collections";
 
 export interface Filters {
@@ -16,7 +17,7 @@ export interface Filters {
 }
 
 /** Что показываем вместо обычной выдачи: кухню, избранное или историю. */
-export type View = CuisineId | "fav" | "recent" | "budget" | "week" | "holiday" | "quick" | "kids" | "kbju" | "cooked" | null;
+export type View = CuisineId | "fav" | "recent" | "budget" | "week" | "holiday" | "quick" | "kids" | "kbju" | "cooked" | "leftovers" | null;
 
 const DIET_KEYS = { halal: "dietHalal", veg: "dietVeg", pp: "dietPp", fast: "dietFast" } as const;
 
@@ -46,6 +47,8 @@ interface Props extends CardActions {
   onKidsAgeChange: (a: KidsAge) => void;
   kbjuPanel: React.ReactNode;
   onLucky: () => void;
+  leftover: LeftoverId;
+  onLeftoverChange: (l: LeftoverId) => void;
 }
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
@@ -109,7 +112,7 @@ export default function RecipeFeed({
   result, byId, filters, onFiltersChange, hasSelection, view, onViewChange, collection,
   recentCount, onClearRecent, onCook, favorites, onToggleFavorite, shoppingIds, onAddMissing,
   budget, onBudgetChange, budgetResult, diets, onDietsChange, allRecipes, weekMenu,
-  holiday, onHolidayChange, kidsAge, onKidsAgeChange, kbjuPanel, personal, onLucky,
+  holiday, onHolidayChange, kidsAge, onKidsAgeChange, kbjuPanel, personal, onLucky, leftover, onLeftoverChange,
 }: Props) {
   const [dietInfo, setDietInfo] = useState(false);
   const [customBudget, setCustomBudget] = useState("");
@@ -132,11 +135,12 @@ export default function RecipeFeed({
   if (view === "kids") groupTitle = `🧒 ${t("kids")} · ${t(kidsAge === 1 ? "kidsAge1" : "kidsAge3")}`;
   const headTitle = view === "budget" ? `💰 ${t("budget")}` : view === "week" ? `📅 ${t("week")}` : view === "kbju" ? `⚖️ ${t("kbju")}`
     : view === "holiday" ? `🎉 ${t("holidays")}` : view === "kids" ? `🧒 ${t("kids")}` : view === "quick" ? `⚡ ${t("quick")}`
-    : view === "fav" ? `♥ ${t("favorites")}` : view === "recent" ? `🕘 ${t("recent")}` : view === "cooked" ? `✅ ${t("myDishes")}` : activeCuisine ? `${activeCuisine.flag} ${cuisineName(activeCuisine.id)}` : t("recipes");
+    : view === "fav" ? `♥ ${t("favorites")}` : view === "recent" ? `🕘 ${t("recent")}` : view === "cooked" ? `✅ ${t("myDishes")}` : view === "leftovers" ? `🍲 ${t("leftovers")}` : activeCuisine ? `${activeCuisine.flag} ${cuisineName(activeCuisine.id)}` : t("recipes");
   let groupNote: string | undefined;
   if (activeCuisine) groupNote = hasSelection ? t("cuisineNoteSel") : t("cuisineNoteEmpty");
   if (view === "holiday") groupNote = t(`holNote_${hol.id}`);
   if (view === "quick") groupNote = t("quickNote");
+  if (view === "leftovers") { groupTitle = `${LEFTOVERS.find((l) => l.id === leftover)?.icon ?? ""} ${t(`lo_${leftover}`)}`; groupNote = undefined; }
 
   return (
     <div className="space-y-5">
@@ -171,6 +175,18 @@ export default function RecipeFeed({
           {HOLIDAYS.map((h) => (
             <Chip key={h.id} active={holiday === h.id} onClick={() => onHolidayChange(h.id)}>{h.icon} {t(`hol_${h.id}`)}</Chip>
           ))}
+        </div>
+      )}
+
+      {view === "leftovers" && (
+        <div className="space-y-2">
+          <p className="text-sm text-stone-500">{t("leftoversNote")}</p>
+          <div className="flex flex-wrap gap-2" role="group" aria-label={t("leftovers")}>
+            {LEFTOVERS.map((l) => (
+              <Chip key={l.id} active={leftover === l.id} onClick={() => onLeftoverChange(l.id)}>{l.icon} {t(`lo_${l.id}`)}</Chip>
+            ))}
+          </div>
+          <p className="rounded-2xl bg-lime-50 px-3 py-2 text-sm leading-relaxed text-lime-900 ring-1 ring-lime-200">💡 {t(`loTip_${leftover}`)}</p>
         </div>
       )}
 

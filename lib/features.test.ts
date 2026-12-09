@@ -144,3 +144,28 @@ describe("скоро испортится и мне повезёт", () => {
     expect(cookedOrder({ a: [1, 5], b: [9], c: [] })).toEqual(["b", "a"]);
   });
 });
+
+import { LEFTOVERS, SUBSTITUTES, isFreezable, mergeHave, substitutesFor } from "./kitchen";
+describe("кухня: замены, остатки, морозилка", () => {
+  const ingIds = new Set(ingredients.map((i) => i.id));
+  it("замены ссылаются на существующие продукты и не на себя", () => {
+    for (const [id, subs] of Object.entries(SUBSTITUTES)) {
+      expect(ingIds.has(id), id).toBe(true);
+      for (const s of subs) {
+        expect(ingIds.has(s), `${id}→${s}`).toBe(true);
+        expect(s).not.toBe(id);
+      }
+    }
+    expect(substitutesFor("sour-cream", new Set(["mayonnaise"]))[0]).toEqual({ id: "mayonnaise", have: true });
+  });
+  it("остатки ведут на существующие блюда", () => {
+    for (const l of LEFTOVERS) for (const id of l.ids) expect(byId.has(id), `${l.id}:${id}`).toBe(true);
+  });
+  it("морозилка: мясо и рыба можно, молоко нельзя; считается вместе с холодильником", () => {
+    const g = (id: string) => ingredients.find((i) => i.id === id)!;
+    expect(isFreezable(g("beef"))).toBe(true);
+    expect(isFreezable(g("salmon"))).toBe(true);
+    expect(isFreezable(g("milk"))).toBe(false);
+    expect(mergeHave(["eggs", "milk"], ["beef", "eggs"])).toEqual(["eggs", "milk", "beef"]);
+  });
+});

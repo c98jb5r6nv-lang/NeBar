@@ -24,12 +24,13 @@ interface Props {
   recentCount: number;
   toBuy: number;
   onCook: (m: RecipeMatch) => void;
-  onOpenFridge: (query?: string) => void;
+  onOpenFridge: (query?: string, freezer?: boolean) => void;
   onOpenView: (v: Exclude<View, null>) => void;
   onOpenShopping: () => void;
   onLucky: () => void;
   urgentNames: string[];
   cookedCount: number;
+  freezerCount: number;
 }
 
 function BigTile({ icon, title, sub, onClick, cls }: { icon: string; title: string; sub: string; onClick: () => void; cls: string }) {
@@ -55,7 +56,7 @@ function SmallTile({ icon, label, count, onClick }: { icon: string; label: strin
 }
 
 export default function Home({
-  recipes, ingredients, selected, onToggle, byId, selectedCount, readyCount, favoritesCount, recentCount, toBuy, onCook, onOpenFridge, onOpenView, onOpenShopping, onLucky, urgentNames, cookedCount,
+  recipes, ingredients, selected, onToggle, byId, selectedCount, readyCount, favoritesCount, recentCount, toBuy, onCook, onOpenFridge, onOpenView, onOpenShopping, onLucky, urgentNames, cookedCount, freezerCount,
 }: Props) {
   const { t, title, cuisine, ing } = useI18n();
   const [q, setQ] = useState("");
@@ -106,25 +107,55 @@ export default function Home({
         const n = (x: string) => x.toLowerCase().replace(/ё/g, "е");
         const nq = n(q.trim());
         const hits = ingredients.filter((i) => !i.is_basic && (n(ing(i)).includes(nq) || n(i.name).includes(nq))).slice(0, 10);
+        const dishes = recipes.filter((r) => n(title(r)).includes(nq) || n(r.title).includes(nq)).slice(0, 6);
+        const open = (r: Recipe) => {
+          const m = scoreRecipe(r, new Set(selected), basicsOf(byId));
+          onCook({ ...m, group: m.missing.length === 0 ? "ready" : "almost" });
+        };
         return (
-          <div className="-mt-2 flex flex-wrap gap-2">
-            {hits.map((i) => {
-              const on = selected.includes(i.id);
-              return (
-                <button
-                  key={i.id}
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => onToggle(i.id)}
-                  className={`rounded-full border px-3 py-2 text-sm font-medium transition active:scale-95 ${on ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white text-stone-800"}`}
-                >
-                  {on ? "✓ " : ""}{i.icon} {ing(i)}
-                </button>
-              );
-            })}
-            <button type="button" onClick={() => onOpenFridge(q)} className="rounded-full px-3 py-2 text-sm font-semibold text-emerald-700 hover:underline">
-              {hits.length ? t("allProducts") : t("notFound", { q })} →
-            </button>
+          <div className="-mt-2 space-y-3">
+            {dishes.length > 0 && (
+              <div>
+                <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-stone-500">{t("searchDishes")}</p>
+                <ul className="divide-y divide-stone-100 overflow-hidden rounded-2xl bg-white ring-1 ring-stone-200">
+                  {dishes.map((r) => (
+                    <li key={r.id}>
+                      <button type="button" onClick={() => open(r)} className="flex w-full items-center gap-3 p-2 text-left hover:bg-stone-50">
+                        <DishCover recipe={r} byId={byId} size="thumb" />
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate font-semibold">{title(r)}</span>
+                          <span className="block text-xs text-stone-500">⏱ {r.prep_time_minutes} {t("min")} · 🔥 {r.calories} {t("kcal")}</span>
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <div>
+              {hits.length > 0 && <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-stone-500">{t("searchProducts")}</p>}
+              <div className="flex flex-wrap gap-2">
+                {hits.map((i) => {
+                  const on = selected.includes(i.id);
+                  return (
+                    <button
+                      key={i.id}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => onToggle(i.id)}
+                      className={`rounded-full border px-3 py-2 text-sm font-medium transition active:scale-95 ${on ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white text-stone-800"}`}
+                    >
+                      {on ? "✓ " : ""}{i.icon} {ing(i)}
+                    </button>
+                  );
+                })}
+                {(hits.length > 0 || dishes.length === 0) && (
+                  <button type="button" onClick={() => onOpenFridge(q)} className="rounded-full px-3 py-2 text-sm font-semibold text-emerald-700 hover:underline">
+                    {hits.length ? t("allProducts") : t("notFound", { q })} →
+                  </button>
+                )}
+              </div>
+            </div>
           </div>
         );
       })()}
@@ -167,6 +198,8 @@ export default function Home({
           <SmallTile icon="🛒" label={t("shopping")} count={toBuy} onClick={onOpenShopping} />
           <SmallTile icon="♥" label={t("favorites")} count={favoritesCount} onClick={() => onOpenView("fav")} />
           <SmallTile icon="🕘" label={t("recent")} count={recentCount} onClick={() => onOpenView("recent")} />
+          <SmallTile icon="🍲" label={t("leftovers")} onClick={() => onOpenView("leftovers")} />
+          <SmallTile icon="❄️" label={t("freezer")} count={freezerCount} onClick={() => onOpenFridge("", true)} />
           <SmallTile icon="✅" label={t("myDishes")} count={cookedCount} onClick={() => onOpenView("cooked")} />
         </div>
       </div>
